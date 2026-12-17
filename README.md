@@ -24,7 +24,7 @@ uv run pytest
 
 On Windows, if `uv` is not on your PATH, use `py -3.12 -m uv` in place of `uv`.
 
-Later, for the app: copy `.env.example` to `.env`, fill in your own keys, and never commit `.env`.
+Later, for the app: keep keys in a `.env` file that git never commits. Required: `ANTHROPIC_API_KEY`, `SARVAM_API_KEY`. Optional: `ANTHROPIC_MODEL` (default `claude-opus-5-5`), `DATABASE_URL` (default `sqlite:///udyamloop.db`).
 
 ## Data
 
