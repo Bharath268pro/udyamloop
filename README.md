@@ -11,7 +11,8 @@ A GenAI companion that helps owners of tea and snack stalls make one better deci
 | Database tables: business, items, confirmed days, item lines | `app/records.py` | implemented, tested |
 | Demand range from comparable days (refuses below 7 days; counts days an item ran out) | `app/forecast.py` | implemented, tested |
 | "How many to buy" rule: buy less, costed trial of buying more, keep | `app/recommend.py` | implemented, tested |
-| Margin rule, outcome check, speech, language model, number checker, pages | not started | proposed |
+| Typed entry: stand-in parser (rule-based, English, **not generative AI**), checks, read-back, confirm | `app/models.py`, `app/capture.py` | implemented, tested with stand-in only |
+| Margin rule, outcome check, speech, hosted language model, number checker, Hindi read-back, pages | not started | proposed |
 
 ## Setup
 

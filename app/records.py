@@ -155,7 +155,7 @@ def save_day(
         raise ValueError("an item appears twice in the same day")
     for ln in lines:
         it = items[ln.item]  # KeyError for unknown items
-        check_item_day(_item_day(it, ln.opening, ln.bought, ln.sold, ln.left, ln.sold_out_time))
+        check_item_day(item_day_for(it, ln.opening, ln.bought, ln.sold, ln.left, ln.sold_out_time))
 
     entry = DayEntry(business_id=business_id, day=day, day_type=day_type, source=source)
     session.add(entry)
@@ -179,7 +179,7 @@ def save_day(
     return entry
 
 
-def _item_day(
+def item_day_for(
     it: Item,
     opening: int,
     bought: int,
@@ -210,9 +210,23 @@ def item_days_for_entry(session: Session, entry_id: int) -> list[ItemDay]:
         select(ItemLine, Item).where(ItemLine.entry_id == entry_id).where(ItemLine.item_id == Item.id)
     ).all()
     return [
-        _item_day(it, ln.opening, ln.bought, ln.sold, ln.left, ln.sold_out_time, ln.unit_cost_paise, ln.price_paise)
+        item_day_for(it, ln.opening, ln.bought, ln.sold, ln.left, ln.sold_out_time, ln.unit_cost_paise, ln.price_paise)
         for ln, it in rows
     ]
+
+
+def closing_before(session: Session, business_id: int, item_id: int, day: date) -> int | None:
+    """What was left of an item at closing on the most recent saved day before ``day``."""
+    row = session.exec(
+        select(ItemLine.left)
+        .where(ItemLine.item_id == item_id)
+        .where(ItemLine.entry_id == DayEntry.id)
+        .where(DayEntry.business_id == business_id)
+        .where(DayEntry.day < day)
+        .order_by(DayEntry.day.desc())
+        .limit(1)
+    ).first()
+    return None if row is None else int(row)
 
 
 def entries(session: Session, business_id: int) -> list[DayEntry]:

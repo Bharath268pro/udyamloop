@@ -1,6 +1,6 @@
 # UdyamLoop prototype architecture
 
-Status: **proposed** (D20, 2026-12-16). Implemented and tested so far: calculations (`app/calc.py`), the sample diary (`app/sample.py`), the first four tables (`app/records.py`), demand ranges (`app/forecast.py`) and the purchase-quantity rule (`app/recommend.py`). Everything else below is proposed. Modules start as single files and become packages when they grow.
+Status: **proposed** (D20, 2026-12-16). Implemented and tested so far: calculations (`app/calc.py`), the sample diary (`app/sample.py`), the first four tables (`app/records.py`), demand ranges (`app/forecast.py`), the purchase-quantity rule (`app/recommend.py`), and typed entry (`app/models.py`, `app/capture.py`). Typed entry uses a rule-based stand-in model, which is not generative AI; its results are tested for wiring only. The day type (normal, market, holiday) is always the owner's answer, never a model guess. Items that keep take yesterday's closing stock as opening stock; spoiling items open at zero. Everything else below is proposed. Modules start as single files and become packages when they grow.
 
 Generative AI handles speech, extraction and explanation. Ordinary code handles every amount, range and choice of action. A number checker stops any message whose figures do not match a calculated value.
 
