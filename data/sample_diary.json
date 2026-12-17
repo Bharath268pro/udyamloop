@@ -1,0 +1,435 @@
+{
+  "invented": true,
+  "note": "Invented sample history for demonstration and tests. Not real data from any business.",
+  "business": {
+    "name": "Sample tea stall (invented)",
+    "language": "hi"
+  },
+  "items": [
+    {
+      "name": "tea",
+      "label_hi": "चाय",
+      "label_en": "Tea",
+      "unit_cost": "4.50",
+      "price": "10",
+      "perishable": true,
+      "cost_estimated": true,
+      "made_once_a_day": false
+    },
+    {
+      "name": "bun",
+      "label_hi": "बन",
+      "label_en": "Bun",
+      "unit_cost": "5",
+      "price": "8",
+      "perishable": true,
+      "cost_estimated": false,
+      "made_once_a_day": true
+    },
+    {
+      "name": "puff",
+      "label_hi": "पफ़",
+      "label_en": "Puff",
+      "unit_cost": "12",
+      "price": "20",
+      "perishable": true,
+      "cost_estimated": false,
+      "made_once_a_day": true
+    },
+    {
+      "name": "biscuit",
+      "label_hi": "बिस्कुट पैकेट",
+      "label_en": "Biscuit packet",
+      "unit_cost": "9",
+      "price": "10",
+      "perishable": false,
+      "cost_estimated": false,
+      "made_once_a_day": true
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-11-30",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 44,
+          "left": 6
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 12,
+          "left": 8
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "11:30"
+        },
+        {
+          "item": "biscuit",
+          "opening": 0,
+          "bought": 24,
+          "sold": 4,
+          "left": 20
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 46,
+          "left": 4
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 14,
+          "left": 6
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "12:15"
+        },
+        {
+          "item": "biscuit",
+          "opening": 20,
+          "bought": 0,
+          "sold": 3,
+          "left": 17
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 43,
+          "left": 5
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 15,
+          "left": 5
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 4,
+          "left": 1
+        },
+        {
+          "item": "biscuit",
+          "opening": 17,
+          "bought": 0,
+          "sold": 5,
+          "left": 12
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 47,
+          "left": 3
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 13,
+          "left": 7
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "11:00"
+        },
+        {
+          "item": "biscuit",
+          "opening": 12,
+          "bought": 12,
+          "sold": 4,
+          "left": 20
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 45,
+          "left": 5
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 16,
+          "left": 4
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "12:40"
+        },
+        {
+          "item": "biscuit",
+          "opening": 20,
+          "bought": 0,
+          "sold": 4,
+          "left": 16
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "day_type": "market",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 70,
+          "sold": 66,
+          "left": 4
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 19,
+          "left": 1
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "10:30"
+        },
+        {
+          "item": "biscuit",
+          "opening": 16,
+          "bought": 0,
+          "sold": 6,
+          "left": 10
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 44,
+          "left": 6
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 14,
+          "left": 6
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "11:45"
+        },
+        {
+          "item": "biscuit",
+          "opening": 10,
+          "bought": 24,
+          "sold": 5,
+          "left": 29
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 48,
+          "left": 2
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 12,
+          "left": 8
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 4,
+          "left": 1
+        },
+        {
+          "item": "biscuit",
+          "opening": 29,
+          "bought": 0,
+          "sold": 4,
+          "left": 25
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 42,
+          "left": 8
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 15,
+          "left": 5
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "12:05"
+        },
+        {
+          "item": "biscuit",
+          "opening": 25,
+          "bought": 0,
+          "sold": 3,
+          "left": 22
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 46,
+          "left": 4
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 14,
+          "left": 6
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "11:20"
+        },
+        {
+          "item": "biscuit",
+          "opening": 22,
+          "bought": 0,
+          "sold": 4,
+          "left": 18
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "day_type": "normal",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 50,
+          "sold": 45,
+          "left": 5
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 13,
+          "left": 7
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "12:30"
+        },
+        {
+          "item": "biscuit",
+          "opening": 18,
+          "bought": 0,
+          "sold": 5,
+          "left": 13
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "day_type": "market",
+      "lines": [
+        {
+          "item": "tea",
+          "bought": 70,
+          "sold": 68,
+          "left": 2
+        },
+        {
+          "item": "bun",
+          "bought": 20,
+          "sold": 20,
+          "left": 0,
+          "sold_out_time": "18:30"
+        },
+        {
+          "item": "puff",
+          "bought": 5,
+          "sold": 5,
+          "left": 0,
+          "sold_out_time": "10:00"
+        },
+        {
+          "item": "biscuit",
+          "opening": 13,
+          "bought": 0,
+          "sold": 7,
+          "left": 6
+        }
+      ]
+    }
+  ]
+}

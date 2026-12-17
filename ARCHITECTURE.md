@@ -1,0 +1,88 @@
+# UdyamLoop prototype architecture
+
+Status: **proposed** (D20, 2026-12-16). Implemented and tested so far: calculations (`app/calc.py`), the sample diary (`app/sample.py`), the first four tables (`app/records.py`), demand ranges (`app/forecast.py`) and the purchase-quantity rule (`app/recommend.py`). Everything else below is proposed. Modules start as single files and become packages when they grow.
+
+Generative AI handles speech, extraction and explanation. Ordinary code handles every amount, range and choice of action. A number checker stops any message whose figures do not match a calculated value.
+
+```mermaid
+flowchart TD
+    phone["Owner's phone<br/>mobile web pages (FastAPI, Jinja2, HTMX)"]
+    stt["Speech to text<br/>Sarvam, Hindi and English"]:::ai
+    extract["Entry extraction<br/>LLM, fixed JSON fields"]:::ai
+    readback["Read-back<br/>owner confirms or corrects"]
+    records[("Records (SQLite)<br/>items, costs, daily entries,<br/>skill evidence, choices, outcomes")]
+    calc["Calculation<br/>margins, leftover value"]
+    demand["Demand range<br/>comparable past days"]
+    rules["Recommendation rules<br/>one finding, costed action"]
+    skill["Skill level<br/>scenarios and choices"]
+    explain["Explanation and lesson<br/>LLM, owner's words"]:::ai
+    checker["Number checker<br/>blocks unmatched amounts"]
+
+    phone -->|voice or text| stt --> extract --> readback --> records
+    records --> calc --> demand --> rules --> explain
+    records --> skill --> explain
+    explain --> checker -->|checked card and lesson| phone
+    phone -->|accept, change or reject| records
+
+    classDef ai fill:#e3eefc,stroke:#2f6fd6,stroke-width:2px;
+```
+
+## Modules (`app/`)
+
+| Package | Responsibility | GenAI? |
+|---|---|---|
+| `web/` | FastAPI routes, Jinja2 + HTMX templates, small JS for recording audio | No |
+| `capture/` | Speech to text; text to a structured day entry (strict JSON schema); read-back | Yes |
+| `models/` | One `ModelClient` interface; hosted Claude implementation; stand-in model for tests; Gemma (stretch) | Yes |
+| `records/` | SQLModel tables and queries | No |
+| `calc/` | Revenue, direct cost, margin, leftover value. Pure functions | No |
+| `forecast/` | Demand range from comparable days; refuses below 7 days; flags sold-out days | No |
+| `recommend/` | Two rules: purchase quantity, item margin. Each returns one finding and a costed action | No |
+| `capability/` | Scenario bank; per-skill state: not yet seen, practising, shown, with evidence | No |
+| `explain/` | Writes the card, a 2-minute lesson and a practice question at the owner's level | Yes |
+| `checker/` | Extracts every number from generated text and matches it to calculated values; regenerate once, then template | No |
+| `outcome/` | Compares days after an action with comparable days before it | No |
+
+## Data model (first cut)
+
+Implemented (money in whole paise; each line keeps that day's cost and price):
+
+- `Business(id, name, language, is_sample, created_at)`
+- `Item(id, business_id, name, label_hi, label_en, unit_cost_paise, price_paise, perishable, cost_estimated, made_once_a_day, active)`. Onboarding must ask, per item, whether it is bought or made once a day or made as needed.
+- `DayEntry(id, business_id, day, day_type, source, confirmed_at)`, one per business per day
+- `ItemLine(entry_id, item_id, opening, bought, sold, left, sold_out_time, unit_cost_paise, price_paise)`; the database itself refuses negative counts and overselling
+
+Planned:
+
+- `SkillEvidence(id, business_id, skill, state, source, note, created_at)`
+- `Recommendation(id, business_id, date, kind, item_id, finding_json, action_json, model_revision)`
+- `Choice(recommendation_id, decision, reason, decided_at)` (accept, change, postpone, reject)
+- `Outcome(recommendation_id, baseline_json, after_json, computed_at)`
+
+Every generated message is stored with model id, settings, input and output, so runs can be reproduced.
+
+## Recommendation rules
+
+1. **Purchase quantity** (implemented; only for items bought or made once a day and thrown away at closing. Items marked "made as needed", such as tea brewed in rounds, are skipped, because running short of them is not a lost sale). Target share = (price − cost) ÷ price. For a ₹5 bun sold at ₹8: 3 ÷ 8 = 0.375. The suggestion is the smallest past sale that at least 37.5% of comparable days did not exceed. It is checked by replaying past days at the current and suggested quantity. Outcomes:
+   - *buy less* when the replay gains at least ₹5 a day (threshold is an assumption);
+   - *try more*, a costed one-step trial, when the item ran out on half or more of the days, since sales then hide demand;
+   - *keep*, *need more days* (under 7 comparable days) or *not applicable* (item keeps, or no margin).
+   On the invented diary: buns 20 → 13 (replay ₹10.40 → ₹37.40 a day), puffs a trial of 6 instead of 5 (worst case ₹12 lost, best case ₹8 gained), tea skipped as made as needed. The card shows the largest "buy less" gain first.
+2. **Item margin.** A high-volume, thin-margin item gets its per-piece and per-day earnings, and the effect of a price change on both. Never a price cut without its cash effect.
+
+## Models and services
+
+| Role | Choice | Status |
+|---|---|---|
+| Extraction and explanation | Claude Opus 5.5 (`claude-opus-5-5`), Anthropic Python SDK, structured outputs, prompt caching | Proposed; cost per loop to be measured |
+| Open-model comparison | Gemma 4 E4B (Apache 2.0) | Stretch |
+| Speech to text | Sarvam speech-to-text | Accuracy and price to verify |
+| Speech output | Browser speech synthesis; Sarvam text-to-speech if needed | To test on a low-cost phone |
+
+## Privacy and safety
+
+- Consent on first use; minimum data; no Aadhaar or bank details.
+- Owner can view, correct, export and delete. Audio deleted after confirmation.
+- Tells the owner what leaves the phone (speech and text go to the hosted services above).
+- No autonomous purchases, loans or payments. Owner accepts, changes or rejects every action.
+- No real business data in this repository. Sample data is invented and labelled.
