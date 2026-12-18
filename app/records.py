@@ -4,19 +4,21 @@ Money is stored as whole paise so SQLite never rounds it. Each day's line keeps 
 copy of the cost and price used that day, so later price changes do not rewrite history.
 Only confirmed entries are saved: the owner has heard the read-back and agreed.
 
-Tables for recommendations, choices, outcomes and skill evidence come later,
-when the rules that fill them exist.
+Each card the owner answers is stored with the exact text and figures shown, and the
+choice made. Outcome and skill-evidence tables come later.
 """
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import date, datetime, time, timezone
 from decimal import Decimal
-from typing import Iterable
+from typing import Iterable, Mapping
 
 from sqlalchemy import CheckConstraint, UniqueConstraint, event
 from sqlalchemy.engine import Engine
+from sqlalchemy.pool import StaticPool
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 from app.calc import ItemDay, check_item_day
@@ -95,6 +97,42 @@ class ItemLine(SQLModel, table=True):
     price_paise: int
 
 
+DECISIONS = ("accept", "change", "postpone", "reject")
+
+
+class Recommendation(SQLModel, table=True):
+    """A card exactly as the owner saw it. One per business per day it is for."""
+
+    __table_args__ = (UniqueConstraint("business_id", "for_day"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    business_id: int = Field(foreign_key="business.id", index=True)
+    for_day: date
+    day_type: str
+    item: str
+    kind: str
+    current_qty: int | None = None
+    suggested_qty: int | None = None
+    card_text: str
+    figures_json: str
+    template: str
+    created_at: datetime = Field(default_factory=_utcnow)
+
+
+class Choice(SQLModel, table=True):
+    __table_args__ = (
+        CheckConstraint(f"decision IN {DECISIONS}", name="decision_known"),
+        CheckConstraint("chosen_qty IS NULL OR chosen_qty >= 0", name="chosen_qty_not_negative"),
+    )
+
+    id: int | None = Field(default=None, primary_key=True)
+    recommendation_id: int = Field(foreign_key="recommendation.id", unique=True)
+    decision: str
+    chosen_qty: int | None = None
+    reason: str = ""
+    decided_at: datetime = Field(default_factory=_utcnow)
+
+
 @dataclass(frozen=True)
 class LineInput:
     """One item's confirmed figures for a day, before saving."""
@@ -121,7 +159,13 @@ def paise_to_rupees(paise: int) -> Decimal:
 
 def make_engine(url: str = "sqlite://") -> Engine:
     """Create an engine; for SQLite, switch on foreign-key checks."""
-    engine = create_engine(url)
+    kwargs: dict = {}
+    if url.startswith("sqlite"):
+        # the web server answers requests on several threads
+        kwargs["connect_args"] = {"check_same_thread": False}
+        if url in ("sqlite://", "sqlite:///:memory:"):
+            kwargs["poolclass"] = StaticPool  # one shared in-memory database
+    engine = create_engine(url, **kwargs)
     if engine.dialect.name == "sqlite":
 
         @event.listens_for(engine, "connect")
@@ -273,3 +317,60 @@ def seed_sample(session: Session, diary: SampleDiary) -> int:
             source="sample",
         )
     return biz.id
+
+
+def record_choice(
+    session: Session,
+    business_id: int,
+    *,
+    for_day: date,
+    day_type: str,
+    item: str,
+    kind: str,
+    current_qty: int | None,
+    suggested_qty: int | None,
+    card_text: str,
+    figures: Mapping[str, object],
+    template: str,
+    decision: str,
+    chosen_qty: int | None = None,
+    reason: str = "",
+) -> Choice:
+    """Store the card shown and the owner's answer together. Raises ``ValueError`` for a bad answer."""
+    if decision not in DECISIONS:
+        raise ValueError(f"unknown decision {decision!r}")
+    if decision == "change":
+        if chosen_qty is None or chosen_qty < 0:
+            raise ValueError("a changed plan needs a number of 0 or more")
+    elif decision == "accept":
+        chosen_qty = suggested_qty
+    else:
+        chosen_qty = None
+    rec = Recommendation(
+        business_id=business_id,
+        for_day=for_day,
+        day_type=day_type,
+        item=item,
+        kind=kind,
+        current_qty=current_qty,
+        suggested_qty=suggested_qty,
+        card_text=card_text,
+        figures_json=json.dumps({k: str(v) for k, v in figures.items()}, sort_keys=True),
+        template=template,
+    )
+    session.add(rec)
+    session.flush()
+    choice = Choice(recommendation_id=rec.id, decision=decision, chosen_qty=chosen_qty, reason=reason.strip()[:500])
+    session.add(choice)
+    session.commit()
+    return choice
+
+
+def choice_for_day(session: Session, business_id: int, for_day: date) -> tuple[Recommendation, Choice] | None:
+    row = session.exec(
+        select(Recommendation, Choice)
+        .where(Recommendation.business_id == business_id)
+        .where(Recommendation.for_day == for_day)
+        .where(Choice.recommendation_id == Recommendation.id)
+    ).first()
+    return None if row is None else (row[0], row[1])

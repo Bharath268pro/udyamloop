@@ -9,3 +9,4 @@ __pycache__/
 audio/
 recordings/
 eval_runs/
+.claude/

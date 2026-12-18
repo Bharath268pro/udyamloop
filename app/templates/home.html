@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Tomorrow · UdyamLoop{% endblock %}
+{% block content %}
+<h1>{{ biz.name }}</h1>
+
+{% if saved_day %}<p class="ok" role="status">Saved {{ saved_day }}.</p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<p class="muted">Tomorrow, {{ for_day.isoformat() }}, will be a:</p>
+<nav class="choice" aria-label="Kind of day tomorrow">
+  {% for key, words in day_types.items() if key != "holiday" %}
+  <a href="/?day_type={{ key }}" {% if key == day_type %}aria-current="true"{% endif %}>{{ words }}</a>
+  {% endfor %}
+</nav>
+
+{% if answered %}
+  {% set rec, choice = answered %}
+  <section class="card" aria-labelledby="plan">
+    <h2 id="plan">Your plan for tomorrow</h2>
+    <p><strong>{{ rec.card_text.splitlines()[0] }}</strong></p>
+    <p>Your answer: {{ answer_words }}.</p>
+    {% if choice.reason %}<p class="note">Your reason: {{ choice.reason }}</p>{% endif %}
+    <p class="note">After closing tomorrow, enter the day's sales.</p>
+  </section>
+{% elif card %}
+  <section class="card" aria-labelledby="card-head">
+    <h2 id="card-head">{{ card.headline }}</h2>
+    {% for line in card.lines %}<p>{{ line }}</p>{% endfor %}
+    {% if card.note %}<p class="note">{{ card.note }}</p>{% endif %}
+
+    {% if card.actionable %}
+    <form method="post" action="/choice">
+      <input type="hidden" name="day_type" value="{{ day_type }}">
+      <input type="hidden" name="item" value="{{ card.item }}">
+      <input type="hidden" name="kind" value="{{ card.kind }}">
+      <button class="primary" name="decision" value="accept">Yes, buy {{ card.suggested_qty }}</button>
+      <hr>
+      <label for="chosen_qty">Or buy a different number</label>
+      <div class="row">
+        <input id="chosen_qty" name="chosen_qty" type="number" inputmode="numeric" min="0" max="9999" step="1">
+        <button name="decision" value="change" style="margin-top:0">Use my number</button>
+      </div>
+      <label for="reason">Why? (optional)</label>
+      <input id="reason" name="reason" type="text" maxlength="500">
+      <div class="row">
+        <button name="decision" value="postpone">Not tomorrow</button>
+        <button name="decision" value="reject">No</button>
+      </div>
+    </form>
+    {% endif %}
+  </section>
+{% endif %}
+
+<a class="button primary" href="/entry">Enter a day's sales</a>
+<p class="note" style="margin-top:1rem">
+  {% if last_day %}Last saved day: {{ last_day.isoformat() }} ({{ days_saved }} days saved).{% else %}No days saved yet.{% endif %}
+</p>
+{% endblock %}

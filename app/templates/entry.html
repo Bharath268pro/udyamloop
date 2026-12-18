@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Enter a day · UdyamLoop{% endblock %}
+{% block content %}
+<h1>Enter a day's sales</h1>
+
+{% if questions %}
+<div class="error" role="alert">
+  <strong>Please check:</strong>
+  <ul>{% for q in questions %}<li>{{ q }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<form method="post" action="/entry">
+  <label for="day">Day</label>
+  <input id="day" name="day" type="date" value="{{ day }}" max="{{ max_day }}" required>
+
+  <fieldset style="border:0;padding:0;margin:0">
+    <legend style="font-weight:600;margin:.75rem 0 .35rem">Kind of day</legend>
+    <div class="choice">
+      {% for key, words in day_types.items() %}
+      <input type="radio" id="dt-{{ key }}" name="day_type" value="{{ key }}" {% if key == day_type %}checked{% endif %}>
+      <label class="pill" for="dt-{{ key }}">{{ words }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <label for="text">What happened today</label>
+  <textarea id="text" name="text" aria-describedby="hint" placeholder="bun bought 20 sold 14 left 6">{{ text }}</textarea>
+  <p id="hint" class="note">
+    One item per line, like <em>bun bought 20 sold 14 left 6</em>.
+    Add <em>soldout 18:30</em> if it ran out. Items: {% for name, label in items %}{{ name }}{% if not loop.last %}, {% endif %}{% endfor %}.
+  </p>
+  <button class="primary" name="action" value="check">Check</button>
+</form>
+<a class="button" href="/">Back</a>
+<p class="note" style="margin-top:1rem">Reader: {{ model_name }}.</p>
+{% endblock %}

@@ -123,6 +123,22 @@ def test_questions_block_readback(session, biz):
     assert any("left" in q for q in checked.questions)
 
 
+def test_missing_count_is_asked_once(session, biz):
+    checked, _ = run_entry(session, MODEL, biz, TODAY, "bun bought 20 sold 14")
+    assert [q for q in checked.questions if q.startswith("bun")] == ["bun: how many left? (for example: bun left 10)"]
+
+
+def test_missing_count_from_a_model_that_asks_nothing_is_still_caught(session, biz):
+    class Quiet:
+        name = "quiet"
+
+        def extract(self, text, item_names):
+            return Extraction((ProposedLine("bun", bought=20, sold=14),))
+
+    checked, _ = run_entry(session, Quiet(), biz, TODAY, "anything")
+    assert checked.questions == ("bun: left is missing.",)
+
+
 def test_impossible_counts_become_a_question(session, biz):
     checked, text = run_entry(session, MODEL, biz, TODAY, "bun bought 20 sold 15 left 6")
     assert not checked.ready and text is None

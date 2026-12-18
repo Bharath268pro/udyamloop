@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Is this right? · UdyamLoop{% endblock %}
+{% block content %}
+<h1>Is this right?</h1>
+<p class="muted">{{ heading }}</p>
+<ul class="plain">{% for line in lines %}<li>{{ line }}</li>{% endfor %}</ul>
+
+<form method="post" action="/entry/confirm">
+  <input type="hidden" name="day" value="{{ day }}">
+  <input type="hidden" name="day_type" value="{{ day_type }}">
+  <input type="hidden" name="text" value="{{ text }}">
+  <button class="primary">Yes, save</button>
+</form>
+<form method="post" action="/entry">
+  <input type="hidden" name="day" value="{{ day }}">
+  <input type="hidden" name="day_type" value="{{ day_type }}">
+  <input type="hidden" name="text" value="{{ text }}">
+  <button name="action" value="edit">No, change it</button>
+</form>
+<p class="note" style="margin-top:1rem">Nothing is saved until you press <em>Yes, save</em>.</p>
+{% endblock %}

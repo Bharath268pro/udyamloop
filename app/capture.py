@@ -77,7 +77,8 @@ def check_proposal(
         seen.add(line.item)
         gaps = _missing(line)
         if gaps:
-            questions.append(f"{line.item}: {', '.join(gaps)} is missing.")
+            if not any(q.startswith(f"{line.item}:") for q in extraction.questions):
+                questions.append(f"{line.item}: {', '.join(gaps)} is missing.")
             continue
         opening = line.opening
         if opening is None:

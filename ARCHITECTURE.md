@@ -1,6 +1,6 @@
 # UdyamLoop prototype architecture
 
-Status: **proposed** (D20, 2026-12-16). Implemented and tested so far: calculations (`app/calc.py`), the sample diary (`app/sample.py`), the first four tables (`app/records.py`), demand ranges (`app/forecast.py`), the purchase-quantity rule (`app/recommend.py`), and typed entry (`app/models.py`, `app/capture.py`). Typed entry uses a rule-based stand-in model, which is not generative AI; its results are tested for wiring only. The day type (normal, market, holiday) is always the owner's answer, never a model guess. Items that keep take yesterday's closing stock as opening stock; spoiling items open at zero. Everything else below is proposed. Modules start as single files and become packages when they grow.
+Status: **proposed** (D20, 2026-12-16). Implemented and tested so far: calculations (`app/calc.py`), the sample diary (`app/sample.py`), the first four tables (`app/records.py`), demand ranges (`app/forecast.py`), the purchase-quantity rule (`app/recommend.py`), typed entry (`app/models.py`, `app/capture.py`), the advice card in fixed wording (`app/cards.py`), and the mobile pages (`app/main.py`, `app/templates/`). Typed entry uses a rule-based stand-in model, which is not generative AI; its results are tested for wiring only. The day type (normal, market, holiday) is always the owner's answer, never a model guess. Items that keep take yesterday's closing stock as opening stock; spoiling items open at zero. Everything else below is proposed. Modules start as single files and become packages when they grow.
 
 Generative AI handles speech, extraction and explanation. Ordinary code handles every amount, range and choice of action. A number checker stops any message whose figures do not match a calculated value.
 
@@ -43,6 +43,10 @@ flowchart TD
 | `checker/` | Extracts every number from generated text and matches it to calculated values; regenerate once, then template | No |
 | `outcome/` | Compares days after an action with comparable days before it | No |
 
+## Pages (implemented)
+
+Server-rendered HTML forms, no JavaScript, large text and buttons. `GET /` shows one card for tomorrow; the owner picks whether tomorrow is a normal or market day. `GET/POST /entry` checks a typed day and shows the read-back; `POST /entry/confirm` checks the text again and saves; `POST /choice` recomputes the card on the server before storing the answer, so nothing the browser sends back is trusted. The card wording is fixed English (`template-v1`) until the language model and a Hindi reviewer are in place.
+
 ## Data model (first cut)
 
 Implemented (money in whole paise; each line keeps that day's cost and price):
@@ -58,6 +62,8 @@ Planned:
 - `Recommendation(id, business_id, date, kind, item_id, finding_json, action_json, model_revision)`
 - `Choice(recommendation_id, decision, reason, decided_at)` (accept, change, postpone, reject)
 - `Outcome(recommendation_id, baseline_json, after_json, computed_at)`
+
+Implemented for the card: `Recommendation(business_id, for_day, day_type, item, kind, current_qty, suggested_qty, card_text, figures_json, template, created_at)`, one per business per day, storing the card exactly as shown; and `Choice(recommendation_id, decision, chosen_qty, reason, decided_at)` with decision accept, change, postpone or reject.
 
 Every generated message is stored with model id, settings, input and output, so runs can be reproduced.
 
