@@ -1,18 +1,25 @@
 {% extends "base.html" %}
 {% block title %}Enter a day · UdyamLoop{% endblock %}
 {% block content %}
-<h1>Enter a day's sales</h1>
+<h1>{% if mode == "correct" %}Correct {{ day }}{% else %}Enter a day's sales{% endif %}</h1>
+{% if mode == "correct" %}<p class="note">The old figures are kept in a record of corrections.</p>{% endif %}
 
 {% if questions %}
 <div class="error" role="alert">
   <strong>Please check:</strong>
   <ul>{% for q in questions %}<li>{{ q }}</li>{% endfor %}</ul>
+  {% if saved_link %}<p style="margin:.5rem 0 0"><a href="{{ saved_link }}">Correct the saved day instead</a></p>{% endif %}
 </div>
 {% endif %}
 
 <form method="post" action="/entry">
+  <input type="hidden" name="mode" value="{{ mode }}">
+  {% if mode == "correct" %}
+  <input type="hidden" name="day" value="{{ day }}">
+  {% else %}
   <label for="day">Day</label>
   <input id="day" name="day" type="date" value="{{ day }}" max="{{ max_day }}" required>
+  {% endif %}
 
   <fieldset style="border:0;padding:0;margin:0">
     <legend style="font-weight:600;margin:.75rem 0 .35rem">Kind of day</legend>
@@ -24,11 +31,11 @@
     </div>
   </fieldset>
 
-  <label for="text">What happened today</label>
+  <label for="text">{% if mode == "correct" %}What happened that day{% else %}What happened today{% endif %}</label>
   <textarea id="text" name="text" aria-describedby="hint" placeholder="bun bought 20 sold 14 left 6">{{ text }}</textarea>
   <p id="hint" class="note">
     One item per line, like <em>bun bought 20 sold 14 left 6</em>.
-    Add <em>soldout 18:30</em> if it ran out. Items: {% for name, label in items %}{{ name }}{% if not loop.last %}, {% endif %}{% endfor %}.
+    Add <em>soldout 18:30</em> if it ran out. Items: {{ items | join(", ") }}.
   </p>
   <button class="primary" name="action" value="check">Check</button>
 </form>

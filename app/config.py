@@ -1,4 +1,4 @@
-"""Settings from environment variables. No secrets are read here yet."""
+"""Settings from environment variables. No secrets are read here."""
 
 from __future__ import annotations
 
@@ -6,18 +6,20 @@ import os
 from dataclasses import dataclass
 from typing import Mapping
 
+_TRUE, _FALSE = ("1", "true", "yes"), ("0", "false", "no")
+
 
 @dataclass(frozen=True)
 class Settings:
     database_url: str = "sqlite:///udyamloop.db"
-    seed_sample: bool = True  # start with the invented sample stall when the database is empty
+    secure_cookies: bool = False  # set to 1 when served over HTTPS
 
 
 def load_settings(env: Mapping[str, str] = os.environ) -> Settings:
-    seed = env.get("UDYAMLOOP_SEED_SAMPLE", "1").strip().lower()
-    if seed not in ("0", "1", "true", "false", "yes", "no"):
-        raise ValueError(f"UDYAMLOOP_SEED_SAMPLE must be 1 or 0, got {seed!r}")
+    secure = env.get("UDYAMLOOP_SECURE_COOKIES", "0").strip().lower()
+    if secure not in _TRUE + _FALSE:
+        raise ValueError(f"UDYAMLOOP_SECURE_COOKIES must be 1 or 0, got {secure!r}")
     return Settings(
         database_url=env.get("DATABASE_URL", Settings.database_url),
-        seed_sample=seed in ("1", "true", "yes"),
+        secure_cookies=secure in _TRUE,
     )

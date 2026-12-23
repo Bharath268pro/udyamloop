@@ -15,7 +15,13 @@ A GenAI companion that helps owners of tea and snack stalls make one better deci
 | Advice card in fixed English wording; a test checks every number on it comes from the calculations | `app/cards.py` | implemented, tested |
 | Mobile pages: tomorrow's card, enter a day, read-back, accept / change / not tomorrow / no | `app/main.py`, `app/templates/` | implemented, tested, checked by hand at phone size |
 | Stored cards and the owner's answers | `app/records.py` | implemented, tested |
-| Margin rule, outcome check, speech, hosted language model, number checker for generated text, Hindi wording | not started | proposed |
+| Outcome check: days after an accepted plan against comparable days before, and how often the plan was kept | `app/outcome.py` | implemented, tested, checked by hand at phone size |
+| Correct a saved day; the old figures are kept in a `Correction` record | `app/records.py`, `app/capture.py`, `/days` | implemented, tested, checked by hand at phone size |
+| Products: add, edit, retire and restore items; new prices count from the next day entered | `app/products.py`, `/products` | implemented, tested, checked by hand at phone size |
+| Sign-up, sign-in and sign-out; scrypt-hashed passwords; only a hash of the session token is stored; each owner sees only their own business | `app/auth.py` | implemented, tested, checked by hand at phone size |
+| Diagnostic test scored per skill; skill record the owner can correct | `app/learning.py`, `data/course/diagnostic.json` | implemented, tested; **questions are AI-drafted, awaiting team review** |
+| Course recommendation and Level 1 lectures with read-aloud (browser speech); Levels 2 and 3 listed only | `app/learning.py`, `data/course/course.json` | implemented, tested; **lectures are AI-drafted in English, awaiting team review; Hindi not written** |
+| Personalized examples and simulation tests, hosted language model, number checker for generated text | not started | proposed (sprint S3) |
 
 ## Setup
 
@@ -27,11 +33,11 @@ uv run pytest
 uv run uvicorn app.main:create_app --factory --port 8765
 ```
 
-Then open http://127.0.0.1:8765 in a browser. On first start the app creates `udyamloop.db` with the invented sample stall. Delete that file to start again. This is a local prototype with no login: do not put it on the internet as it is.
+Then open http://127.0.0.1:8765/signup in a browser and create an account; tick the sample stall option to start with invented history. Accounts and records are kept in `udyamloop.db`; delete it to start again. This is a local prototype with no login: do not put it on the internet as it is.
 
 On Windows, if `uv` is not on your PATH, use `py -3.12 -m uv` in place of `uv`.
 
-Later, for the app: keep keys in a `.env` file that git never commits. Required later: `ANTHROPIC_API_KEY`, `SARVAM_API_KEY`. Optional: `ANTHROPIC_MODEL` (default `claude-opus-5-5`), `DATABASE_URL` (default `sqlite:///udyamloop.db`), `UDYAMLOOP_SEED_SAMPLE` (default `1`: load the invented sample stall into an empty database).
+Later, for the app: keep keys in a `.env` file that git never commits. Required later: `ANTHROPIC_API_KEY`, `SARVAM_API_KEY`. Optional: `ANTHROPIC_MODEL` (default `claude-opus-5-5`), `DATABASE_URL` (default `sqlite:///udyamloop.db`), `UDYAMLOOP_SECURE_COOKIES` (default `0`; set `1` when served over HTTPS).
 
 ## Data
 

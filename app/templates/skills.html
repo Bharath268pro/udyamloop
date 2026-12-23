@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Me · UdyamLoop{% endblock %}
+{% block content %}
+<h1>{{ owner.name }}</h1>
+<h2>Your skills</h2>
+<p class="muted">Each skill shows what the quick check found. If it looks wrong, change it: your word counts.</p>
+{% if not skills %}<p><a href="/diagnostic">Take the quick check</a> to see your skills.</p>{% endif %}
+<ul class="plain">
+  {% for key, title in skill_titles.items() if key in skills %}
+  {% set ev = skills[key] %}
+  <li>
+    <strong>{{ title }}</strong>: {{ state_words[ev.state] }}<br>
+    <span class="note">{{ ev.detail }}</span>
+    <form method="post" action="/skills" class="row" style="margin-top:.4rem">
+      <input type="hidden" name="skill" value="{{ key }}">
+      <label for="state-{{ key }}" style="position:absolute;left:-9999px">Change {{ title }}</label>
+      <select id="state-{{ key }}" name="state" style="font:inherit;min-height:44px;border-radius:10px;padding:0 .5rem">
+        {% for s, w in state_words.items() %}<option value="{{ s }}" {% if s == ev.state %}selected{% endif %}>{{ w }}</option>{% endfor %}
+      </select>
+      <button style="margin-top:0">Change</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+<h2>Language for lessons</h2>
+<form method="post" action="/language" class="choice">
+  <button name="language" value="hi" {% if owner.language == "hi" %}class="primary"{% endif %}>हिन्दी</button>
+  <button name="language" value="en" {% if owner.language == "en" %}class="primary"{% endif %}>English</button>
+</form>
+{% endblock %}

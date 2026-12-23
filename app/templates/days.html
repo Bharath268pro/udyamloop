@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Saved days · UdyamLoop{% endblock %}
+{% block content %}
+<h1>Saved days</h1>
+<p class="muted">Newest first. Choose a day to correct its figures.</p>
+{% if days %}
+<ul class="plain">
+  {% for d in days %}
+  <li><a href="/days/{{ d.day.isoformat() }}/edit">{{ d.day.isoformat() }}</a>
+    <span class="muted">· {{ day_words[d.day_type] }}{% if d.source == "sample" %} · sample{% endif %}</span></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No days saved yet.</p>
+{% endif %}
+<a class="button" href="/">Back</a>
+{% endblock %}

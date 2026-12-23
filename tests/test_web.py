@@ -18,10 +18,22 @@ def engine():
     return make_engine("sqlite://")
 
 
+SIGNUP = {"name": "Test Owner", "email": "owner@example.invalid", "password": "test-only-pass",
+          "language": "en", "sample": "on", "consent": "on"}
+
+
+def signed_in(app, **kw) -> TestClient:
+    """A browser that has created an account with the invented sample stall. Test values only."""
+    c = TestClient(app)
+    r = c.post("/signup", data={**SIGNUP, **kw}, follow_redirects=False)
+    assert r.status_code == 303, r.text
+    return c
+
+
 @pytest.fixture()
 def client(engine):
-    app = create_app(Settings(database_url="unused", seed_sample=True), engine=engine, today=lambda: TODAY)
-    return TestClient(app)
+    app = create_app(Settings(database_url="unused"), engine=engine, today=lambda: TODAY)
+    return signed_in(app)
 
 
 def day_count(engine) -> int:
@@ -101,7 +113,7 @@ def test_edit_returns_form_with_text_kept(client):
 
 def test_confirm_saves_and_returns_home(client, engine):
     r = client.post("/entry/confirm", data=form(), follow_redirects=False)
-    assert r.status_code == 303 and r.headers["location"] == "/?saved_day=2026-12-13"
+    assert r.status_code == 303 and r.headers["location"] == "/?saved_day=2026-12-13&word=saved"
     assert day_count(engine) == 13
     home = client.get(r.headers["location"])
     assert "Saved 2026-12-13." in home.text
@@ -183,7 +195,7 @@ def test_second_answer_for_same_day_is_refused(client):
 def test_postpone_and_reject_store_no_quantity(engine):
     for decision, words in (("postpone", "not tomorrow"), ("reject", "you said no")):
         app = create_app(Settings(database_url="unused"), engine=make_engine("sqlite://"), today=lambda: TODAY)
-        c = TestClient(app)
+        c = signed_in(app)
         c.post("/choice", data=choice(decision=decision))
         assert words in c.get("/").text
 
@@ -203,14 +215,195 @@ def test_full_loop_through_pages(client, engine):
 # ---- settings -------------------------------------------------------------------
 
 def test_settings_from_environment():
-    s = load_settings({"DATABASE_URL": "sqlite:///x.db", "UDYAMLOOP_SEED_SAMPLE": "0"})
-    assert s == Settings(database_url="sqlite:///x.db", seed_sample=False)
+    s = load_settings({"DATABASE_URL": "sqlite:///x.db", "UDYAMLOOP_SECURE_COOKIES": "1"})
+    assert s == Settings(database_url="sqlite:///x.db", secure_cookies=True)
     assert load_settings({}) == Settings()
     with pytest.raises(ValueError):
-        load_settings({"UDYAMLOOP_SEED_SAMPLE": "maybe"})
+        load_settings({"UDYAMLOOP_SECURE_COOKIES": "maybe"})
 
 
-def test_empty_database_without_sample_refuses_clearly():
-    app = create_app(Settings(database_url="unused", seed_sample=False), engine=make_engine("sqlite://"))
-    with pytest.raises(RuntimeError, match="no business"):
-        TestClient(app).get("/")
+# ---- Sprint 1: correcting a saved day -----------------------------------------
+
+LAST = "2026-12-12"  # last day of the invented diary, a market day
+
+
+def test_saved_days_page_lists_newest_first(client):
+    r = client.get("/days")
+    assert r.status_code == 200
+    assert r.text.index("2026-12-12") < r.text.index("2026-11-30")
+
+
+def test_edit_page_prefills_the_saved_figures(client):
+    r = client.get(f"/days/{LAST}/edit")
+    assert r.status_code == 200
+    assert "Correct 2026-12-12" in r.text
+    assert "bun bought 20 sold 20 left 0 soldout 18:30" in r.text
+    assert "biscuit bought 0 sold 7 left" in r.text and "opening" in r.text
+    assert 'value="market" checked' in r.text
+
+
+def test_edit_unknown_day_is_refused(client):
+    assert client.get("/days/2026-12-25/edit").status_code == 404
+    assert client.get("/days/not-a-day/edit").status_code == 404
+
+
+def test_new_entry_for_saved_day_points_to_correction(client):
+    r = client.post("/entry", data=form(day=LAST))
+    assert r.status_code == 409 and f"/days/{LAST}/edit" in r.text
+
+
+def correct_form(text, **kw):
+    base = {"day": LAST, "day_type": "market", "text": text, "mode": "correct"}
+    base.update(kw)
+    return base
+
+
+def current_market_text(client):
+    import html, re
+    page = client.get(f"/days/{LAST}/edit").text
+    return html.unescape(re.search(r'<textarea[^>]*>(.*?)</textarea>', page, re.S).group(1))
+
+
+def test_correction_replaces_the_day_and_keeps_the_old_figures(client, engine):
+    from app.records import Correction, entry_for_day, lines_for_entry
+
+    text = current_market_text(client).replace("tea bought 70 sold 68 left 2", "tea bought 70 sold 65 left 5")
+    r = client.post("/entry", data=correct_form(text))
+    assert r.status_code == 200 and "Yes, save the correction" in r.text
+    r = client.post("/entry/confirm", data=correct_form(text), follow_redirects=False)
+    assert r.headers["location"] == f"/?saved_day={LAST}&word=corrected"
+    assert "Corrected 2026-12-12." in client.get(r.headers["location"]).text
+    with Session(engine) as s:
+        entry = entry_for_day(s, 1, date(2026, 12, 12))
+        tea = {it.name: ln for ln, it in lines_for_entry(s, entry.id)}["tea"]
+        assert (tea.sold, tea.left) == (65, 5)
+        (corr,) = s.exec(select(Correction)).all()
+        assert '"sold": 68' in corr.old_lines_json and corr.old_day_type == "market"
+    assert day_count(engine) == 12
+
+
+def test_correction_of_unsaved_day_is_refused(client):
+    r = client.post("/entry/confirm", data=correct_form(GOOD, day="2026-12-13", day_type="normal"))
+    assert r.status_code == 404 and "nothing to correct" in r.text
+
+
+def test_correction_still_checks_the_arithmetic(client, engine):
+    r = client.post("/entry/confirm", data=correct_form("bun bought 20 sold 25 left 0"))
+    assert r.status_code == 422
+
+
+def test_correction_that_breaks_next_days_opening_is_refused(client):
+    """Biscuits keep: changing 2 Dec's closing count would contradict 3 Dec's opening count."""
+    page = client.get("/days/2026-12-02/edit").text
+    import html, re
+    text = html.unescape(re.search(r'<textarea[^>]*>(.*?)</textarea>', page, re.S).group(1))
+    import re as _re
+    m = _re.search(r"biscuit bought (\d+) sold (\d+) left (\d+) opening (\d+)", text)
+    bought, sold, left, opening = map(int, m.groups())
+    changed = text.replace(m.group(0), f"biscuit bought {bought} sold {sold - 1} left {left + 1} opening {opening}")
+    r = client.post("/entry/confirm", data={"day": "2026-12-02", "day_type": "normal", "text": changed, "mode": "correct"})
+    assert r.status_code == 422 and "must end with" in r.text
+
+
+# ---- Sprint 1: outcome on the home page ---------------------------------------
+
+def test_outcome_appears_after_an_accepted_plan_and_a_new_day(engine):
+    days = iter([date(2026, 12, 13), date(2026, 12, 14), date(2026, 12, 15)])
+    current = {"d": next(days)}
+    app = create_app(Settings(database_url="unused"), engine=engine, today=lambda: current["d"])
+    c = signed_in(app)
+    c.post("/choice", data={"day_type": "normal", "item": "bun", "kind": "buy_less", "decision": "accept"})
+    current["d"] = next(days)  # 14 Dec: the plan starts today
+    home = c.get("/").text
+    assert "Bun: your plan of 13 a day started 14 Dec" in home
+    c.post("/entry/confirm", data={"day": "2026-12-14", "day_type": "normal",
+                                   "text": "bun bought 13 sold 13 left 0\ntea bought 50 sold 45 left 5"})
+    home = c.get("/").text
+    assert "Bun since 14 Dec: you planned 13 a day" in home
+    assert "You bought 13 on 1 of 1 normal day." in home
+    assert "Too early to judge" in home
+
+
+def test_no_outcome_without_an_accepted_plan(client):
+    assert "you planned" not in client.get("/").text
+
+
+# ---- Sprint 1: products --------------------------------------------------------
+
+def product(**kw):
+    base = {"name": "samosa", "label_en": "Samosa", "label_hi": "समोसा", "price": "15", "cost": "9"}
+    base.update(kw)
+    return base
+
+
+def test_products_page_lists_items_with_margins(client):
+    r = client.get("/products")
+    assert "Bun" in r.text and "Sells at ₹8, costs ₹5" in r.text and "Keeps ₹3 on each one." in r.text
+    assert "(your estimate)" in r.text  # tea
+
+
+def test_add_product_then_enter_it(client, engine):
+    r = client.post("/products/save", data=product(), follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/products?saved=samosa"
+    assert "Sells at ₹15, costs ₹9" in client.get("/products").text
+    r = client.post("/entry", data=form(text="samosa bought 30 sold 28 left 2"))
+    assert "Samosa: bought 30, sold 28, left 2" in r.text
+
+
+@pytest.mark.parametrize(
+    "fields, words",
+    [
+        ({"name": "Samosa Big"}, "one word in small letters"),
+        ({"name": "bun"}, "already an item called bun"),
+        ({"price": "abc"}, "Price: type a number"),
+        ({"cost": "-1"}, "Cost: must be between"),
+        ({"price": "8.555"}, "two digits"),
+        ({"keeps": "on", "made_as_needed": "on"}, "Untick one"),
+    ],
+)
+def test_bad_product_forms_are_explained(client, fields, words):
+    r = client.post("/products/save", data=product(**fields))
+    assert r.status_code == 422 and words in r.text
+
+
+def test_edit_price_keeps_saved_days_unchanged(client, engine):
+    from app.records import Item, day_records
+    from app.calc import day_summary
+
+    with Session(engine) as s:
+        bun = s.exec(select(Item).where(Item.name == "bun")).one()
+        before = [day_summary(r.lines).revenue for r in day_records(s, 1)]
+    r = client.get(f"/products/{bun.id}")
+    assert 'value="8"' in r.text and 'value="5"' in r.text
+    client.post("/products/save", data=product(item_id=str(bun.id), name="bun", label_en="Bun", price="10", cost="5"))
+    with Session(engine) as s:
+        assert [day_summary(r.lines).revenue for r in day_records(s, 1)] == before
+    assert "Sells at ₹10, costs ₹5" in client.get("/products").text
+
+
+def test_retired_item_cannot_be_entered_and_can_be_restored(client, engine):
+    from app.records import Item
+
+    with Session(engine) as s:
+        puff = s.exec(select(Item).where(Item.name == "puff")).one()
+    client.post(f"/products/{puff.id}/active", data={"active": "0"})
+    assert "Restore puff" in client.get("/products").text
+    r = client.post("/entry", data=form(text="puff bought 5 sold 5 left 0"))
+    assert r.status_code == 422 and "puff is retired" in r.text
+    assert "puff" not in client.get("/entry").text.split("Items:")[1].split(".")[0]
+    client.post(f"/products/{puff.id}/active", data={"active": "1"})
+    assert client.post("/entry", data=form(text="puff bought 5 sold 5 left 0")).status_code == 200
+
+
+def test_retired_item_gets_no_card(client, engine):
+    from app.records import Item
+
+    with Session(engine) as s:
+        bun = s.exec(select(Item).where(Item.name == "bun")).one()
+    client.post(f"/products/{bun.id}/active", data={"active": "0"})
+    home = client.get("/").text
+    assert "Bun: buy" not in home and "Puff: try 6" in home
+
+
+def test_unknown_product_redirects(client):
+    assert client.get("/products/999", follow_redirects=False).status_code == 303

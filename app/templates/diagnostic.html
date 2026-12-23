@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Quick check · UdyamLoop{% endblock %}
+{% block content %}
+<h1>A quick check</h1>
+<p>Six short questions about running a stall. There is no pass or fail: the answers only choose where your lessons start.</p>
+{% if test.draft %}<p class="note">{{ test.note }}</p>{% endif %}
+{% if missing %}<p class="error" role="alert">Please answer every question. {{ missing | length }} still need an answer.</p>{% endif %}
+<form method="post" action="/diagnostic">
+  {% for q in test.questions %}
+  <fieldset class="q">
+    <legend>{{ loop.index }}. {{ q.text }}</legend>
+    {% for opt in q.options %}
+    <label class="opt"><input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}" {% if answers.get(q.id) == loop.index0|string %}checked{% endif %}> {{ opt }}</label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button class="primary">See my lessons</button>
+</form>
+{% endblock %}

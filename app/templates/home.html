@@ -3,8 +3,16 @@
 {% block content %}
 <h1>{{ biz.name }}</h1>
 
-{% if saved_day %}<p class="ok" role="status">Saved {{ saved_day }}.</p>{% endif %}
+{% if saved_day %}<p class="ok" role="status">{{ saved_word }} {{ saved_day }}.</p>{% endif %}
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if outcome %}
+<section class="card" aria-labelledby="outcome-head">
+  <h2 id="outcome-head">{{ outcome.headline }}</h2>
+  {% for line in outcome.lines %}<p>{{ line }}</p>{% endfor %}
+  {% if outcome.note %}<p class="note">{{ outcome.note }}</p>{% endif %}
+</section>
+{% endif %}
 
 <p class="muted">Tomorrow, {{ for_day.isoformat() }}, will be a:</p>
 <nav class="choice" aria-label="Kind of day tomorrow">
@@ -52,6 +60,10 @@
 {% endif %}
 
 <a class="button primary" href="/entry">Enter a day's sales</a>
+<div class="row">
+  <a class="button" href="/days">Saved days</a>
+  <a class="button" href="/products">Products</a>
+</div>
 <p class="note" style="margin-top:1rem">
   {% if last_day %}Last saved day: {{ last_day.isoformat() }} ({{ days_saved }} days saved).{% else %}No days saved yet.{% endif %}
 </p>

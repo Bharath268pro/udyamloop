@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in · UdyamLoop{% endblock %}
+{% block content %}
+<h1>Sign in</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/login">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" value="{{ email }}" autocomplete="email" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button class="primary">Sign in</button>
+</form>
+<p style="margin-top:1rem">New here? <a href="/signup">Create an account</a></p>
+<p class="note">Forgotten passwords cannot be reset yet in this prototype.</p>
+{% endblock %}

@@ -133,6 +133,17 @@ class Choice(SQLModel, table=True):
     decided_at: datetime = Field(default_factory=_utcnow)
 
 
+class Correction(SQLModel, table=True):
+    """A saved day the owner corrected: the old figures are kept, so nothing is silently rewritten."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    business_id: int = Field(foreign_key="business.id", index=True)
+    day: date
+    old_day_type: str
+    old_lines_json: str
+    corrected_at: datetime = Field(default_factory=_utcnow)
+
+
 @dataclass(frozen=True)
 class LineInput:
     """One item's confirmed figures for a day, before saving."""
@@ -374,3 +385,144 @@ def choice_for_day(session: Session, business_id: int, for_day: date) -> tuple[R
         .where(Choice.recommendation_id == Recommendation.id)
     ).first()
     return None if row is None else (row[0], row[1])
+
+
+
+def entry_for_day(session: Session, business_id: int, day: date) -> DayEntry | None:
+    return session.exec(
+        select(DayEntry).where(DayEntry.business_id == business_id).where(DayEntry.day == day)
+    ).first()
+
+
+def lines_for_entry(session: Session, entry_id: int) -> list[tuple[ItemLine, Item]]:
+    return list(
+        session.exec(
+            select(ItemLine, Item)
+            .where(ItemLine.entry_id == entry_id)
+            .where(ItemLine.item_id == Item.id)
+            .order_by(Item.name)
+        ).all()
+    )
+
+
+def replace_day(
+    session: Session,
+    business_id: int,
+    day: date,
+    lines: Iterable[LineInput],
+    *,
+    day_type: str = "normal",
+    source: str = "typed",
+) -> DayEntry:
+    """Replace a saved day with corrected figures, keeping the old figures in ``Correction``.
+
+    Refuses (``ValueError``) when a corrected closing count of an item that keeps no longer
+    matches the opening count of the next saved day. Nothing is written if anything fails.
+    """
+    old = entry_for_day(session, business_id, day)
+    if old is None:
+        raise LookupError(f"{day} is not saved")
+    lines = list(lines)
+    items = items_by_name(session, business_id)
+    for ln in lines:
+        it = items[ln.item]
+        if it.perishable:
+            continue
+        nxt = session.exec(
+            select(ItemLine, DayEntry)
+            .where(ItemLine.item_id == it.id)
+            .where(ItemLine.entry_id == DayEntry.id)
+            .where(DayEntry.business_id == business_id)
+            .where(DayEntry.day > day)
+            .order_by(DayEntry.day)
+            .limit(1)
+        ).first()
+        if nxt is not None and nxt[0].opening != ln.left:
+            raise ValueError(
+                f"{ln.item}: {nxt[1].day.isoformat()} started with {nxt[0].opening}, "
+                f"so {day.isoformat()} must end with {nxt[0].opening}. Correct that day too, or keep left at {nxt[0].opening}."
+            )
+    old_lines = [
+        {"item": it.name, "opening": ln.opening, "bought": ln.bought, "sold": ln.sold, "left": ln.left,
+         "sold_out_time": ln.sold_out_time.isoformat() if ln.sold_out_time else None,
+         "unit_cost_paise": ln.unit_cost_paise, "price_paise": ln.price_paise}
+        for ln, it in lines_for_entry(session, old.id)
+    ]
+    session.add(Correction(business_id=business_id, day=day, old_day_type=old.day_type,
+                           old_lines_json=json.dumps(old_lines, sort_keys=True)))
+    for ln, _ in lines_for_entry(session, old.id):
+        session.delete(ln)
+    session.flush()
+    session.delete(old)
+    session.flush()
+    return save_day(session, business_id, day, lines, day_type=day_type, source=source)
+
+
+def acted_plans(session: Session, business_id: int) -> list[tuple[Recommendation, Choice]]:
+    """Cards the owner accepted or changed, oldest first."""
+    rows = session.exec(
+        select(Recommendation, Choice)
+        .where(Recommendation.business_id == business_id)
+        .where(Choice.recommendation_id == Recommendation.id)
+        .where(Choice.decision.in_(("accept", "change")))
+        .order_by(Recommendation.for_day)
+    ).all()
+    return [(r, c) for r, c in rows]
+
+
+# ---- owners, sign-in and learning (Sprint 2) ------------------------------------
+
+LANGUAGES = ("en", "hi")
+SKILL_STATES = ("not_yet_shown", "practising", "shown")
+PROGRESS_STATES = ("reading", "read", "passed")
+
+
+class Owner(SQLModel, table=True):
+    """The person who runs a business. Only what sign-in and teaching need is kept."""
+
+    __table_args__ = (CheckConstraint(f"language IN {LANGUAGES}", name="owner_language_known"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    business_id: int = Field(foreign_key="business.id", index=True)
+    name: str
+    email: str = Field(unique=True, index=True)
+    password_hash: str
+    language: str = "en"
+    consented_at: datetime = Field(default_factory=_utcnow)
+    created_at: datetime = Field(default_factory=_utcnow)
+
+
+class LoginSession(SQLModel, table=True):
+    """A signed-in browser. Only a hash of the cookie's token is stored."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    token_hash: str = Field(unique=True, index=True)
+    expires_at: datetime
+
+
+class SkillEvidence(SQLModel, table=True):
+    """One piece of evidence about one skill. The latest row is the current state."""
+
+    __table_args__ = (CheckConstraint(f"state IN {SKILL_STATES}", name="skill_state_known"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    skill: str
+    state: str
+    source: str  # diagnostic | owner | module_test
+    detail: str = ""
+    created_at: datetime = Field(default_factory=_utcnow)
+
+
+class ModuleProgress(SQLModel, table=True):
+    __table_args__ = (
+        UniqueConstraint("owner_id", "module_id"),
+        CheckConstraint(f"status IN {PROGRESS_STATES}", name="progress_state_known"),
+    )
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    module_id: str
+    status: str
+    updated_at: datetime = Field(default_factory=_utcnow)

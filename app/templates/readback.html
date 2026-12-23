@@ -9,12 +9,14 @@
   <input type="hidden" name="day" value="{{ day }}">
   <input type="hidden" name="day_type" value="{{ day_type }}">
   <input type="hidden" name="text" value="{{ text }}">
-  <button class="primary">Yes, save</button>
+  <input type="hidden" name="mode" value="{{ mode }}">
+  <button class="primary">{% if mode == "correct" %}Yes, save the correction{% else %}Yes, save{% endif %}</button>
 </form>
 <form method="post" action="/entry">
   <input type="hidden" name="day" value="{{ day }}">
   <input type="hidden" name="day_type" value="{{ day_type }}">
   <input type="hidden" name="text" value="{{ text }}">
+  <input type="hidden" name="mode" value="{{ mode }}">
   <button name="action" value="edit">No, change it</button>
 </form>
 <p class="note" style="margin-top:1rem">Nothing is saved until you press <em>Yes, save</em>.</p>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} · UdyamLoop{% endblock %}
+{% block content %}
+<p class="muted">{{ level.title }}</p>
+<h1>{{ module.title }}</h1>
+{% if draft %}<p class="note">Draft lesson written with AI help, awaiting review by the team.</p>{% endif %}
+{% if missing_language %}<p class="note">The Hindi version of this lesson is not written yet, so it is shown in English.</p>{% endif %}
+<button type="button" id="speak" data-lang="{{ 'hi-IN' if language == 'hi' else 'en-IN' }}" hidden>Read aloud</button>
+<div id="lecture" class="lecture" lang="{{ language }}">
+  {% for p in paragraphs %}<p>{{ p }}</p>{% endfor %}
+</div>
+<form method="post" action="/learn/{{ module.id }}/read">
+  <button class="primary">I have read this</button>
+</form>
+<p class="note">A short test built from your own stall comes after each lesson (coming next).</p>
+<a class="button" href="/learn">Back to the course</a>
+<script>
+(function () {
+  var b = document.getElementById('speak');
+  if (!('speechSynthesis' in window)) return;
+  b.hidden = false;
+  var on = false;
+  function stop() { window.speechSynthesis.cancel(); on = false; b.textContent = 'Read aloud'; }
+  b.addEventListener('click', function () {
+    if (on) { stop(); return; }
+    var u = new SpeechSynthesisUtterance(document.getElementById('lecture').innerText);
+    u.lang = b.dataset.lang; u.rate = 0.95; u.onend = stop;
+    window.speechSynthesis.speak(u); on = true; b.textContent = 'Stop reading';
+  });
+  window.addEventListener('pagehide', stop);
+})();
+</script>
+{% endblock %}

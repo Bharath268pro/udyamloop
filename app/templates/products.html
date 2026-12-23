@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Products · UdyamLoop{% endblock %}
+{% block content %}
+<h1>Products</h1>
+{% if saved %}<p class="ok" role="status">Saved {{ saved }}.</p>{% endif %}
+<p class="muted">A new price or cost counts from the next day you enter. Days already saved keep their figures.</p>
+
+<ul class="plain">
+  {% for r in active %}
+  <li>
+    <a href="/products/{{ r.item.id }}"><strong>{{ r.item.label_en or r.item.name }}</strong></a>
+    <span class="muted">({{ r.item.name }})</span><br>
+    Sells at {{ r.price }}, costs {{ r.cost }}{% if r.item.cost_estimated %} (your estimate){% endif %}.
+    {% if r.losing %}<strong>Loses {{ r.margin[1:] }} on each one.</strong>{% else %}Keeps {{ r.margin }} on each one.{% endif %}<br>
+    <span class="note">{% if r.item.perishable %}Thrown away at closing{% else %}Keeps overnight{% endif %}{% if not r.item.made_once_a_day %} · made as needed{% endif %}</span>
+    <form method="post" action="/products/{{ r.item.id }}/active" style="margin:0">
+      <input type="hidden" name="active" value="0">
+      <button style="min-height:44px">Retire {{ r.item.name }}</button>
+    </form>
+  </li>
+  {% else %}
+  <li>No products yet.</li>
+  {% endfor %}
+</ul>
+
+<a class="button primary" href="/products/new">Add a product</a>
+
+{% if retired %}
+<h2 style="margin-top:1.5rem">Retired</h2>
+<p class="muted">Kept in your history. Restore one to record it again.</p>
+<ul class="plain">
+  {% for r in retired %}
+  <li>{{ r.item.label_en or r.item.name }} <span class="muted">({{ r.item.name }})</span>
+    <form method="post" action="/products/{{ r.item.id }}/active" style="margin:0">
+      <input type="hidden" name="active" value="1">
+      <button style="min-height:44px">Restore {{ r.item.name }}</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+<a class="button" href="/">Back</a>
+{% endblock %}

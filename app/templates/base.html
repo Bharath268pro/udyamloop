@@ -25,7 +25,7 @@
   .error { background: var(--bad-bg); border: 1px solid var(--bad-line); border-radius: 10px; padding: .6rem .75rem; margin-bottom: 1rem; }
   .error ul { margin: .25rem 0 0; padding-left: 1.2rem; }
   label { display: block; font-weight: 600; margin: .75rem 0 .35rem; }
-  input[type=date], input[type=number], input[type=text], textarea {
+  input[type=date], input[type=number], input[type=text], input[type=email], input[type=password], select, textarea {
     width: 100%; font: inherit; padding: .65rem .75rem; border: 1px solid #b9b0a2; border-radius: 10px; background: #fff; }
   textarea { min-height: 9rem; }
   button, .button { display: block; width: 100%; min-height: 52px; margin: .6rem 0 0; padding: .7rem 1rem;
@@ -42,14 +42,34 @@
   .choice input { position: absolute; opacity: 0; }
   .choice input:checked + label.pill { background: var(--accent); color: var(--accent-ink); }
   .choice input:focus-visible + label.pill { outline: 3px solid #f0a400; outline-offset: 2px; }
+  input[type=checkbox] { width: 1.5rem; height: 1.5rem; vertical-align: middle; margin: 0 .6rem 0 0; accent-color: var(--accent); }
+  .check { display: flex; align-items: center; min-height: 48px; font-weight: 400; margin: .25rem 0; }
   ul.plain { list-style: none; padding: 0; margin: 0 0 1rem; }
   ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  ul.plain li > a { display: inline-block; min-height: 44px; padding: .55rem 0; }
   .muted { color: var(--quiet); }
+  nav.top { display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; margin: 0 0 .75rem; font-size: .95rem; }
+  nav.top a { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  nav.top form { margin: 0 0 0 auto; }
+  button.link { width: auto; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--quiet); font-weight: 400; text-decoration: underline; }
+  .q { border: 1px solid var(--line); border-radius: 14px; padding: .9rem; margin: 1rem 0; background: var(--card); }
+  .q legend { font-weight: 600; padding: 0 .25rem; }
+  .opt { display: flex; gap: .6rem; align-items: center; min-height: 48px; font-weight: 400; margin: .2rem 0; }
+  .opt input { width: 1.4rem; height: 1.4rem; accent-color: var(--accent); flex: none; }
+  .badge { display: inline-block; font-size: .8rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--quiet); }
+  .badge.good { border-color: #7cbf98; color: #1f6b4a; }
+  .lecture p { font-size: 1.05rem; }
   hr { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
 </style>
 </head>
 <body>
 <main>
+  {% if request.state.owner %}
+  <nav class="top" aria-label="Main">
+    <a href="/learn">Learn</a><a href="/">Today</a><a href="/products">Products</a><a href="/skills">Me</a>
+    <form method="post" action="/logout"><button class="link">Sign out</button></form>
+  </nav>
+  {% endif %}
   {% if biz and biz.is_sample %}
   <p class="sample" role="note">Sample stall with <strong>invented</strong> history, for demonstration only.</p>
   {% endif %}

@@ -1,0 +1,29 @@
+{
+  "draft": true,
+  "note": "Questions drafted with AI help; awaiting review by the team. Numbers are invented examples.",
+  "skills": {
+    "margin": "Knowing what each item earns",
+    "stock": "Deciding how many to make",
+    "records": "Counting sales and cash"
+  },
+  "questions": [
+    {"id": "q1", "skill": "margin",
+     "text": "A samosa costs you ₹9 to make and you sell it for ₹15. How much do you keep from each samosa you sell?",
+     "options": ["₹6", "₹15", "₹24", "₹9"], "answer": 0},
+    {"id": "q2", "skill": "margin",
+     "text": "Tea costs you ₹4.50 a cup and sells for ₹10. A bun costs ₹5 and sells for ₹8. One day you sell 40 teas and 15 buns. Which earned you more that day?",
+     "options": ["Tea", "Buns", "Both the same", "You cannot tell"], "answer": 0},
+    {"id": "q3", "skill": "stock",
+     "text": "You bought 20 buns every day this week and about 6 were left each evening. They cannot be sold the next day. What is a sensible change?",
+     "options": ["Keep buying 20", "Buy a few fewer, around 14 or 15, and watch what happens", "Buy 30 so you never run out", "Stop selling buns"], "answer": 1},
+    {"id": "q4", "skill": "stock",
+     "text": "A bun left over at closing loses you ₹5. A bun you could have sold but did not have loses you ₹3 of earnings. Which loses you more?",
+     "options": ["A leftover bun", "A missed sale", "They lose the same"], "answer": 0},
+    {"id": "q5", "skill": "records",
+     "text": "You started the day with ₹2,000 in the cash box, spent ₹600 on stock from that box, and ended with ₹2,900. How much did sales bring in that day?",
+     "options": ["₹900", "₹1,500", "₹2,900", "₹600"], "answer": 1},
+    {"id": "q6", "skill": "records",
+     "text": "Why write down how many you made, sold and had left each day?",
+     "options": ["To see patterns and decide how much to make", "Only for tax", "It is not useful for a small stall"], "answer": 0}
+  ]
+}

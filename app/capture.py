@@ -15,7 +15,9 @@ from sqlmodel import Session
 
 from app.calc import EntryError, check_item_day
 from app.models import Extraction, ExtractionModel, ProposedLine
-from app.records import DayEntry, Item, LineInput, closing_before, item_day_for, items_by_name, save_day
+from app.records import (
+    DayEntry, Item, LineInput, closing_before, item_day_for, items_by_name, replace_day, save_day,
+)
 
 
 DAY_TYPE_WORDS = {"normal": "normal day", "market": "market day", "holiday": "holiday"}
@@ -70,6 +72,9 @@ def check_proposal(
     for line in extraction.lines:
         if line.item not in items:
             questions.append(f"'{line.item}' is not an item on this stall.")
+            continue
+        if not items[line.item].active:
+            questions.append(f"{line.item} is retired. Restore it on the Products page to record it.")
             continue
         if line.item in seen:
             questions.append(f"{line.item} is written twice. Keep one line for it.")
@@ -141,6 +146,15 @@ def readback(checked: CheckedDay) -> str:
 def confirm_day(session: Session, checked: CheckedDay, *, source: str = "typed") -> DayEntry:
     """Save a day the owner has confirmed. Called only after an explicit yes."""
     entry = save_day(
+        session, checked.business_id, checked.day, list(checked.lines), day_type=checked.day_type, source=source
+    )
+    session.commit()
+    return entry
+
+
+def correct_day(session: Session, checked: CheckedDay, *, source: str = "typed") -> DayEntry:
+    """Replace a saved day after the owner confirmed the corrected read-back."""
+    entry = replace_day(
         session, checked.business_id, checked.day, list(checked.lines), day_type=checked.day_type, source=source
     )
     session.commit()

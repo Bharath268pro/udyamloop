@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Learn · UdyamLoop{% endblock %}
+{% block content %}
+<h1>{{ course.title }}</h1>
+{% if tested %}<p class="ok" role="status">Thank you. Your lessons are ready.</p>{% endif %}
+<section class="card" aria-labelledby="rec">
+  <h2 id="rec">Recommended for you: Level {{ plan.level }}</h2>
+  <p>{{ plan.reason }}</p>
+  {% if plan.start_module %}<a class="button primary" href="/learn/{{ plan.start_module }}">Start the next lesson</a>{% endif %}
+</section>
+
+{% for level, views in plan.levels %}
+<h2 style="margin-top:1.25rem">{{ level.title }}</h2>
+{% if not level.written %}<p class="note">Being written. The lessons below are planned.</p>{% endif %}
+<ul class="plain">
+  {% for v in views %}
+  <li>
+    {% if v.status in ("open", "reading", "read", "passed") %}<a href="/learn/{{ v.id }}">{{ v.title }}</a>{% else %}<span class="muted">{{ v.title }}</span>{% endif %}
+    {% if v.status == "read" %}<span class="badge good">read</span>{% elif v.status == "passed" %}<span class="badge good">passed</span>{% elif v.status == "reading" %}<span class="badge">started</span>{% elif v.status == "locked" %}<span class="badge">after the lesson before</span>{% endif %}
+    {% if v.skippable %}<span class="badge good">you showed this skill; you can skip it</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% if course.draft %}<p class="note">{{ course.note }}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{% if item_id %}Edit product{% else %}Add a product{% endif %} · UdyamLoop{% endblock %}
+{% block content %}
+<h1>{% if item_id %}Edit {{ form.label_en or form.name }}{% else %}Add a product{% endif %}</h1>
+
+{% if errors %}
+<div class="error" role="alert">
+  <strong>Please check:</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<form method="post" action="/products/save">
+  {% if item_id %}<input type="hidden" name="item_id" value="{{ item_id }}">{% endif %}
+  <label for="name">Short name</label>
+  <input id="name" name="name" type="text" value="{{ form.name }}" maxlength="30" autocapitalize="off" required aria-describedby="name-hint">
+  <p id="name-hint" class="note">One word in small letters, used when typing a day, such as <em>samosa</em>.</p>
+
+  <label for="label_en">Name in English</label>
+  <input id="label_en" name="label_en" type="text" value="{{ form.label_en }}" maxlength="60">
+
+  <label for="label_hi">Name in Hindi</label>
+  <input id="label_hi" name="label_hi" type="text" value="{{ form.label_hi }}" maxlength="60" lang="hi">
+
+  <div class="row">
+    <div>
+      <label for="price">Price (₹)</label>
+      <input id="price" name="price" type="text" inputmode="decimal" value="{{ form.price }}" required>
+    </div>
+    <div>
+      <label for="cost">Cost (₹)</label>
+      <input id="cost" name="cost" type="text" inputmode="decimal" value="{{ form.cost }}" required>
+    </div>
+  </div>
+
+  <label class="check"><input type="checkbox" name="cost_estimated" {% if form.cost_estimated %}checked{% endif %}> The cost is my estimate</label>
+  <label class="check"><input type="checkbox" name="keeps" {% if form.keeps %}checked{% endif %}> It keeps overnight (not thrown away at closing)</label>
+  <label class="check"><input type="checkbox" name="made_as_needed" {% if form.made_as_needed %}checked{% endif %}> I make more during the day when it runs out, like tea</label>
+
+  <button class="primary">Save</button>
+</form>
+<a class="button" href="/products">Back</a>
+{% endblock %}
