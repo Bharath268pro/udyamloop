@@ -20,7 +20,7 @@ from app.recommend import PurchaseFinding, pick_one
 
 TEMPLATE = "template-v1"
 DAY_WORDS = {"normal": "normal", "market": "market", "holiday": "holiday"}
-_NUMBER = re.compile(r"₹[\d,]+(?:\.\d+)?|\d+(?:\.\d+)?")
+_NUMBER = re.compile(r"₹\d+(?:,\d+)*(?:\.\d+)?|\d+(?:\.\d+)?")
 
 
 @dataclass(frozen=True)

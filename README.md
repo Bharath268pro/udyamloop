@@ -21,7 +21,9 @@ A GenAI companion that helps owners of tea and snack stalls make one better deci
 | Sign-up, sign-in and sign-out; scrypt-hashed passwords; only a hash of the session token is stored; each owner sees only their own business | `app/auth.py` | implemented, tested, checked by hand at phone size |
 | Diagnostic test scored per skill; skill record the owner can correct | `app/learning.py`, `data/course/diagnostic.json` | implemented, tested; **questions are AI-drafted, awaiting team review** |
 | Course recommendation and Level 1 lectures with read-aloud (browser speech); Levels 2 and 3 listed only | `app/learning.py`, `data/course/course.json` | implemented, tested; **lectures are AI-drafted in English, awaiting team review; Hindi not written** |
-| Personalized examples and simulation tests, hosted language model, number checker for generated text | not started | proposed (sprint S3) |
+| Simulation test after each lesson, built from the owner's own items and days; code computes every answer; 3 of 4 to pass; a fail lists the topics to brush up on; the next lesson opens only after a pass | `app/simulation.py`, `/learn/{module}/test` | implemented, tested, checked by hand at phone size |
+| Personalized lesson example: fixed wording from the owner's numbers; Claude may rewrite it in the owner's language when a key is set; any number not calculated by code is blocked and the fixed wording shown | `app/writer.py` | fixed wording: implemented, tested. **Claude call: written and tested against a stand-in client only; not yet run against the real API (no key on this machine)** |
+| Owners with too few recorded days learn from the sample stall's numbers, and the page says so | `app/simulation.py` | implemented, tested |
 
 ## Setup
 
@@ -37,7 +39,7 @@ Then open http://127.0.0.1:8765/signup in a browser and create an account; tick 
 
 On Windows, if `uv` is not on your PATH, use `py -3.12 -m uv` in place of `uv`.
 
-Later, for the app: keep keys in a `.env` file that git never commits. Required later: `ANTHROPIC_API_KEY`, `SARVAM_API_KEY`. Optional: `ANTHROPIC_MODEL` (default `claude-opus-5-5`), `DATABASE_URL` (default `sqlite:///udyamloop.db`), `UDYAMLOOP_SECURE_COOKIES` (default `0`; set `1` when served over HTTPS).
+Later, for the app: keep keys in a `.env` file that git never commits. Optional: `ANTHROPIC_API_KEY` (with it, lesson examples are rewritten by Claude in the owner's language; without it, the fixed wording is shown). Later: `SARVAM_API_KEY`. Optional: `ANTHROPIC_MODEL` (default `claude-opus-5-5`), `DATABASE_URL` (default `sqlite:///udyamloop.db`), `UDYAMLOOP_SECURE_COOKIES` (default `0`; set `1` when served over HTTPS).
 
 ## Data
 

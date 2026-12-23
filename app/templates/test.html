@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Test: {{ module.title }} · UdyamLoop{% endblock %}
+{% block content %}
+<p class="muted">Test</p>
+<h1>{{ module.title }}</h1>
+<p>{{ questions | length }} questions {% if from_sample %}using the sample stall's numbers{% else %}using your own stall's numbers{% endif %}. Get {{ need }} right to open the next lesson.</p>
+<form method="post" action="/learn/{{ module.id }}/test/{{ attempt.id }}">
+  {% for q in questions %}
+  {% set qi = loop.index0 %}
+  <fieldset class="q">
+    <legend>{{ loop.index }}. {{ q.text }}</legend>
+    {% for opt in q.options %}
+    <label class="opt"><input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}"> {{ opt }}</label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button class="primary">Check my answers</button>
+</form>
+<a class="button" href="/learn/{{ module.id }}">Back to the lesson</a>
+{% endblock %}

@@ -16,7 +16,7 @@
   {% for v in views %}
   <li>
     {% if v.status in ("open", "reading", "read", "passed") %}<a href="/learn/{{ v.id }}">{{ v.title }}</a>{% else %}<span class="muted">{{ v.title }}</span>{% endif %}
-    {% if v.status == "read" %}<span class="badge good">read</span>{% elif v.status == "passed" %}<span class="badge good">passed</span>{% elif v.status == "reading" %}<span class="badge">started</span>{% elif v.status == "locked" %}<span class="badge">after the lesson before</span>{% endif %}
+    {% if v.status == "read" %}<span class="badge good">read</span>{% elif v.status == "passed" %}<span class="badge good">passed</span>{% elif v.status == "reading" %}<span class="badge">started</span>{% elif v.status == "locked" %}<span class="badge">opens when you pass the lesson before</span>{% endif %}
     {% if v.skippable %}<span class="badge good">you showed this skill; you can skip it</span>{% endif %}
   </li>
   {% endfor %}

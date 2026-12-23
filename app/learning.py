@@ -164,7 +164,7 @@ def recommend(skills: Mapping[str, SkillEvidence], done: Mapping[str, str]) -> P
             views.append(ModuleView(m["id"], m["title"], m["skill"], status, skippable))
             if start is None and status not in ("passed",) and not skippable:
                 start = m["id"]
-            prev_done = st in ("read", "passed") or skippable
+            prev_done = st == "passed" or skippable
         levels.append((level, views))
     if shown == all_skills:
         reason = "You showed all three skills. Level 2 is being written; Level 1 is open for a refresher."

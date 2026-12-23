@@ -10,7 +10,9 @@ Run:  uv run uvicorn app.main:create_app --factory --port 8000
 # No "from __future__ import annotations": FastAPI must see the real types of the
 # dependencies defined inside create_app.
 
-from datetime import date, timedelta
+import json
+import secrets
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated, Callable, Iterator
 
@@ -21,7 +23,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 
-from app import auth, learning, products
+from app import auth, learning, products, simulation
 from app.capture import DAY_TYPE_WORDS, confirm_day, correct_day, run_entry
 from app.calc import format_rupees
 from app.cards import Card, make_card
@@ -30,10 +32,11 @@ from app.models import ExtractionModel, StandInModel
 from app.outcome import OutcomeView, outcome, outcome_view
 from app.recommend import purchase_findings
 from app.records import (
-    Business, Item, Owner, acted_plans, choice_for_day, day_records, entries, entry_for_day, lines_for_entry, make_engine,
+    Business, Item, Owner, SkillEvidence, TestAttempt, acted_plans, choice_for_day, day_records, entries, entry_for_day, lines_for_entry, make_engine,
     paise_to_rupees, record_choice, seed_sample,
 )
 from app.sample import load_diary
+from app.writer import Writer, default_writer, personalized_example
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).resolve().parent / "templates"))
 ERROR_WORDS = {
@@ -107,10 +110,12 @@ def create_app(
     engine: Engine | None = None,
     today: Callable[[], date] = date.today,
     model: ExtractionModel | None = None,
+    writer: Writer | None = None,
 ) -> FastAPI:
     settings = settings or load_settings()
     engine = engine or make_engine(settings.database_url)
     model = model or StandInModel()
+    writer = writer or default_writer()
 
     app = FastAPI(title="UdyamLoop prototype", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -487,18 +492,85 @@ def create_app(
         learning.mark(session, owner.id, module_id, "reading")
         paragraphs = mod["lecture"].get(owner.language) or mod["lecture"]["en"]
         shown_language = owner.language if mod["lecture"].get(owner.language) else "en"
+        biz = _business(session, request)
+        facts = simulation.stall_facts(day_records(session, biz.id), _labels(session, biz.id))
+        fixed, allowed = simulation.example_facts(mod["skill"], facts)
+        example = personalized_example(
+            session, writer, owner_id=owner.id, purpose=f"example:{module_id}",
+            facts=simulation.facts_summary(mod["skill"], facts), fixed=fixed, allowed=allowed,
+            language=owner.language)
         return TEMPLATES.TemplateResponse(
             request, "lecture.html",
-            {"biz": _business(session, request), "level": level, "module": mod, "paragraphs": paragraphs,
+            {"biz": biz, "level": level, "module": mod, "paragraphs": paragraphs,
              "language": shown_language, "missing_language": shown_language != owner.language,
-             "draft": learning.course().get("draft", False)})
+             "draft": learning.course().get("draft", False), "example": example,
+             "from_sample": facts.from_sample, "status": status})
 
     @app.post("/learn/{module_id}/read")
     def lecture_read(request: Request, session: SessionDep, owner: OwnerDep, module_id: str) -> RedirectResponse:
         found = learning.module(module_id)
-        if found is not None and found[0]["written"]:
-            learning.mark(session, owner.id, module_id, "read")
-        return RedirectResponse("/learn", status_code=303)
+        if found is None or not found[0]["written"]:
+            return RedirectResponse("/learn", status_code=303)
+        learning.mark(session, owner.id, module_id, "read")
+        return RedirectResponse(f"/learn/{module_id}/test", status_code=303)
+
+    def open_module(session: Session, owner: Owner, module_id: str) -> dict | None:
+        """The module if it is written and not locked for this owner."""
+        found = learning.module(module_id)
+        if found is None or not found[0]["written"]:
+            return None
+        plan = learning.recommend(learning.current_skills(session, owner.id), learning.progress(session, owner.id))
+        status = next(v.status for _, views in plan.levels for v in views if v.id == module_id)
+        return None if status == "locked" else found[1]
+
+    @app.get("/learn/{module_id}/test", response_model=None)
+    def test_page(request: Request, session: SessionDep, owner: OwnerDep, module_id: str) -> HTMLResponse | RedirectResponse:
+        mod = open_module(session, owner, module_id)
+        if mod is None:
+            return RedirectResponse("/learn", status_code=303)
+        biz = _business(session, request)
+        facts = simulation.stall_facts(day_records(session, biz.id), _labels(session, biz.id))
+        questions = simulation.build_test(mod["skill"], facts, secrets.randbelow(2**31))
+        attempt = TestAttempt(owner_id=owner.id, module_id=module_id, from_sample=facts.from_sample,
+                              questions_json=json.dumps(simulation.to_json(questions), ensure_ascii=False, default=str),
+                              total=len(questions))
+        session.add(attempt)
+        session.commit()
+        session.refresh(attempt)
+        return TEMPLATES.TemplateResponse(
+            request, "test.html",
+            {"biz": biz, "module": mod, "attempt": attempt, "questions": questions, "from_sample": facts.from_sample,
+             "need": int((simulation.PASS_SHARE * len(questions)).to_integral_value(rounding="ROUND_CEILING"))})
+
+    @app.post("/learn/{module_id}/test/{attempt_id}", response_model=None)
+    async def test_submit(request: Request, session: SessionDep, owner: OwnerDep, module_id: str,
+                          attempt_id: int) -> HTMLResponse | RedirectResponse:
+        attempt = session.get(TestAttempt, attempt_id)
+        mod = open_module(session, owner, module_id)
+        if attempt is None or attempt.owner_id != owner.id or attempt.module_id != module_id or mod is None:
+            return RedirectResponse("/learn", status_code=303)
+        questions = json.loads(attempt.questions_json)
+        if attempt.answered_at is None:
+            answers = {k: str(v) for k, v in (await request.form()).items()}
+            right, weak, wrong = simulation.grade(questions, answers)
+            attempt.right, attempt.passed = right, simulation.passed(right, len(questions))
+            attempt.weak_topics_json = json.dumps(weak)
+            attempt.answered_at = datetime.now(timezone.utc)
+            session.add(attempt)
+            session.add(SkillEvidence(
+                owner_id=owner.id, skill=mod["skill"], state="shown" if attempt.passed else "practising",
+                source="module_test", detail=f"{right} of {len(questions)} right in the {mod['title'].lower()} test"))
+            session.commit()
+            if attempt.passed:
+                learning.mark(session, owner.id, module_id, "passed")
+        else:  # a resubmitted form shows the first result; it is not graded twice
+            answers = {}
+            wrong = []
+        weak = json.loads(attempt.weak_topics_json)
+        return TEMPLATES.TemplateResponse(
+            request, "test_result.html",
+            {"biz": _business(session, request), "module": mod, "attempt": attempt, "questions": questions,
+             "wrong": wrong, "weak": [simulation.TOPICS[t] for t in weak]})
 
     @app.get("/skills", response_class=HTMLResponse)
     def skills_page(request: Request, session: SessionDep, owner: OwnerDep) -> HTMLResponse:

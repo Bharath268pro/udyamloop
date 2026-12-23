@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Result: {{ module.title }} · UdyamLoop{% endblock %}
+{% block content %}
+<h1>{{ module.title }}: {{ attempt.right }} of {{ attempt.total }} right</h1>
+{% if attempt.passed %}
+<p class="ok" role="status">Passed. The next lesson is open.</p>
+<a class="button primary" href="/learn">Go to the next lesson</a>
+{% else %}
+<section class="card" aria-labelledby="brush">
+  <h2 id="brush">Brush up on these</h2>
+  <ul>{% for w in weak %}<li>{{ w }}</li>{% endfor %}</ul>
+  <p>Read the lesson again with these in mind, then take the test again. The answers will be in a new order.</p>
+  <a class="button primary" href="/learn/{{ module.id }}">Read the lesson again</a>
+</section>
+{% endif %}
+{% if wrong %}
+<h2 style="margin-top:1.25rem">The right answers</h2>
+<ul class="plain">
+  {% for i in wrong %}{% set q = questions[i] %}
+  <li>{{ q.text }}<br><strong>{{ q.options[q.answer] }}</strong></li>
+  {% endfor %}
+</ul>
+{% endif %}
+<a class="button" href="/learn">Back to the course</a>
+{% endblock %}

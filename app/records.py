@@ -526,3 +526,38 @@ class ModuleProgress(SQLModel, table=True):
     module_id: str
     status: str
     updated_at: datetime = Field(default_factory=_utcnow)
+
+
+class TestAttempt(SQLModel, table=True):
+    """One simulation test: the questions as shown (with answers, computed by code) and the result."""
+
+    __test__ = False  # not a pytest test class, despite the name
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    module_id: str
+    questions_json: str
+    from_sample: bool = False
+    right: int | None = None
+    total: int
+    passed: bool | None = None
+    weak_topics_json: str = "[]"
+    created_at: datetime = Field(default_factory=_utcnow)
+    answered_at: datetime | None = None
+
+
+class GeneratedText(SQLModel, table=True):
+    """Every model-written text, with what was sent, what came back and whether the number check passed."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    purpose: str
+    cache_key: str = Field(index=True)
+    model: str
+    settings_json: str
+    input_json: str
+    output: str
+    checker_ok: bool
+    shown: str  # the text actually shown: the model's, or the fixed wording if the check failed
+    created_at: datetime = Field(default_factory=_utcnow)
+

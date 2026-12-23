@@ -9,10 +9,16 @@
 <div id="lecture" class="lecture" lang="{{ language }}">
   {% for p in paragraphs %}<p>{{ p }}</p>{% endfor %}
 </div>
+<section class="card" aria-labelledby="ex-head">
+  <h2 id="ex-head">{% if from_sample %}An example from the sample stall{% else %}An example from your stall{% endif %}</h2>
+  <p>{{ example.text }}</p>
+  {% if from_sample %}<p class="note">Record a few normal days, and this example will use your own numbers.</p>{% endif %}
+  <p class="note">{% if example.source == "model" %}Written by AI from your numbers; every number was checked.{% else %}Calculated from your numbers.{% endif %}</p>
+</section>
 <form method="post" action="/learn/{{ module.id }}/read">
-  <button class="primary">I have read this</button>
+  <button class="primary">{% if status == "passed" %}Take the test again{% else %}I have read this: start the test{% endif %}</button>
 </form>
-<p class="note">A short test built from your own stall comes after each lesson (coming next).</p>
+<p class="note">The test uses your own stall's numbers. Pass it to open the next lesson.</p>
 <a class="button" href="/learn">Back to the course</a>
 <script>
 (function () {

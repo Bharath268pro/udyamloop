@@ -71,7 +71,7 @@ def test_all_skills_shown_recommends_level_2_with_level_1_open(client):
     client.post("/diagnostic", data=ALL_RIGHT)
     learn = client.get("/learn").text
     assert "Recommended for you: Level 2" in learn and "Level 2 is being written" in learn
-    assert client.get("/learn/l1-margin").status_code == 200
+    assert client.get("/learn/l1-margin", follow_redirects=False).status_code == 200
 
 
 def test_locked_lesson_opens_after_the_one_before(client):
@@ -80,10 +80,10 @@ def test_locked_lesson_opens_after_the_one_before(client):
     assert client.get("/learn/l1-stock", follow_redirects=False).status_code == 303
     page = client.get("/learn/l1-margin").text
     assert "What each item earns" in page and "Read aloud" in page and "awaiting review" in page
-    client.post("/learn/l1-margin/read")
-    assert client.get("/learn/l1-stock").status_code == 200
-    learn = client.get("/learn").text
-    assert "read</span>" in learn
+    r = client.post("/learn/l1-margin/read", follow_redirects=False)
+    assert r.headers["location"] == "/learn/l1-margin/test"
+    assert client.get("/learn/l1-stock", follow_redirects=False).status_code == 303  # read is not enough
+    assert "read</span>" in client.get("/learn").text
 
 
 def test_unwritten_or_unknown_lessons_redirect(client):
@@ -117,4 +117,4 @@ def test_a_shown_skill_is_never_locked(client):
     client.post("/diagnostic", data={**ALL_RIGHT, "q3": wrong("q3")})
     learn = client.get("/learn").text
     assert "after the lesson before" not in learn
-    assert client.get("/learn/l1-records").status_code == 200
+    assert client.get("/learn/l1-records", follow_redirects=False).status_code == 200
