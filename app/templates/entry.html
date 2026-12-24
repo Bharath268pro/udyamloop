@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Enter a day · UdyamLoop{% endblock %}
+{% block title %}Enter a day · UdyamiSaathi{% endblock %}
 {% block content %}
 <h1>{% if mode == "correct" %}Correct {{ day }}{% else %}Enter a day's sales{% endif %}</h1>
 {% if mode == "correct" %}<p class="note">The old figures are kept in a record of corrections.</p>{% endif %}
@@ -39,6 +39,6 @@
   </p>
   <button class="primary" name="action" value="check">Check</button>
 </form>
-<a class="button" href="/">Back</a>
+<a class="button" href="/today">Back</a>
 <p class="note" style="margin-top:1rem">Reader: {{ model_name }}.</p>
 {% endblock %}

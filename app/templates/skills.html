@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Me · UdyamLoop{% endblock %}
+{% block title %}Me · UdyamiSaathi{% endblock %}
 {% block content %}
 <h1>{{ owner.name }}</h1>
 <h2>Your skills</h2>
@@ -14,7 +14,7 @@
     <form method="post" action="/skills" class="row" style="margin-top:.4rem">
       <input type="hidden" name="skill" value="{{ key }}">
       <label for="state-{{ key }}" style="position:absolute;left:-9999px">Change {{ title }}</label>
-      <select id="state-{{ key }}" name="state" style="font:inherit;min-height:44px;border-radius:10px;padding:0 .5rem">
+      <select id="state-{{ key }}" name="state">
         {% for s, w in state_words.items() %}<option value="{{ s }}" {% if s == ev.state %}selected{% endif %}>{{ w }}</option>{% endfor %}
       </select>
       <button style="margin-top:0">Change</button>

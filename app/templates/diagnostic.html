@@ -1,19 +1,36 @@
 {% extends "base.html" %}
-{% block title %}Quick check · UdyamLoop{% endblock %}
+{% block title %}{{ t.test_title }} · UdyamiSaathi{% endblock %}
 {% block content %}
-<h1>A quick check</h1>
-<p>Six short questions about running a stall. There is no pass or fail: the answers only choose where your lessons start.</p>
+<form method="post" action="/language" class="choice" aria-label="{{ t.language }}">
+  <input type="hidden" name="next" value="/diagnostic">
+  <button name="language" value="hi" lang="hi" {% if lang == "hi" %}class="primary" aria-current="true"{% endif %}>हिन्दी</button>
+  <button name="language" value="en" lang="en" {% if lang == "en" %}class="primary" aria-current="true"{% endif %}>English</button>
+</form>
+<div lang="{{ lang }}">
+<p class="note">{{ t.switch_first }}</p>
+<h1>{{ t.test_heading }}</h1>
+<p>{{ t.test_lead }}</p>
 {% if test.draft %}<p class="note">{{ test.note }}</p>{% endif %}
-{% if missing %}<p class="error" role="alert">Please answer every question. {{ missing | length }} still need an answer.</p>{% endif %}
+{% if missing or bad %}<div class="error" role="alert"><strong>{{ t.please_check }}</strong><ul>
+  {% if missing %}<li>{{ t.test_missing.format(n=missing | length) }}</li>{% endif %}
+  {% for b in bad %}<li>{{ t["bad_" ~ b] }}</li>{% endfor %}</ul></div>{% endif %}
 <form method="post" action="/diagnostic">
-  {% for q in test.questions %}
+  {% for heading, questions, before in ((t.part_business, test.stage_questions, 0), (t.part_money, test.questions, test.stage_questions | length)) %}
+  <h2 style="margin-top:1.5rem">{{ heading }}</h2>
+  {% for q in questions %}
   <fieldset class="q">
-    <legend>{{ loop.index }}. {{ q.text }}</legend>
+    <legend>{{ before + loop.index }}. {{ q.text }}</legend>
     {% for opt in q.options %}
     <label class="opt"><input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}" {% if answers.get(q.id) == loop.index0|string %}checked{% endif %}> {{ opt }}</label>
     {% endfor %}
   </fieldset>
   {% endfor %}
-  <button class="primary">See my lessons</button>
+  {% if loop.first %}
+  <h2 style="margin-top:1.5rem">{{ t.part_product }}</h2>
+  {% include "_business_fields.html" %}
+  {% endif %}
+  {% endfor %}
+  <button class="primary">{{ t.test_submit }}</button>
 </form>
+</div>
 {% endblock %}

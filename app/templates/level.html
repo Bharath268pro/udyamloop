@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ t.your_level }} · UdyamiSaathi{% endblock %}
+{% block content %}
+<div lang="{{ lang }}">
+<section class="tile lavender stage" style="margin-bottom:1rem"><div><p class="muted" style="margin:0">{{ t.your_level }}</p>
+<h1 style="margin-top:0">{{ t.level_n.format(n=business.level, name=business.name) }}</h1>
+<p>{{ t["why_%d" % business.level] }}</p></div>{{ art.stage(business.level) }}</section>
+<section class="card" aria-labelledby="pick">
+  <p class="muted" style="margin:0">{{ t.our_pick }}</p>
+  <h2 id="pick">{{ recommended.title }}</h2>
+  {% if recommended.level < business.level %}<p>{{ t.why_lower.format(right=placed.right, asked=placed.asked) }}</p>{% endif %}
+  <ul>{% for m in recommended.modules %}<li>{{ m }}</li>{% endfor %}</ul>
+  <p class="note">{{ t.for_you }}: <strong>{{ profile.product }}</strong></p>
+  <a class="button primary" href="{{ start }}">{{ t.start }}</a>
+</section>
+<h2 style="margin-top:1.5rem">{{ t.see_levels }}</h2>
+<ul class="plain">
+  {% for lv in levels %}
+  <li><span class="note" style="display:block">{{ t.stage_n.format(n=lv.level, tag=tags[loop.index0]) }}</span><strong>{{ lv.title }}</strong>
+    {% if lv.level == recommended.level %}<span class="badge good">{{ t.pick_badge }}</span>{% endif %}
+    <br><span class="note">{{ lv.about }}</span></li>
+  {% endfor %}
+</ul>
+<p><a href="/diagnostic">{{ t.retake }}</a></p>
+</div>
+{% endblock %}

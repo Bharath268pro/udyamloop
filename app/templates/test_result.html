@@ -1,25 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Result: {{ module.title }} · UdyamLoop{% endblock %}
+{% block title %}{{ title }} · UdyamiSaathi{% endblock %}
 {% block content %}
-<h1>{{ module.title }}: {{ attempt.right }} of {{ attempt.total }} right</h1>
+<div lang="{{ lang }}">
+<p class="muted" style="margin:0">{{ title }}</p>
+<h1 style="margin-top:0">{{ t.result.format(right=attempt.right, total=attempt.total) }}</h1>
 {% if attempt.passed %}
-<p class="ok" role="status">Passed. The next lesson is open.</p>
-<a class="button primary" href="/learn">Go to the next lesson</a>
+<div style="width:170px;margin:0 auto 1rem">{{ art.stage(3) }}</div>
+<p class="ok" role="status">{{ t.passed }}{% if not next %} {{ t.all_done }}{% endif %}</p>
+{% if next %}<a class="button primary" href="{{ next }}">{{ t.next_module }}</a>{% endif %}
 {% else %}
 <section class="card" aria-labelledby="brush">
-  <h2 id="brush">Brush up on these</h2>
+  <h2 id="brush">{{ t.brush }}</h2>
   <ul>{% for w in weak %}<li>{{ w }}</li>{% endfor %}</ul>
-  <p>Read the lesson again with these in mind, then take the test again. The answers will be in a new order.</p>
-  <a class="button primary" href="/learn/{{ module.id }}">Read the lesson again</a>
+  <p>{{ t.brush_lead }}</p>
+  <a class="button primary" href="/learn/{{ module_id }}">{{ t.read_again }}</a>
 </section>
 {% endif %}
 {% if wrong %}
-<h2 style="margin-top:1.25rem">The right answers</h2>
+<h2 style="margin-top:1.25rem">{{ t.right_answers }}</h2>
 <ul class="plain">
   {% for i in wrong %}{% set q = questions[i] %}
-  <li>{{ q.text }}<br><strong>{{ q.options[q.answer] }}</strong></li>
+  <li>{{ q.text }}<br><strong>{{ q.options[q.answer] }}</strong><br><span class="note">{{ q.why }}</span></li>
   {% endfor %}
 </ul>
 {% endif %}
-<a class="button" href="/learn">Back to the course</a>
+<a class="button" href="/learn">{{ t.back_course }}</a>
+</div>
 {% endblock %}

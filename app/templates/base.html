@@ -1,79 +1,54 @@
+{% import "_ui.html" as ui %}{% import "_art.html" as art %}
+{% set shell = request.state.shell() if request.state.shell else none %}
+{% set path = request.url.path %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{% block html_lang %}en{% endblock %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}UdyamLoop{% endblock %}</title>
-<style>
-  :root {
-    --ink: #1d1b18; --quiet: #5b564e; --paper: #fbf8f3; --card: #ffffff;
-    --line: #ddd5c8; --accent: #1f6b4a; --accent-ink: #ffffff; --warn-bg: #fff3d6; --warn-line: #e0b54a;
-    --bad-bg: #fde8e6; --bad-line: #c9453a;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-         font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
-  main { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
-  h1 { font-size: 1.5rem; line-height: 1.25; margin: .5rem 0 1rem; }
-  h2 { font-size: 1.3rem; line-height: 1.3; margin: 0 0 .75rem; }
-  p { margin: 0 0 .75rem; }
-  .sample { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px;
-            padding: .5rem .75rem; font-size: .9rem; margin-bottom: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; margin: 1rem 0; }
-  .note { color: var(--quiet); font-size: .9rem; }
-  .ok { background: #e7f4ec; border: 1px solid #7cbf98; border-radius: 10px; padding: .6rem .75rem; margin-bottom: 1rem; }
-  .error { background: var(--bad-bg); border: 1px solid var(--bad-line); border-radius: 10px; padding: .6rem .75rem; margin-bottom: 1rem; }
-  .error ul { margin: .25rem 0 0; padding-left: 1.2rem; }
-  label { display: block; font-weight: 600; margin: .75rem 0 .35rem; }
-  input[type=date], input[type=number], input[type=text], input[type=email], input[type=password], select, textarea {
-    width: 100%; font: inherit; padding: .65rem .75rem; border: 1px solid #b9b0a2; border-radius: 10px; background: #fff; }
-  textarea { min-height: 9rem; }
-  button, .button { display: block; width: 100%; min-height: 52px; margin: .6rem 0 0; padding: .7rem 1rem;
-         font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
-         border-radius: 12px; border: 2px solid var(--accent); background: var(--card); color: var(--accent); }
-  button.primary, .button.primary { background: var(--accent); color: var(--accent-ink); }
-  button:focus-visible, .button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 3px solid #f0a400; outline-offset: 2px; }
-  .row { display: flex; gap: .6rem; } .row > * { flex: 1; }
-  .choice { display: flex; gap: .5rem; flex-wrap: wrap; margin: .25rem 0 .5rem; }
-  .choice a, .choice label.pill { flex: 1; text-align: center; padding: .55rem .5rem; border: 2px solid var(--accent);
-         border-radius: 999px; color: var(--accent); text-decoration: none; font-weight: 600; margin: 0; }
-  .choice a[aria-current=true] { background: var(--accent); color: var(--accent-ink); }
-  .choice input { position: absolute; opacity: 0; }
-  .choice input:checked + label.pill { background: var(--accent); color: var(--accent-ink); }
-  .choice input:focus-visible + label.pill { outline: 3px solid #f0a400; outline-offset: 2px; }
-  input[type=checkbox] { width: 1.5rem; height: 1.5rem; vertical-align: middle; margin: 0 .6rem 0 0; accent-color: var(--accent); }
-  .check { display: flex; align-items: center; min-height: 48px; font-weight: 400; margin: .25rem 0; }
-  ul.plain { list-style: none; padding: 0; margin: 0 0 1rem; }
-  ul.plain li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
-  ul.plain li > a { display: inline-block; min-height: 44px; padding: .55rem 0; }
-  .muted { color: var(--quiet); }
-  nav.top { display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; margin: 0 0 .75rem; font-size: .95rem; }
-  nav.top a { color: var(--accent); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
-  nav.top form { margin: 0 0 0 auto; }
-  button.link { width: auto; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--quiet); font-weight: 400; text-decoration: underline; }
-  .q { border: 1px solid var(--line); border-radius: 14px; padding: .9rem; margin: 1rem 0; background: var(--card); }
-  .q legend { font-weight: 600; padding: 0 .25rem; }
-  .opt { display: flex; gap: .6rem; align-items: center; min-height: 48px; font-weight: 400; margin: .2rem 0; }
-  .opt input { width: 1.4rem; height: 1.4rem; accent-color: var(--accent); flex: none; }
-  .badge { display: inline-block; font-size: .8rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--quiet); }
-  .badge.good { border-color: #7cbf98; color: #1f6b4a; }
-  .lecture p { font-size: 1.05rem; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
-</style>
+<meta name="theme-color" content="#c3bfe0">
+<title>{% block title %}UdyamiSaathi{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/app.css?v={{ static_version }}">
 </head>
 <body>
-<main>
-  {% if request.state.owner %}
-  <nav class="top" aria-label="Main">
-    <a href="/learn">Learn</a><a href="/">Today</a><a href="/products">Products</a><a href="/skills">Me</a>
-    <form method="post" action="/logout"><button class="link">Sign out</button></form>
+<div class="app">
+{% if shell %}
+{% set nt = shell.t %}
+{% set nav_links = [("/", "home", nt.nav_dashboard), ("/learn", "courses", nt.nav_courses), ("/library", "library", nt.nav_library), ("/calendar", "calendar", nt.nav_calendar), ("/progress", "chart", nt.nav_progress), ("/settings", "settings", nt.nav_settings)] %}
+<header class="top" lang="{{ shell.lang }}">
+  <a class="brand" href="/">{{ art.logo() }}<span>UdyamiSaathi</span></a>
+  <nav class="menu" aria-label="{{ nt.nav_dashboard }}">
+    {% for href, name, label in nav_links %}<a href="{{ href }}" {% if path == href or (href != "/" and path.startswith(href)) %}aria-current="page"{% endif %}>{{ ui.icon(name) }}{{ label }}</a>{% endfor %}
   </nav>
-  {% endif %}
+  <div class="who">
+    <details class="drop"><summary aria-label="{{ nt.notifications }}">{{ ui.icon("bell") }}{% if shell.notices %}<span class="dot"></span>{% endif %}</summary>
+      <div class="pop"><strong>{{ nt.notifications }}</strong>
+        {% for text, href in shell.notices %}<a href="{{ href }}">{{ ui.icon("bulb") }}{{ text }}</a>{% else %}<p class="note">{{ nt.no_notices }}</p>{% endfor %}</div>
+    </details>
+    <details class="drop"><summary class="avatar" aria-label="{{ nt.menu_open }}">{{ shell.initial }}</summary>
+      <div class="pop"><strong>{{ shell.name }}</strong>{% if shell.level %}<p class="note">{{ shell.level }}</p>{% endif %}
+        <a href="/business">{{ ui.icon("store") }}{{ nt.menu_business }}</a><a href="/today">{{ ui.icon("chart") }}{{ nt.menu_today }}</a>
+        <a href="/products">{{ ui.icon("tag") }}{{ nt.menu_products }}</a><a href="/skills">{{ ui.icon("star") }}{{ nt.menu_skills }}</a><a href="/settings">{{ ui.icon("settings") }}{{ nt.nav_settings }}</a>
+        <form method="post" action="/logout"><button>{{ ui.icon("out") }}{{ nt.sign_out }}</button></form></div>
+    </details>
+  </div>
+</header>
+{% endif %}
+{% block above %}{% endblock %}
+<div class="canvas">
+<main class="{% block main_class %}narrow{% endblock %}">
   {% if biz and biz.is_sample %}
-  <p class="sample" role="note">Sample stall with <strong>invented</strong> history, for demonstration only.</p>
+  <p class="sample" role="note">Sample tea stall with <strong>invented</strong> history, for demonstration only.</p>
   {% endif %}
   {% block content %}{% endblock %}
 </main>
+</div>
+</div>
+{% if shell %}
+<nav class="tabs" aria-label="{{ shell.t.menu_open }}" lang="{{ shell.lang }}">{% for href, name, label in nav_links[:5] %}<a href="{{ href }}" {% if path == href or (href != "/" and path.startswith(href)) %}aria-current="page"{% endif %}>{{ ui.icon(name) }}{{ label }}</a>{% endfor %}</nav>
+{% endif %}
+<script src="/static/app.js?v={{ static_version }}" defer></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ t.business_title }} · UdyamiSaathi{% endblock %}
+{% block content %}
+<div lang="{{ lang }}">
+<h1>{{ t.business_title }}</h1>
+{% if bad %}<div class="error" role="alert"><strong>{{ t.please_check }}</strong><ul>{% for b in bad %}<li>{{ t["bad_" ~ b] }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" action="/business">
+  {% include "_business_fields.html" %}
+  <button class="primary">{{ t.business_save }}</button>
+</form>
+<a class="button" href="/learn">{{ t.back_course }}</a>
+</div>
+{% endblock %}

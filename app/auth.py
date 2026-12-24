@@ -84,7 +84,7 @@ def check_sign_up(session: Session, f: SignUp) -> list[str]:
 def create_owner(session: Session, f: SignUp, business_id: int | None = None) -> Owner:
     """Create the owner, and an empty business unless ``business_id`` is given. Call ``check_sign_up`` first."""
     if business_id is None:
-        biz = Business(name=f.business_name.strip()[:60] or f"{f.name.strip()}'s stall", language=f.language)
+        biz = Business(name=f.business_name.strip()[:60] or f"{f.name.strip()}'s business", language=f.language)
         session.add(biz)
         session.flush()
         business_id = biz.id

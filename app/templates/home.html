@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Tomorrow · UdyamLoop{% endblock %}
+{% block title %}Tomorrow · UdyamiSaathi{% endblock %}
 {% block content %}
 <h1>{{ biz.name }}</h1>
 
@@ -17,7 +17,7 @@
 <p class="muted">Tomorrow, {{ for_day.isoformat() }}, will be a:</p>
 <nav class="choice" aria-label="Kind of day tomorrow">
   {% for key, words in day_types.items() if key != "holiday" %}
-  <a href="/?day_type={{ key }}" {% if key == day_type %}aria-current="true"{% endif %}>{{ words }}</a>
+  <a href="/today?day_type={{ key }}" {% if key == day_type %}aria-current="true"{% endif %}>{{ words }}</a>
   {% endfor %}
 </nav>
 

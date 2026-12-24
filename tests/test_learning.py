@@ -9,7 +9,13 @@ from app.config import Settings
 from app.main import create_app
 from app.records import SkillEvidence, make_engine
 
-ALL_RIGHT = {q["id"]: str(q["answer"]) for q in learning.diagnostic()["questions"]}
+STARTING = {"s1": "0", "s2": "0", "s3": "0", "s4": "0"}  # an idea, nothing sold yet
+SELLING = {"s1": "2", "s2": "1", "s3": "1", "s4": "1"}
+ESTABLISHED = {"s1": "3", "s2": "3", "s3": "2", "s4": "2"}
+RIGHT = {q["id"]: str(q["answer"]) for q in learning.diagnostic()["questions"]}
+BUSINESS = {"biz_kind": "preserves", "biz_product": "Mango pickle", "biz_unit": "jar", "biz_price": "150",
+            "biz_cost": "90", "biz_weekly": "20", "biz_dream": "shop", "biz_vision": ""}
+ALL_RIGHT = {**STARTING, **BUSINESS, **RIGHT}
 SIGNUP = {"name": "Asha", "email": "asha@example.invalid", "password": "test-only-pass", "language": "en",
           "consent": "on", "sample": "on"}  # test values only
 
@@ -35,8 +41,7 @@ def test_content_files_are_valid_and_marked_draft():
     d, c = learning.diagnostic(), learning.course()
     assert d["draft"] and c["draft"]
     assert len(d["questions"]) == 6
-    assert [lv["written"] for lv in c["levels"]] == [True, False, False]
-    assert [len(lv["modules"]) for lv in c["levels"]] == [3, 3, 3]
+    assert [len(lv["modules"]) for lv in c["levels"]] == [6, 4, 4]
 
 
 def test_scoring_is_per_skill():
@@ -55,49 +60,87 @@ def test_unanswered_and_bad_answers_are_missing():
 def test_sign_up_leads_to_the_test_then_the_course(client):
     assert client.get("/learn", follow_redirects=False).headers["location"] == "/diagnostic"
     page = client.get("/diagnostic").text
-    assert "Six short questions" in page and "no pass or fail" in page
+    assert "What do you dream of" in page and "no pass or fail" in page and "Where is your business today?" in page
     r = client.post("/diagnostic", data={"q1": "0"})
-    assert r.status_code == 422 and "5 still need an answer" in r.text
+    assert r.status_code == 422 and "9 still need an answer" in r.text
     r = client.post("/diagnostic", data={**ALL_RIGHT, "q3": wrong("q3")}, follow_redirects=False)
-    assert r.headers["location"] == "/learn?tested=1"
-    learn = client.get("/learn?tested=1").text
-    assert "Recommended for you: Level 1" in learn
-    assert "Focus on: deciding how many to make." in learn
-    assert "you showed this skill; you can skip it" in learn
-    assert "/learn/l1-stock" in learn  # the start button points at the weak skill's lesson
-
-
-def test_all_skills_shown_recommends_level_2_with_level_1_open(client):
-    client.post("/diagnostic", data=ALL_RIGHT)
+    assert r.headers["location"] == "/level"
     learn = client.get("/learn").text
-    assert "Recommended for you: Level 2" in learn and "Level 2 is being written" in learn
-    assert client.get("/learn/l1-margin", follow_redirects=False).status_code == 200
+    assert "Level 1: From idea to business" in learn and "Mango pickle" in learn
+    assert "you already showed this; you can skip it" in learn
 
 
-def test_locked_lesson_opens_after_the_one_before(client):
-    wrong_all = {qid: wrong(qid) for qid in ALL_RIGHT}
-    client.post("/diagnostic", data=wrong_all)
-    assert client.get("/learn/l1-stock", follow_redirects=False).status_code == 303
-    page = client.get("/learn/l1-margin").text
-    assert "What each item earns" in page and "Read aloud" in page and "awaiting review" in page
-    r = client.post("/learn/l1-margin/read", follow_redirects=False)
-    assert r.headers["location"] == "/learn/l1-margin/test"
-    assert client.get("/learn/l1-stock", follow_redirects=False).status_code == 303  # read is not enough
-    assert "read</span>" in client.get("/learn").text
+@pytest.mark.parametrize("answers, level", [
+    (STARTING, 1),
+    ({**ESTABLISHED, "s1": "0"}, 1),  # nothing sold yet: always the first level
+    ({**ESTABLISHED, "s1": "1"}, 1),
+    (SELLING, 2),
+    ({**SELLING, "s1": "3"}, 2),  # long-running but local
+    ({**SELLING, "s4": "2"}, 2),  # ambition alone is not level 3
+    ({**ESTABLISHED, "s3": "1"}, 3),
+    ({**ESTABLISHED, "s1": "2"}, 2),
+    (ESTABLISHED, 3),
+])
+def test_business_level_from_stage_answers(answers, level):
+    assert learning.business_level(answers) == (level, [])
 
 
-def test_unwritten_or_unknown_lessons_redirect(client):
-    client.post("/diagnostic", data=ALL_RIGHT)
-    assert client.get("/learn/l2-busy-days", follow_redirects=False).status_code == 303
-    assert client.get("/learn/nope", follow_redirects=False).status_code == 303
+def test_unanswered_stage_questions_give_no_level():
+    assert learning.business_level({"s1": "9", "s2": "0"}) == (None, ["s1", "s3", "s4"])
 
 
-def test_hindi_choice_falls_back_to_english_with_a_note(client):
-    client.post("/diagnostic", data=ALL_RIGHT)
+@pytest.mark.parametrize("business, right, course", [(1, 0, 1), (1, 6, 1), (2, 2, 1), (2, 3, 2), (3, 2, 2), (3, 6, 3)])
+def test_course_is_one_lower_when_the_basics_are_weak(business, right, course):
+    assert learning.course_level(business, right, 6) == course
+
+
+def test_result_page_shows_business_level_and_recommended_course(client):
+    assert client.get("/level", follow_redirects=False).headers["location"] == "/diagnostic"
+    page = client.post("/diagnostic", data=ALL_RIGHT).text
+    assert "Level 1: Beginner" in page and "Start my first module" in page
+    page = client.post("/diagnostic", data={**ESTABLISHED, **BUSINESS, **{q: wrong(q) for q in RIGHT}}).text
+    assert "Level 3: Advanced" in page and "You got 0 of 6" in page
+    assert '<h2 id="pick">Level 2: Growing your business</h2>' in page and 'href="/learn/l2-customers"' in page
     client.post("/language", data={"language": "hi"})
-    page = client.get("/learn/l1-margin").text
-    assert "Hindi version of this lesson is not written yet" in page
-    assert 'data-lang="en-IN"' in page
+    page = client.get("/level").text
+    assert "स्तर 3: उन्नत" in page and "Level 3" not in page
+
+
+def status_after(done, level, shown=()):
+    skills = {s: SkillEvidence(owner_id=1, skill=s, state="shown", source="t") for s in shown}
+    plan = learning.recommend(skills, done, level)
+    return plan, {v.id: v.status for _, views in plan.levels for v in views}
+
+
+def test_modules_open_one_after_another():
+    plan, st = status_after({}, 1)
+    assert plan.start_module == "l1-idea" and st["l1-product"] == st["l2-customers"] == "locked"
+    plan, st = status_after({"l1-idea": "read"}, 1)
+    assert st["l1-product"] == "locked"  # reading is not enough
+    plan, st = status_after({"l1-idea": "passed"}, 1)
+    assert plan.start_module == "l1-product" and st["l1-product"] == "open" and st["l1-margin"] == "locked"
+
+
+def test_recommended_level_is_open_and_lower_levels_stay_available():
+    plan, st = status_after({}, 2)
+    assert plan.start_module == "l2-customers"
+    assert st["l1-idea"] == st["l2-customers"] == "open" and st["l3-expand"] == "locked"
+
+
+def test_next_level_opens_when_the_one_before_is_finished():
+    level = learning.course()["levels"]
+    done = {m["id"]: "passed" for m in level[0]["modules"]}
+    plan, st = status_after(done, 1)
+    assert plan.start_module == "l2-customers" and st["l2-customers"] == "open" and st["l3-expand"] == "locked"
+    done = {m["id"]: "passed" for lv in level for m in lv["modules"]}
+    assert status_after(done, 1)[0].start_module is None
+
+
+def test_locked_and_unknown_modules_go_back_to_the_course(client):
+    client.post("/diagnostic", data=ALL_RIGHT)
+    for path in ("/learn/l2-customers", "/learn/l2-customers/test", "/learn/nope"):
+        r = client.get(path, follow_redirects=False)
+        assert r.status_code == 303 and r.headers["location"] == "/learn"
 
 
 def test_owner_can_correct_a_skill_and_it_is_kept_as_evidence(client, engine):
@@ -112,9 +155,7 @@ def test_owner_can_correct_a_skill_and_it_is_kept_as_evidence(client, engine):
     assert "changed by the owner" in client.get("/skills").text
 
 
-def test_a_shown_skill_is_never_locked(client):
-    """Margin and records shown, stock not: records comes after stock but stays open."""
-    client.post("/diagnostic", data={**ALL_RIGHT, "q3": wrong("q3")})
-    learn = client.get("/learn").text
-    assert "after the lesson before" not in learn
-    assert client.get("/learn/l1-records", follow_redirects=False).status_code == 200
+def test_a_shown_skill_is_never_locked():
+    _, st = status_after({}, 1, shown=("margin", "records"))
+    assert st["l1-margin"] == st["l1-records"] == "open" and st["l1-product"] == "locked"
+    assert st["l1-stock"] == "open"  # the module before it can be skipped

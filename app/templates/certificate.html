@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block html_lang %}{{ lang }}{% endblock %}
+{% block title %}{{ t.cert_title }} · UdyamiSaathi{% endblock %}
+{% block content %}
+<article class="certificate"><div style="width:150px;margin:0 auto">{{ art.stage(level.level) }}</div>
+  <h1>{{ t.cert_title }}</h1><p>{{ t.cert_for }}</p><p class="name">{{ owner.name }}</p><p>{{ t.cert_text.format(n=level.total) }}</p><h2>{{ level.title }}</h2><p class="note">{{ t.cert_note }}</p></article>
+<div class="row noprint"><button class="primary" onclick="window.print()">{{ t.print }}</button><a class="button" href="/progress">{{ t.nav_progress }}</a></div>
+{% endblock %}

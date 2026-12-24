@@ -1,0 +1,14 @@
+{% extends "public.html" %}
+{% block title %}{{ t.home_title }}{% endblock %}
+{% block split %}{% endblock %}
+{% block page %}
+<h1 class="big">{{ t.home_heading }}</h1>
+<p>{{ t.home_lead }}</p>
+<p>{{ t.home_lessons }}</p>
+<div class="enter">
+  <p>{{ t.new_here }}</p>
+  <a class="button primary" href="/signup">{{ t.sign_up }}</a>
+  <p>{{ t.have_account }}</p>
+  <a class="button second" href="/login">{{ t.sign_in }}</a>
+</div>
+{% endblock %}

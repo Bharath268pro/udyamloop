@@ -515,6 +515,63 @@ class SkillEvidence(SQLModel, table=True):
     created_at: datetime = Field(default_factory=_utcnow)
 
 
+class Placement(SQLModel, table=True):
+    """The level a finished test placed the business at, and the course recommended. The latest row counts."""
+
+    __table_args__ = (CheckConstraint("business_level BETWEEN 1 AND 3 AND course_level BETWEEN 1 AND 3",
+                                      name="placement_levels_known"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    business_level: int
+    course_level: int
+    right: int
+    asked: int
+    answers_json: str
+    created_at: datetime = Field(default_factory=_utcnow)
+
+
+class BusinessProfile(SQLModel, table=True):
+    """What the owner makes and dreams of, used to word the course examples. The latest row counts."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    kind: str
+    product: str
+    unit: str
+    price_paise: int | None = None
+    cost_paise: int | None = None
+    weekly: int | None = None
+    dream: str
+    vision: str = ""
+    created_at: datetime = Field(default_factory=_utcnow)
+
+
+class StudyDay(SQLModel, table=True):
+    """A day on which the owner studied, and the minutes counted that day."""
+
+    __table_args__ = (UniqueConstraint("owner_id", "day"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    day: date
+    minutes: int = 0
+    last_minute_at: datetime | None = None
+
+
+class ChallengeAnswer(SQLModel, table=True):
+    """The owner's answer to one day's business challenge."""
+
+    __table_args__ = (UniqueConstraint("owner_id", "day"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    day: date
+    challenge_id: str
+    choice: int
+    created_at: datetime = Field(default_factory=_utcnow)
+
+
 class ModuleProgress(SQLModel, table=True):
     __table_args__ = (
         UniqueConstraint("owner_id", "module_id"),

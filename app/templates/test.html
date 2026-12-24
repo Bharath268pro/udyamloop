@@ -1,20 +1,22 @@
 {% extends "base.html" %}
-{% block title %}Test: {{ module.title }} · UdyamLoop{% endblock %}
+{% block title %}{{ t.test_of }}: {{ title }} · UdyamiSaathi{% endblock %}
 {% block content %}
-<p class="muted">Test</p>
-<h1>{{ module.title }}</h1>
-<p>{{ questions | length }} questions {% if from_sample %}using the sample stall's numbers{% else %}using your own stall's numbers{% endif %}. Get {{ need }} right to open the next lesson.</p>
-<form method="post" action="/learn/{{ module.id }}/test/{{ attempt.id }}">
+<div lang="{{ lang }}" data-study>
+<p class="muted" style="margin:0">{{ t.test_of }}</p>
+<h1 style="margin-top:0">{{ title }}</h1>
+<p>{{ t.test_intro.format(n=questions | length, p=profile.product, need=need) }}</p>
+<form method="post" action="/learn/{{ module_id }}/test/{{ attempt.id }}">
   {% for q in questions %}
   {% set qi = loop.index0 %}
   <fieldset class="q">
     <legend>{{ loop.index }}. {{ q.text }}</legend>
     {% for opt in q.options %}
-    <label class="opt"><input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}"> {{ opt }}</label>
+    <label class="opt"><input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}" required> {{ opt }}</label>
     {% endfor %}
   </fieldset>
   {% endfor %}
-  <button class="primary">Check my answers</button>
+  <button class="primary">{{ t.check_answers }}</button>
 </form>
-<a class="button" href="/learn/{{ module.id }}">Back to the lesson</a>
+<a class="button" href="/learn/{{ module_id }}">{{ t.back_lesson }}</a>
+</div>
 {% endblock %}

@@ -1,0 +1,37 @@
+[
+{"id":"demand","icon":"box","q":["Your business gets {big_n} orders for {p} this week. You usually make {n}. How would you manage the extra demand?","इस हफ़्ते {p} के {big_n} ऑर्डर आए हैं। आप आमतौर पर {n} बनाती हैं। बढ़ी हुई माँग कैसे सँभालेंगी?"],
+ "options":[
+ {"t":["Agree delivery dates in steps and get trained help","अलग-अलग डिलीवरी तारीख़ तय करें और सिखाए हुए मददगार लें"],"good":true,"f":["Good thinking. Customers accept a clear date more easily than a broken promise, and quality stays safe.","अच्छी सोच। ग्राहक टूटे वादे से बेहतर साफ़ तारीख़ मान लेते हैं, और गुणवत्ता बनी रहती है।"]},
+ {"t":["Accept everything and work through the night","सब मान लें और रात भर काम करें"],"good":false,"f":["This may work once. Tired work leads to mistakes, and one bad batch can lose several customers.","एक बार चल सकता है। थकान में ग़लतियाँ होती हैं, और एक ख़राब खेप कई ग्राहक खो सकती है।"]},
+ {"t":["Refuse all the extra orders","सारे अतिरिक्त ऑर्डर मना कर दें"],"good":false,"f":["Safe, but you may lose buyers who would have waited. Ask first whether a later date suits them.","सुरक्षित है, पर वे ग्राहक जा सकते हैं जो रुकने को तैयार थे। पहले पूछें कि बाद की तारीख़ चलेगी या नहीं।"]}]},
+{"id":"copycat","icon":"tag","q":["A new seller offers something like {p} for less than your {price}. What would you do first?","एक नया विक्रेता {p} जैसी चीज़ आपके {price} से कम में बेचता है। पहले क्या करेंगी?"],
+ "options":[
+ {"t":["Ask your regular customers why they choose you","नियमित ग्राहकों से पूछें कि वे आपको क्यों चुनते हैं"],"good":true,"f":["Strong first step. Their answer is the difference you should show to everyone else.","मज़बूत पहला कदम। उनका जवाब ही वह फ़र्क़ है जो आपको सबको दिखाना चाहिए।"]},
+ {"t":["Cut your price below theirs today","आज ही अपना दाम उनसे कम कर दें"],"good":false,"f":["Check your cost of {cost} first. A price war can leave you working for nothing.","पहले अपनी {cost} की लागत देखें। दाम की लड़ाई में मेहनत मुफ़्त जा सकती है।"]},
+ {"t":["Offer {variant} as a second choice","दूसरे विकल्प के रूप में यह दें: {variant}"],"good":true,"f":["Also a good idea. It gives careful buyers an option without lowering your main price. Test it small.","यह भी अच्छा है। मुख्य दाम घटाए बिना ग्राहकों को विकल्प मिलता है। छोटी मात्रा में परखें।"]}]},
+{"id":"slow-market","icon":"globe","q":["{p} sells well at home, but almost nobody buys it in a new town. What is your next move?","{p} आपके यहाँ अच्छा बिकता है, पर नए कस्बे में लगभग कोई नहीं लेता। अगला कदम क्या होगा?"],
+ "options":[
+ {"t":["Talk to people there about what they like and buy","वहाँ के लोगों से पूछें कि उन्हें क्या पसंद है और क्या ख़रीदते हैं"],"good":true,"f":["Yes. Taste, price or habit could be the reason, and each one needs a different answer.","हाँ। वजह स्वाद, दाम या आदत हो सकती है, और हर एक का हल अलग है।"]},
+ {"t":["Focus on the home market that already loves it","उसी बाज़ार पर ध्यान दें जहाँ यह पहले से पसंद है"],"good":true,"f":["A fair choice. Growing where you are strong is often cheaper. Just note what you learned.","सही चुनाव हो सकता है। जहाँ आप मज़बूत हैं वहाँ बढ़ना अक्सर सस्ता पड़ता है। जो सीखा उसे लिख लें।"]},
+ {"t":["Send more stock and wait","और सामान भेजें और इंतज़ार करें"],"good":false,"f":["More stock does not create more interest. You could end up with your money stuck in unsold goods.","ज़्यादा सामान से रुचि नहीं बढ़ती। आपका पैसा बिना बिके सामान में फँस सकता है।"]}]},
+{"id":"cost-rise","icon":"coins","q":["Making one {unit} of {p} now costs {rise} more. How would you respond?","अब एक {unit} {p} बनाने में {rise} ज़्यादा लगते हैं। आप क्या करेंगी?"],
+ "options":[
+ {"t":["Compare suppliers and check where material is wasted","सप्लायरों की तुलना करें और देखें कि सामग्री कहाँ बर्बाद होती है"],"good":true,"f":["Good. You may win back part of the {rise} without touching your price.","अच्छा। दाम बदले बिना ही {rise} का कुछ हिस्सा बच सकता है।"]},
+ {"t":["Raise the price a little and explain why","दाम थोड़ा बढ़ाएँ और वजह बताएँ"],"good":true,"f":["Reasonable. Regular customers often accept a small, honest change. Watch your sales for two weeks.","ठीक है। नियमित ग्राहक छोटा और ईमानदार बदलाव अक्सर मान लेते हैं। दो हफ़्ते बिक्री पर नज़र रखें।"]},
+ {"t":["Quietly use cheaper, poorer material","चुपचाप सस्ती, घटिया सामग्री लगाएँ"],"good":false,"f":["Customers notice. The trust you lose usually costs more than the money you save.","ग्राहक पहचान लेते हैं। खोया भरोसा बचाए पैसे से ज़्यादा महँगा पड़ता है।"]}]},
+{"id":"unhappy","icon":"megaphone","q":["A customer is unhappy with the {p} she bought and tells her friends. What would you do?","एक ग्राहक आपके {p} से ख़ुश नहीं है और सहेलियों को बता रही है। आप क्या करेंगी?"],
+ "options":[
+ {"t":["Listen, say sorry and offer a replacement","बात सुनें, माफ़ी माँगें और बदलकर देने को कहें"],"good":true,"f":["Well done. A replacement costs you {cost}. A problem solved well can turn her into a supporter.","बहुत बढ़िया। बदलकर देने में {cost} लगते हैं। अच्छे से सुलझी परेशानी उसे आपका साथी बना सकती है।"]},
+ {"t":["Say that nobody else complained","कहें कि और किसी ने शिकायत नहीं की"],"good":false,"f":["Even if true, she will feel unheard. Listen first, then check that batch.","सच हो तब भी उसे लगेगा कि उसकी बात नहीं सुनी गई। पहले सुनें, फिर वह खेप जाँचें।"]},
+ {"t":["Ignore it and hope it passes","ध्यान न दें और उम्मीद करें कि बात ख़त्म हो जाएगी"],"good":false,"f":["Word travels fast in a small place. A short, kind talk today is easier than winning people back later.","छोटी जगह में बात जल्दी फैलती है। बाद में लोगों को मनाने से आज की छोटी बातचीत आसान है।"]}]},
+{"id":"bulk-order","icon":"store","q":["A shop wants {big_n} {units} of {p} but will pay after a month. What is your answer?","एक दुकान को {p} के {big_n} {units} चाहिए, पर पैसे महीने भर बाद देगी। आपका जवाब क्या होगा?"],
+ "options":[
+ {"t":["Ask for part payment now and write down the terms","अभी कुछ पैसे माँगें और शर्तें लिखें"],"good":true,"f":["Smart. You need {big_cost} to make them, so an advance protects your cash.","समझदारी। बनाने में {big_cost} लगेंगे, इसलिए एडवांस आपकी नक़दी बचाता है।"]},
+ {"t":["Offer a smaller first order","पहले छोटा ऑर्डर देने को कहें"],"good":true,"f":["Good too. A small order lets you see whether the shop pays on time.","यह भी अच्छा है। छोटे ऑर्डर से पता चलेगा कि दुकान समय पर पैसे देती है या नहीं।"]},
+ {"t":["Say yes at once and sort out money later","तुरंत हाँ कहें, पैसों की बात बाद में करें"],"good":false,"f":["Risky. You would spend {big_cost} first and could run out of cash while you wait.","जोखिम है। पहले आपके {big_cost} लगेंगे और इंतज़ार में नक़दी ख़त्म हो सकती है।"]}]},
+{"id":"savings","icon":"chart","q":["You earned a little more than usual from {p} this month. Where would you put it first?","इस महीने {p} से आम से थोड़ी ज़्यादा कमाई हुई। उसे पहले कहाँ लगाएँगी?"],
+ "options":[
+ {"t":["Keep some aside for a slow month","धीमे महीने के लिए कुछ अलग रखें"],"good":true,"f":["Wise. A small reserve means one bad month does not stop your work.","समझदारी। थोड़ी बचत हो तो एक ख़राब महीने से काम नहीं रुकता।"]},
+ {"t":["Fix the one thing that slows your work most","वह एक चीज़ सुधारें जिससे काम सबसे ज़्यादा रुकता है"],"good":true,"f":["Good choice when you know what the problem is. Write down what you expect to improve.","अच्छा चुनाव, अगर परेशानी साफ़ पता हो। लिख लें कि किस सुधार की उम्मीद है।"]},
+ {"t":["Buy a lot of extra stock without orders","बिना ऑर्डर ढेर सारा सामान ले लें"],"good":false,"f":["That locks the money away again. Look for orders first.","इससे पैसा फिर फँस जाता है। पहले ऑर्डर ढूँढें।"]}]}
+]

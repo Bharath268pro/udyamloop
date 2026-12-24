@@ -15,7 +15,7 @@ from typing import Mapping
 
 from sqlmodel import Session, select
 
-from app.records import SKILL_STATES, ModuleProgress, SkillEvidence
+from app.records import SKILL_STATES, ModuleProgress, Placement, SkillEvidence
 
 COURSE_DIR = Path(__file__).resolve().parent.parent / "data" / "course"
 STATE_WORDS = {"not_yet_shown": "not yet shown", "practising": "practising", "shown": "shown"}
@@ -29,20 +29,97 @@ def diagnostic() -> dict:
     for q in data["questions"]:
         if q["skill"] not in skills or not 0 <= q["answer"] < len(q["options"]):
             raise ValueError(f"bad diagnostic question {q['id']}")
+        if len(q["options_hi"]) != len(q["options"]) or not q["text_hi"]:
+            raise ValueError(f"diagnostic question {q['id']} has incomplete Hindi")
+    for q in data["stage_questions"]:
+        if not len(q["options"]) == len(q["options_hi"]) == len(q["levels"]) or not set(q["levels"]) <= {1, 2, 3}:
+            raise ValueError(f"bad stage question {q['id']}")
     return data
+
+
+def diagnostic_in(language: str) -> dict:
+    """The test worded in one language. Option order never changes, so scoring is the same."""
+    d = diagnostic()
+    if language != "hi":
+        return d
+    def hindi(questions: list[dict]) -> list[dict]:
+        return [{**q, "text": q["text_hi"], "options": q["options_hi"]} for q in questions]
+
+    return {**d, "note": d["note_hi"], "questions": hindi(d["questions"]),
+            "stage_questions": hindi(d["stage_questions"])}
+
+
+def business_level(answers: Mapping[str, str]) -> tuple[int | None, list[str]]:
+    """(1 to 3, ids of unanswered stage questions). None when anything is unanswered.
+
+    Not selling regularly is always level 1. Level 3 needs an established business and
+    at least three of the four answers pointing there. Everything between is level 2.
+    """
+    levels, missing = {}, []
+    for q in diagnostic()["stage_questions"]:
+        raw = answers.get(q["id"], "")
+        if not raw.isdigit() or not 0 <= int(raw) < len(q["options"]):
+            missing.append(q["id"])
+        else:
+            levels[q["id"]] = q["levels"][int(raw)]
+    if missing:
+        return None, missing
+    if levels["s1"] == 1:
+        return 1, []
+    if levels["s1"] == 3 and list(levels.values()).count(3) >= 3:
+        return 3, []
+    return 2, []
+
+
+def course_level(business: int, right: int, asked: int) -> int:
+    """The business's own level, or one below when under half the money and stock answers were right."""
+    return max(1, business - 1) if 2 * right < asked else business
+
+
+def record_placement(session: Session, owner_id: int, business: int, results: list[SkillResult],
+                     answers: Mapping[str, str]) -> Placement:
+    right, asked = sum(r.correct for r in results), sum(r.asked for r in results)
+    known = {q["id"] for q in diagnostic()["stage_questions"] + diagnostic()["questions"]}
+    row = Placement(owner_id=owner_id, business_level=business, course_level=course_level(business, right, asked),
+                    right=right, asked=asked,
+                    answers_json=json.dumps({k: v for k, v in answers.items() if k in known}, sort_keys=True))
+    session.add(row)
+    session.commit()
+    session.refresh(row)
+    return row
+
+
+def placement(session: Session, owner_id: int) -> Placement | None:
+    """The latest placement; None for owners who have not taken the test with stage questions."""
+    return session.exec(
+        select(Placement).where(Placement.owner_id == owner_id).order_by(Placement.id.desc())).first()
+
+
+def levels_in(language: str) -> list[dict]:
+    """The three course levels worded for the result page."""
+    return [{"level": lv["level"], **{k: text_in(lv[k], language) for k in ("name", "title", "about")},
+             "modules": [text_in(m["title"], language) for m in lv["modules"]]} for lv in course()["levels"]]
+
+
+def text_in(pair: list[str], language: str) -> str:
+    """One language of a course text. A single entry, such as a number, is the same in both."""
+    return pair[-1] if language == "hi" else pair[0]
 
 
 @lru_cache(maxsize=1)
 def course() -> dict:
+    """The course with each level's modules. Every text is [English, Hindi]."""
     with (COURSE_DIR / "course.json").open(encoding="utf-8") as f:
         data = json.load(f)
     skills = set(diagnostic()["skills"])
     for level in data["levels"]:
+        with (COURSE_DIR / level["modules_file"]).open(encoding="utf-8") as f:
+            level["modules"] = json.load(f)
         for m in level["modules"]:
-            if m["skill"] not in skills:
+            if m.get("skill") is not None and m["skill"] not in skills:
                 raise ValueError(f"module {m['id']} names an unknown skill")
-            if level["written"] and not m.get("lecture", {}).get("en"):
-                raise ValueError(f"module {m['id']} has no English lecture")
+            if not m["questions"] or any(not 0 <= q["s"] < len(m["sections"]) for q in m["questions"]):
+                raise ValueError(f"module {m['id']} needs questions that each name one of its sections")
     return data
 
 
@@ -132,45 +209,41 @@ def mark(session: Session, owner_id: int, module_id: str, status: str) -> None:
 @dataclass(frozen=True)
 class ModuleView:
     id: str
-    title: str
-    skill: str
-    status: str  # locked | open | reading | read | passed | not_written
+    title: list[str]  # [English, Hindi]
+    status: str  # locked | open | reading | read | passed
     skippable: bool
 
 
 @dataclass(frozen=True)
 class Plan:
-    level: int
-    reason: str
-    start_module: str | None
+    start_module: str | None  # None when every module is passed or already shown
     levels: list[tuple[dict, list[ModuleView]]]
 
+    def status(self, module_id: str) -> str:
+        return next(v.status for _, views in self.levels for v in views if v.id == module_id)
 
-def recommend(skills: Mapping[str, SkillEvidence], done: Mapping[str, str]) -> Plan:
-    """Pick the level and first module from the skill record. Level 2 and 3 are not written yet."""
+
+def recommend(skills: Mapping[str, SkillEvidence], done: Mapping[str, str], course_level: int = 1) -> Plan:
+    """Which modules are open, and which comes next.
+
+    The first module of the recommended level and of every level below it is open. After
+    that, each module opens when the one before is passed. A level above the recommended
+    one opens when the level before it is finished. Skills already shown can be skipped.
+    """
     shown = {s for s, e in skills.items() if e.state == "shown"}
-    all_skills = set(diagnostic()["skills"])
-    levels = []
-    start = None
+    levels, waiting, finished = [], [], True
     for level in course()["levels"]:
-        views, prev_done = [], True
+        views = []
+        before = finished or level["level"] <= course_level
         for m in level["modules"]:
-            if not level["written"]:
-                views.append(ModuleView(m["id"], m["title"], m["skill"], "not_written", False))
-                continue
             st = done.get(m["id"])
-            skippable = m["skill"] in shown
-            status = st or ("open" if prev_done or skippable else "locked")
-            views.append(ModuleView(m["id"], m["title"], m["skill"], status, skippable))
-            if start is None and status not in ("passed",) and not skippable:
-                start = m["id"]
-            prev_done = st == "passed" or skippable
+            skippable = m.get("skill") in shown
+            views.append(ModuleView(m["id"], m["title"], st or ("open" if before or skippable else "locked"), skippable))
+            before = st == "passed" or skippable
+            if not before:
+                waiting.append((level["level"] < course_level, m["id"]))
+        finished = all(v.status == "passed" or v.skippable for v in views)
         levels.append((level, views))
-    if shown == all_skills:
-        reason = "You showed all three skills. Level 2 is being written; Level 1 is open for a refresher."
-        level_no = 2
-    else:
-        weak = [diagnostic()["skills"][s] for s in diagnostic()["skills"] if s not in shown]
-        reason = "Start with Level 1. Focus on: " + ", ".join(w.lower() for w in weak) + "."
-        level_no = 1
-    return Plan(level_no, reason, start, levels)
+    # the recommended level first, then higher ones, then lower levels as revision
+    start = min(waiting, key=lambda w: w[0])[1] if waiting else None
+    return Plan(start, levels)

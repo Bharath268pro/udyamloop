@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block html_lang %}{{ lang }}{% endblock %}
+{% block title %}{{ t.nav_library }} · UdyamiSaathi{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:.2rem">{{ t.nav_library }}</h1><p class="muted">{{ t.library_lead }}</p>
+<div class="finder" style="margin-bottom:1.2rem"><form action="/library" role="search">{{ ui.icon("search") }}<label class="sr" for="q">{{ t.search }}</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="{{ t.search }}" maxlength="60"></form>{% if q %}<a class="pill" href="/library">{{ t.clear_search }}</a>{% endif %}</div>
+{% if not topics and not links %}<p class="sample">{{ t.nothing_found.format(q=q) }}</p>{% endif %}
+{% if topics %}<h2>{{ t.library_topics }}</h2><div class="three">
+  {% for m in topics %}<article class="tile {{ ["lavender", "peach", "mint"][m.level - 1] }} lift"><h3 class="title-icon"><span class="disc" style="background:#fff">{{ ui.icon(m.icon) }}</span>{{ m.title }}</h3><p style="margin:.6rem 0">{{ m.goal }}</p>
+    <ul style="margin:0 0 .8rem;padding-left:1.2rem">{% for p in m.parts %}<li>{{ p }}</li>{% endfor %}</ul>
+    {% if m.locked %}<span class="note title-icon">{{ ui.icon("lock") }}{{ t.opens_later }}</span>{% else %}<a class="button small" href="/learn/{{ m.id }}">{{ t.open_lesson }}</a>{% endif %}</article>{% endfor %}</div>{% endif %}
+{% if links %}<h2 class="wide">{{ t.library_links }}</h2><div class="three">
+  {% for x in links %}<a class="card lift" href="{{ x.url }}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:flex;gap:14px"><span class="disc sky">{{ ui.icon(x.icon) }}</span><span><strong>{{ x.title }}</strong><br><span class="note">{{ x.about }}<br>{{ x.url.split("//")[1] }}</span></span></a>{% endfor %}</div>{% endif %}
+{% endblock %}

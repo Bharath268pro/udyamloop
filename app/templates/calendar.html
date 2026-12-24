@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block html_lang %}{{ lang }}{% endblock %}
+{% block title %}{{ t.nav_calendar }} · UdyamiSaathi{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<div class="split" style="align-items:start;max-width:none;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))">
+<section>
+  <div class="head" style="margin-bottom:.8rem"><a class="button small" href="/calendar?month={{ before }}" aria-label="{{ t.prev_month }}">{{ ui.icon("back") }}</a><h1 style="margin:0">{{ month_names[first.month - 1] }} {{ first.year }}</h1><a class="button small" href="/calendar?month={{ after }}" aria-label="{{ t.next_month }}">{{ ui.icon("arrow") }}</a></div>
+  <table class="month"><thead><tr>{% for d in day_names %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead><tbody>
+  {% for week in weeks %}<tr>{% for d in week %}<td class="{{ "other" if d.month != first.month }} {{ "now" if d == today }} {{ "did" if d in s.active_days }}">{{ d.day }}{% if d in s.active_days %}<span class="sr">{{ t.studied }}</span>{% endif %}
+    {% for i in plan_items if i.day == d %}<span class="mark k-{{ i.kind }}" title="{{ i.title }}"></span>{% endfor %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+  <p class="chips" style="margin-top:.8rem"><span class="chip mint">{{ ui.icon("check") }}{{ t.studied }}</span>{% for k in ("lesson", "activity", "task", "study") %}<span class="chip k-{{ k }}">{{ t["kind_" ~ k] }}</span>{% endfor %}</p>
+</section>
+<section class="tile" style="background:var(--panel)"><h2>{{ t.my_schedule }}</h2><p class="note">{{ t.schedule_note }}</p>
+  <ul class="plan">{% for i in plan_items %}<li><time datetime="{{ i.day.isoformat() }}">{{ day_names[i.day.weekday()] }}<br>{{ i.day.day }} {{ month_names[i.day.month - 1] }}</time><a class="k-{{ i.kind }}" href="{{ i.href }}"><small>{{ t["kind_" ~ i.kind] }}</small>{{ i.title }}</a></li>{% endfor %}</ul></section>
+</div>
+{% endblock %}

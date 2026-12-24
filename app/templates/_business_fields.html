@@ -1,0 +1,38 @@
+{# The business questions, shared by the test and the "change my business" page. Needs: form, bad, sectors, limits, lang, t #}
+{% set i = 1 if lang == "hi" else 0 %}
+<p>{{ t.product_lead }}</p>
+<fieldset class="q">
+  <legend>{{ t.q_kind }}</legend>
+  {% for sector, name in sectors.sectors.items() %}
+  <p style="font-weight:600;margin:.75rem 0 .25rem">{{ name[i] }}</p>
+  {% for key, kind in sectors.kinds.items() if kind.sector == sector %}
+  <label class="opt"><input type="radio" name="biz_kind" value="{{ key }}" {% if form.kind == key %}checked{% endif %}> {{ kind.label[i] }}</label>
+  {% endfor %}
+  {% endfor %}
+</fieldset>
+<div class="q">
+  <label for="biz_product" style="margin-top:0">{{ t.q_product }}</label>
+  <input id="biz_product" name="biz_product" type="text" value="{{ form.product }}" maxlength="{{ limits.product }}" aria-describedby="product-hint">
+  <p id="product-hint" class="note">{{ t.q_product_hint }}</p>
+  <label for="biz_unit">{{ t.q_unit }}</label>
+  <select id="biz_unit" name="biz_unit">
+    <option value="">{{ t.choose }}</option>
+    {% for key, unit in sectors.units.items() %}<option value="{{ key }}" {% if form.unit == key %}selected{% endif %}>{{ unit[2] if lang == "hi" else unit[0] }}</option>{% endfor %}
+  </select>
+  <label for="biz_price">{{ t.q_price }}</label>
+  <input id="biz_price" name="biz_price" type="text" inputmode="decimal" value="{{ form.price }}" aria-describedby="numbers-hint">
+  <label for="biz_cost">{{ t.q_cost }}</label>
+  <input id="biz_cost" name="biz_cost" type="text" inputmode="decimal" value="{{ form.cost }}" aria-describedby="numbers-hint">
+  <label for="biz_weekly">{{ t.q_weekly }}</label>
+  <input id="biz_weekly" name="biz_weekly" type="text" inputmode="numeric" value="{{ form.weekly }}" aria-describedby="numbers-hint">
+  <p id="numbers-hint" class="note">{{ t.q_numbers_hint }}</p>
+</div>
+<fieldset class="q">
+  <legend>{{ t.q_dream }}</legend>
+  {% for key, dream in sectors.dreams.items() %}
+  <label class="opt"><input type="radio" name="biz_dream" value="{{ key }}" {% if form.dream == key %}checked{% endif %}> {{ dream[i][0]|upper }}{{ dream[i][1:] }}</label>
+  {% endfor %}
+  <label for="biz_vision">{{ t.q_vision }}</label>
+  <textarea id="biz_vision" name="biz_vision" maxlength="{{ limits.vision }}" style="min-height:6rem" aria-describedby="vision-hint">{{ form.vision }}</textarea>
+  <p id="vision-hint" class="note">{{ t.q_vision_hint }}</p>
+</fieldset>

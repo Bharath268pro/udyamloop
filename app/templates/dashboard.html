@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block html_lang %}{{ lang }}{% endblock %}
+{% block title %}{{ t.nav_dashboard }} · UdyamiSaathi{% endblock %}
+{% block main_class %}{% endblock %}
+{% macro stage_card(lv, tint) %}
+<a class="tile stage lift {{ tint }}" href="/learn#level-{{ lv.level }}">
+  <span><span class="tag">{{ t.stage_n.format(n=lv.level, tag=lv.tag) }}</span><h3>{{ lv.title.split(": ")[-1] }}</h3>
+  <p>{{ t.lessons_done.format(done=lv.passed, total=lv.total) }}</p>{{ ui.bar(lv.percent, lv.title) }}</span>{{ art.stage(lv.level) }}
+</a>{% endmacro %}
+{% macro when(d) %}{% if d == today %}{{ t.day_today }}{% elif (d - today).days == 1 %}{{ t.day_tomorrow }}{% else %}{{ day_names[d.weekday()] }} {{ d.day }}{% endif %}{% endmacro %}
+{% block content %}
+<div class="dash" data-study>
+<div class="col left">
+  <h1>{{ t.nav_dashboard }}</h1>
+  <div class="stats">
+    <a class="stat mint lift" href="/progress#certificates" style="color:inherit;text-decoration:none">{{ ui.blob("flower") }}{% call ui.ring(100 * s.certificates // 3, "var(--green)") %}{{ ui.icon("award") }}{% endcall %}<b>{{ s.certificates }}</b><span class="label">{{ t.stat_certificates }}</span></a>
+    <a class="stat peach lift" href="/learn" style="color:inherit;text-decoration:none">{{ ui.blob("step") }}{% call ui.ring(s.percent, "#b8630e") %}{{ ui.icon("courses") }}{% endcall %}<b>{{ s.passed }}</b><span class="label">{{ t.stat_modules }}</span></a>
+    <a class="stat lavender lift" href="/progress" style="color:inherit;text-decoration:none">{{ ui.blob("burst") }}{% call ui.ring(s.goal_percent, "#9a4bb0") %}{{ ui.icon("clock") }}{% endcall %}<b>{{ s.hours }}</b><span class="label">{{ t.stat_hours }}</span></a>
+  </div>
+  <section class="tile lavender today">{{ ui.blob("burst") }}
+    <h2 class="title-icon">{{ ui.icon("library") }}{{ t.learning_today }}</h2>
+    <div class="nums"><b>{{ t.minutes.format(n=s.minutes_today) }}</b><span>{{ t.goal_of.format(n=goal) }}</span><span class="flame">{{ ui.icon("flame") }}{{ t.day_streak.format(n=s.streak) }}</span></div>
+    {{ ui.bar(s.goal_percent, t.learning_today) }}
+    <p style="margin:.7rem 0 0">{{ t.cheer_2 if s.goal_percent == 100 else t.cheer_1 if s.minutes_today else t.cheer_0 }}</p>
+  </section>
+  <section class="tile pink stage">
+    <div><span class="tag">{{ t.recommended_course }}</span><h2 style="margin:2px 0 6px">{{ current.title }}</h2><p>{{ t.lessons_done.format(done=current.passed, total=current.total) }}</p>
+    {% call ui.ring(current.percent, "var(--rose)", 74) %}<span>{{ current.percent }}%</span>{% endcall %}</div>{{ art.stage(current.level) }}
+  </section>
+  <section class="tile yellow"><h2>{{ t.mentor }}</h2><div class="mentor">{{ art.mentor() }}<div><div class="bubble">{{ next.task if next else t.mentor_done }}</div>
+    {% if next %}<a class="button small" href="/learn/{{ next.id }}">{{ t.open_lesson }}</a>{% endif %}<p class="note" style="margin:.7rem 0 0">{{ t.mentor_note }}</p></div></div></section>
+  <section class="tile" style="background:var(--panel)">
+    <div class="head" style="margin:0 0 .9rem"><h2>{{ t.badges }}</h2><a href="/progress#badges">{{ t.see_all }}</a></div>
+    <ul class="badges">{% for b in s.badges[:4] %}<li class="{{ "" if b.earned else "off" }}"><span class="medal">{{ ui.icon(b.icon) }}</span>{{ t["badge_" ~ b.key] }}{% if not b.earned %}<span class="sr">, {{ t.badge_locked }}</span>{% endif %}</li>{% endfor %}</ul></section>
+</div>
+
+<div class="side">
+  <div class="finder">
+    <form action="/library" role="search">{{ ui.icon("search") }}<label class="sr" for="q">{{ t.search }}</label><input id="q" type="search" name="q" placeholder="{{ t.search }}" maxlength="60"></form>
+    <a class="pill" href="/" aria-current="page">{{ t.pill_all }}</a><a class="pill" href="/learn">{{ t.pill_lessons }}</a><a class="pill" href="/progress#results">{{ t.pill_scores }}</a>
+  </div>
+  <div class="stagebox">
+    <div class="col">
+      <section class="hero pink">
+        <div class="head"><h2>{{ t.course_progress }}</h2><b>{{ current.percent }}%</b></div>
+        <div style="margin:.5rem 0">{{ ui.bar(current.percent, t.course_progress) }}</div>
+        {{ art.shop() }}
+      </section>
+      <div class="orbs"><a href="#simulator" aria-label="{{ t.simulator }}">{{ ui.icon("coins") }}</a><a href="{{ "/learn/" ~ next.id if next else "/learn" }}" aria-label="{{ t.keep_learning }}">{{ ui.icon("library") }}</a><a href="#challenge" aria-label="{{ t.today_challenge }}">{{ ui.icon("bulb") }}</a></div>
+      {% if next %}<div style="margin-top:.6rem"><span class="muted">{{ t.next_up }}</span><h2 style="margin:0">{{ next.title }}</h2><a class="button primary" href="/learn/{{ next.id }}">{{ t.keep_learning }}{{ ui.icon("arrow") }}</a></div>{% else %}<p class="ok" style="margin:.6rem 0 0">{{ t.all_done }}</p>{% endif %}
+      <ul class="chips" aria-label="{{ t.topics }}">
+        {% set tints = ["pink", "lavender", "yellow", "peach", "mint", "sky"] %}
+        {% for c in chips %}<li>{% if c.locked %}<span class="chip locked {{ tints[loop.index0 % 6] }}">{{ ui.icon("lock") }}{{ c.title }}</span>{% else %}<a class="chip {{ tints[loop.index0 % 6] }}" href="/learn/{{ c.id }}" {% if c.current %}aria-current="step"{% endif %}>{{ ui.icon(c.icon) }}{{ c.title }}</a>{% endif %}</li>{% endfor %}
+      </ul>
+      <section class="card challenge" id="challenge" style="margin:0">
+        <h2 class="title-icon">{{ ui.icon(challenge.icon) }}{{ t.today_challenge }}</h2>
+        <p class="ask">{{ challenge.text }}</p>
+        {% if challenge.chosen is not none %}
+          {% set o = challenge.options[challenge.chosen] %}
+          <div class="reply {{ "mint" if o.good else "peach" }}" role="status"><strong>{{ t.good_choice if o.good else t.think_again }}</strong><p>{{ t.your_choice }}: {{ o.text }}</p><p>{{ o.feedback }}</p></div>
+          <details class="more"><summary>{{ t.other_ideas }}</summary>{% for x in challenge.options if x is not sameas o %}<div class="reply lavender"><strong>{{ x.text }}</strong><p>{{ x.feedback }}</p></div>{% endfor %}</details>
+          <p class="note" style="margin:0">{{ t.tomorrow_new }}</p>
+        {% elif challenge.answered %}<p class="note" style="margin:0">{{ t.tomorrow_new }}</p>
+        {% else %}
+        <form method="post" action="/challenge"><fieldset style="border:0;padding:0;margin:0"><legend class="sr">{{ challenge.text }}</legend>
+          {% for o in challenge.options %}<label class="opt"><input type="radio" name="choice" value="{{ loop.index0 }}" required> {{ o.text }}</label>{% endfor %}</fieldset>
+          <button class="primary">{{ t.submit_answer }}</button></form>
+        {% endif %}
+      </section>
+    </div>
+
+    <div class="col" style="align-content:start">
+      <div class="days" aria-label="{{ t.this_week }}">{% for d in s.week %}<a class="dayc {{ "now" if d.today }}" href="/calendar" style="text-decoration:none;color:{{ "#fff" if d.today else "inherit" }}"><span>{{ day_names[loop.index0] }}</span><b>{{ d.day.day }}</b><i class="{{ "on" if d.active }}"></i>{% if d.active %}<span class="sr">{{ t.studied }}</span>{% endif %}</a>{% endfor %}</div>
+      <div class="caps">
+        {% for lv in s.levels %}<div class="capc {{ ["lavender", "peach", "mint"][loop.index0] }}" style="background:none"><div class="cap" style="--n:{{ lv.percent }}"><i></i><span>{{ ui.icon(["bulb", "store", "globe"][loop.index0]) }}</span></div>{{ lv.tag }}<br>{{ lv.percent }}%</div>{% endfor %}
+        <div class="capc pink" style="background:none"><div class="cap" style="--n:{{ s.goal_percent }}"><i></i><span>{{ ui.icon("clock") }}</span></div>{{ t.day_today }}<br>{{ s.goal_percent }}%</div>
+      </div>
+      <section><div class="head" style="margin-bottom:.6rem"><h2>{{ t.my_schedule }}</h2><a href="/calendar">{{ t.see_all }}</a></div>
+        <ul class="plan">{% for i in plan_items[:4] %}<li><time datetime="{{ i.day.isoformat() }}">{{ when(i.day) }}</time><a class="k-{{ i.kind }}" href="{{ i.href }}"><small>{{ t["kind_" ~ i.kind] }}</small>{{ i.title }}</a></li>{% endfor %}</ul>
+        <p class="note" style="margin:.7rem 0 0">{{ t.schedule_note }}</p></section>
+      <section class="tasks"><h2 style="margin:0">{{ t.upcoming }}</h2>
+        {% for i in plan_items[1:] if i.kind in ("task", "activity") and i.day > today %}<a href="{{ i.href }}"><span class="disc k-{{ i.kind }}">{{ ui.icon("store" if i.kind == "task" else "book") }}</span><span>{{ i.title }}<br><small class="note">{{ when(i.day) }}</small></span></a>{% endfor %}</section>
+  <section class="card sim" style="margin:0" id="simulator"><h2 class="title-icon">{{ ui.icon("coins") }}{{ t.simulator }}</h2><p>{{ t.sim_lead.format(p=profile.product) }}</p>
+    {% set step = 1 if sim.price >= 20 else "0.5" %}
+    <div id="sim" hidden>
+      <label for="sim-price">{{ t.sim_price }}<output id="sim-price-out"></output></label><input id="sim-price" type="range" min="1" max="{{ (sim.price * 2)|round(0, "ceil")|int }}" step="{{ step }}" value="{{ sim.price }}">
+      <label for="sim-cost">{{ t.sim_cost }}<output id="sim-cost-out"></output></label><input id="sim-cost" type="range" min="1" max="{{ (sim.price * 2)|round(0, "ceil")|int }}" step="{{ step }}" value="{{ sim.cost }}">
+      <label for="sim-sales">{{ t.sim_sales }}<output id="sim-sales-out"></output></label><input id="sim-sales" type="range" min="0" max="{{ [sim.weekly * 3, 10]|max }}" step="1" value="{{ sim.weekly }}">
+      <div class="reply lavender" style="margin-top:1rem"><span>{{ t.sim_result }}</span><output class="big" id="sim-total" for="sim-price sim-cost sim-sales"></output></div>
+      <p class="reply peach" id="sim-loss" hidden>{{ t.sim_loss }}</p>
+    </div>
+    <p class="note" style="margin:0">{{ t.sim_note }}</p></section>
+    </div>
+  </div>
+</div>
+</div>
+
+<section class="wide"><h2>{{ t.your_stages }}</h2><div class="three">{% for lv in s.levels %}{{ stage_card(lv, ["lavender", "peach", "mint"][loop.index0]) }}{% endfor %}</div></section>
+{% endblock %}

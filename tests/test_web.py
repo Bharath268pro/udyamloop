@@ -50,7 +50,7 @@ def form(**kw):
 # ---- home and card ---------------------------------------------------------------
 
 def test_home_shows_sample_label_and_bun_card(client):
-    r = client.get("/")
+    r = client.get("/today")
     assert r.status_code == 200
     assert "invented" in r.text
     assert "Bun: buy 13 tomorrow, not 20" in r.text
@@ -59,13 +59,13 @@ def test_home_shows_sample_label_and_bun_card(client):
 
 
 def test_market_day_card_asks_for_more_days(client):
-    r = client.get("/?day_type=market")
+    r = client.get("/today?day_type=market")
     assert "Keep recording your sales" in r.text
     assert "Yes, buy" not in r.text
 
 
 def test_unknown_day_type_falls_back_to_normal(client):
-    assert "Bun: buy 13" in client.get("/?day_type=xyz").text
+    assert "Bun: buy 13" in client.get("/today?day_type=xyz").text
 
 
 # ---- entering a day -----------------------------------------------------------
@@ -113,7 +113,7 @@ def test_edit_returns_form_with_text_kept(client):
 
 def test_confirm_saves_and_returns_home(client, engine):
     r = client.post("/entry/confirm", data=form(), follow_redirects=False)
-    assert r.status_code == 303 and r.headers["location"] == "/?saved_day=2026-12-13&word=saved"
+    assert r.status_code == 303 and r.headers["location"] == "/today?saved_day=2026-12-13&word=saved"
     assert day_count(engine) == 13
     home = client.get(r.headers["location"])
     assert "Saved 2026-12-13." in home.text
@@ -152,7 +152,7 @@ def choice(**kw):
 def test_accept_is_stored_with_the_card_shown(client, engine):
     r = client.post("/choice", data=choice(), follow_redirects=False)
     assert r.status_code == 303
-    home = client.get("/")
+    home = client.get("/today")
     assert "Your plan for tomorrow" in home.text
     assert "you will buy 13" in home.text
     with Session(engine) as s:
@@ -169,7 +169,7 @@ def test_change_needs_a_number(client, engine):
     assert r.headers["location"].endswith("error=number")
     assert "Please type a whole number" in client.get(r.headers["location"]).text
     client.post("/choice", data=choice(decision="change", chosen_qty="15", reason="wedding nearby"))
-    home = client.get("/")
+    home = client.get("/today")
     assert "you will buy 15" in home.text and "wedding nearby" in home.text
 
 
@@ -189,7 +189,7 @@ def test_second_answer_for_same_day_is_refused(client):
     client.post("/choice", data=choice())
     r = client.post("/choice", data=choice(decision="reject"), follow_redirects=False)
     assert r.headers["location"].endswith("error=changed") or r.headers["location"].endswith("error=already")
-    assert "you will buy 13" in client.get("/").text
+    assert "you will buy 13" in client.get("/today").text
 
 
 def test_postpone_and_reject_store_no_quantity(engine):
@@ -197,7 +197,7 @@ def test_postpone_and_reject_store_no_quantity(engine):
         app = create_app(Settings(database_url="unused"), engine=make_engine("sqlite://"), today=lambda: TODAY)
         c = signed_in(app)
         c.post("/choice", data=choice(decision=decision))
-        assert words in c.get("/").text
+        assert words in c.get("/today").text
 
 
 # ---- whole loop through the pages (stand-in reader) ---------------------------
@@ -206,10 +206,10 @@ def test_full_loop_through_pages(client, engine):
     """Enter a day, confirm it, answer the card. Stand-in reader only: tests wiring, not language ability."""
     assert "Is this right?" in client.post("/entry", data=form()).text
     assert client.post("/entry/confirm", data=form()).status_code == 200  # redirect followed to home
-    home = client.get("/")
+    home = client.get("/today")
     assert "Bun: buy" in home.text
     client.post("/choice", data=choice())
-    assert "Your plan for tomorrow" in client.get("/").text
+    assert "Your plan for tomorrow" in client.get("/today").text
 
 
 # ---- settings -------------------------------------------------------------------
@@ -271,7 +271,7 @@ def test_correction_replaces_the_day_and_keeps_the_old_figures(client, engine):
     r = client.post("/entry", data=correct_form(text))
     assert r.status_code == 200 and "Yes, save the correction" in r.text
     r = client.post("/entry/confirm", data=correct_form(text), follow_redirects=False)
-    assert r.headers["location"] == f"/?saved_day={LAST}&word=corrected"
+    assert r.headers["location"] == f"/today?saved_day={LAST}&word=corrected"
     assert "Corrected 2026-12-12." in client.get(r.headers["location"]).text
     with Session(engine) as s:
         entry = entry_for_day(s, 1, date(2026, 12, 12))
@@ -314,18 +314,18 @@ def test_outcome_appears_after_an_accepted_plan_and_a_new_day(engine):
     c = signed_in(app)
     c.post("/choice", data={"day_type": "normal", "item": "bun", "kind": "buy_less", "decision": "accept"})
     current["d"] = next(days)  # 14 Dec: the plan starts today
-    home = c.get("/").text
+    home = c.get("/today").text
     assert "Bun: your plan of 13 a day started 14 Dec" in home
     c.post("/entry/confirm", data={"day": "2026-12-14", "day_type": "normal",
                                    "text": "bun bought 13 sold 13 left 0\ntea bought 50 sold 45 left 5"})
-    home = c.get("/").text
+    home = c.get("/today").text
     assert "Bun since 14 Dec: you planned 13 a day" in home
     assert "You bought 13 on 1 of 1 normal day." in home
     assert "Too early to judge" in home
 
 
 def test_no_outcome_without_an_accepted_plan(client):
-    assert "you planned" not in client.get("/").text
+    assert "you planned" not in client.get("/today").text
 
 
 # ---- Sprint 1: products --------------------------------------------------------
@@ -401,7 +401,7 @@ def test_retired_item_gets_no_card(client, engine):
     with Session(engine) as s:
         bun = s.exec(select(Item).where(Item.name == "bun")).one()
     client.post(f"/products/{bun.id}/active", data={"active": "0"})
-    home = client.get("/").text
+    home = client.get("/today").text
     assert "Bun: buy" not in home and "Puff: try 6" in home
 
 

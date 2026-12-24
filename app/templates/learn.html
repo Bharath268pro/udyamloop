@@ -1,26 +1,37 @@
 {% extends "base.html" %}
-{% block title %}Learn · UdyamLoop{% endblock %}
+{% block title %}{{ tx(course.title) }} · UdyamiSaathi{% endblock %}
+{% block html_lang %}{{ lang }}{% endblock %}
+{% block main_class %}{% endblock %}
 {% block content %}
-<h1>{{ course.title }}</h1>
-{% if tested %}<p class="ok" role="status">Thank you. Your lessons are ready.</p>{% endif %}
-<section class="card" aria-labelledby="rec">
-  <h2 id="rec">Recommended for you: Level {{ plan.level }}</h2>
-  <p>{{ plan.reason }}</p>
-  {% if plan.start_module %}<a class="button primary" href="/learn/{{ plan.start_module }}">Start the next lesson</a>{% endif %}
+<div lang="{{ lang }}">
+<h1>{{ tx(course.title) }}</h1>
+<section class="tile pink split banner" style="max-width:none;margin:0 0 20px" aria-labelledby="rec"><div>
+  <p class="muted" style="margin:0">{{ t.recommended_course }}</p>
+  <h2 id="rec">{{ tx(course.levels[placed.course_level - 1].title) }}</h2>
+  <p style="margin:0">{{ t.for_you }}: <strong>{{ profile.product }}</strong></p>
+  {% if profile.vision %}<p>{{ t.your_vision }}: “{{ profile.vision }}”</p>{% else %}<p>{{ t.your_dream }}: {{ dream }}</p>{% endif %}
+  {% if plan.start_module %}<a class="button primary" href="/learn/{{ plan.start_module }}">{{ t["continue"] }}</a>{% else %}<p class="ok">{{ t.all_done }}</p>{% endif %}
+  <p style="margin:.75rem 0 0"><a href="/business">{{ t.change_business }}</a></p>
+  <p style="margin:.5rem 0 0"><a href="/level">{{ t.see_level }}</a></p></div>
+  {{ art.shop() }}
 </section>
-
+<div class="three">
 {% for level, views in plan.levels %}
-<h2 style="margin-top:1.25rem">{{ level.title }}</h2>
-{% if not level.written %}<p class="note">Being written. The lessons below are planned.</p>{% endif %}
-<ul class="plain">
+{% set lv = s.levels[loop.index0] %}
+<section id="level-{{ lv.level }}" class="card" style="padding:12px">
+<div class="tile stage {{ ["lavender", "peach", "mint"][loop.index0] }}"><div><span class="tag">{{ t.stage_n.format(n=lv.level, tag=lv.tag) }}</span><h2 style="margin:2px 0 6px">{{ lv.title.split(": ")[-1] }}</h2><p>{{ lv.about }}</p>{{ ui.bar(lv.percent, lv.title) }}<span class="note">{{ t.lessons_done.format(done=lv.passed, total=lv.total) }}</span></div>{{ art.stage(lv.level) }}</div>
+<ul class="plain" style="padding:4px 10px;margin:0">
   {% for v in views %}
-  <li>
-    {% if v.status in ("open", "reading", "read", "passed") %}<a href="/learn/{{ v.id }}">{{ v.title }}</a>{% else %}<span class="muted">{{ v.title }}</span>{% endif %}
-    {% if v.status == "read" %}<span class="badge good">read</span>{% elif v.status == "passed" %}<span class="badge good">passed</span>{% elif v.status == "reading" %}<span class="badge">started</span>{% elif v.status == "locked" %}<span class="badge">opens when you pass the lesson before</span>{% endif %}
-    {% if v.skippable %}<span class="badge good">you showed this skill; you can skip it</span>{% endif %}
-  </li>
+  <li style="display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center"><span class="disc {{ ["lavender", "peach", "mint"][lv.level - 1] }}">{{ ui.icon("lock" if v.status == "locked" else "check" if v.status == "passed" else icons.get(v.id, "book")) }}</span><div>
+    <span class="note" style="display:block">{{ t.module_n.format(n=loop.index) }}</span>
+    {% if v.status == "locked" %}<span class="muted">{{ tx(v.title) }}</span>{% else %}<a href="/learn/{{ v.id }}" style="font-weight:700">{{ tx(v.title) }}</a>{% endif %}
+    {% if v.status in ("read", "passed", "reading", "locked") %}<span class="badge {% if v.status in ("read", "passed") %}good{% endif %}">{{ t["st_" ~ v.status] }}</span>{% endif %}
+    {% if v.skippable and v.status != "passed" %}<span class="badge good">{{ t.st_skip }}</span>{% endif %}
+  </div></li>
   {% endfor %}
-</ul>
+</ul></section>
 {% endfor %}
-{% if course.draft %}<p class="note">{{ course.note }}</p>{% endif %}
+</div>
+{% if course.draft %}<p class="note">{{ tx(course.note) }}</p>{% endif %}
+</div>
 {% endblock %}

@@ -1,79 +1,73 @@
 {
-  "id": "stall-basics",
-  "title": "Stock and pricing for a food stall",
+  "id": "udyamisaathi",
+  "title": [
+    "Your business course",
+    "आपका बिज़नेस कोर्स"
+  ],
   "draft": true,
-  "note": "Lectures drafted with AI help; awaiting review by the team. Hindi versions are not written yet.",
+  "note": [
+    "Lessons and their Hindi were drafted with AI help and await review by the team.",
+    "पाठ और उनका हिन्दी रूप AI की मदद से लिखे गए हैं; टीम की समीक्षा बाकी है।"
+  ],
   "levels": [
     {
       "level": 1,
-      "title": "Level 1: The basics",
-      "written": true,
-      "modules": [
-        {
-          "id": "l1-margin",
-          "skill": "margin",
-          "title": "What each item earns",
-          "lecture": {
-            "en": [
-              "Money coming in is not the same as money earned. Every item costs you something to make or buy. What you keep from one sale is the price minus that cost. We call this what the item earns.",
-              "Example: a cup of tea sells for ₹10. Milk, tea leaves, sugar and gas for one cup cost about ₹4.50. Each cup earns about ₹5.50.",
-              "An item can sell a lot and still earn little. A bun that sells for ₹8 and costs ₹5 earns ₹3. Twenty buns earn ₹60, while twenty teas earn ₹110.",
-              "Rule of thumb: for each item, know its price, its cost, and what is left over. If the cost goes up and the price stays the same, the item earns less, even though sales look the same.",
-              "Check yourself: if a puff costs ₹12 and sells for ₹20, what does it earn? (₹8.)"
-            ],
-            "hi": null
-          }
-        },
-        {
-          "id": "l1-stock",
-          "skill": "stock",
-          "title": "How many to make",
-          "lecture": {
-            "en": [
-              "Items that cannot be sold tomorrow are lost if they are left over. Items you run out of are sales you missed. You cannot avoid both every day, so the question is which one costs you more.",
-              "A leftover bun loses its whole cost, ₹5. A missed bun sale loses only what it would have earned, ₹3. Here a leftover hurts more, so buy a little below what you usually sell.",
-              "Look at the last ten normal days, not just yesterday. If you usually sell between 12 and 15 buns, buying 20 every day means throwing some away almost every evening.",
-              "Rule of thumb: change slowly. Try a few fewer for several days, write down when you run out, and then decide again.",
-              "Market days and festivals are different. Count them separately, and buy more when you expect a busy day."
-            ],
-            "hi": null
-          }
-        },
-        {
-          "id": "l1-records",
-          "skill": "records",
-          "title": "Count every day",
-          "lecture": {
-            "en": [
-              "You cannot improve what you do not count. Three numbers for each item, every day, are enough: how many you made or bought, how many you sold, and how many were left.",
-              "These three numbers should add up. Made 50 cups of tea, sold 44, 4 left: that is 48, so 2 are missing. Spilled, given away or not written down, it is worth knowing.",
-              "Keep business money and household money apart. If you take ₹200 from the cash box for home, write it down, or the day's numbers will look worse than they were.",
-              "Rule of thumb: write the numbers at closing, every day, even on a bad day. Ten honest days teach you more than one perfect week.",
-              "This app adds up the numbers for you and reads them back, so you only need to say them once."
-            ],
-            "hi": null
-          }
-        }
+      "name": [
+        "Beginner",
+        "शुरुआती"
+      ],
+      "title": [
+        "Level 1: From idea to business",
+        "स्तर 1: आइडिया से कारोबार तक"
+      ],
+      "about": [
+        "For women with an idea or a skill who are starting out.",
+        "उन महिलाओं के लिए जिनके पास आइडिया या हुनर है और जो शुरुआत कर रही हैं।"
+      ],
+      "modules_file": "level1.json",
+      "tag": [
+        "Start",
+        "शुरुआत"
       ]
     },
     {
       "level": 2,
-      "title": "Level 2: Getting better",
-      "written": false,
-      "modules": [
-        {"id": "l2-rising-costs", "skill": "margin", "title": "Pricing when costs rise"},
-        {"id": "l2-busy-days", "skill": "stock", "title": "Busy days and slow days"},
-        {"id": "l2-cash", "skill": "records", "title": "Cash for tomorrow's stock"}
+      "name": [
+        "Intermediate",
+        "मध्यम"
+      ],
+      "title": [
+        "Level 2: Growing your business",
+        "स्तर 2: अपना कारोबार बढ़ाना"
+      ],
+      "about": [
+        "For women who already sell regularly and want more customers and better earnings.",
+        "उन महिलाओं के लिए जो नियमित रूप से बेचती हैं और ज़्यादा ग्राहक व बेहतर कमाई चाहती हैं।"
+      ],
+      "modules_file": "level2.json",
+      "tag": [
+        "Build",
+        "मज़बूती"
       ]
     },
     {
       "level": 3,
-      "title": "Level 3: Growing",
-      "written": false,
-      "modules": [
-        {"id": "l3-new-item", "skill": "margin", "title": "Adding a new item"},
-        {"id": "l3-bulk", "skill": "stock", "title": "Buying in bulk"},
-        {"id": "l3-festival", "skill": "records", "title": "Planning a festival week"}
+      "name": [
+        "Advanced",
+        "उन्नत"
+      ],
+      "title": [
+        "Level 3: Reaching bigger markets",
+        "स्तर 3: बड़े बाज़ारों तक पहुँचना"
+      ],
+      "about": [
+        "For established owners who want to sell in other states or countries, or raise money to expand.",
+        "उन स्थापित महिला उद्यमियों के लिए जो दूसरे राज्यों या देशों में बेचना या विस्तार के लिए पैसे जुटाना चाहती हैं।"
+      ],
+      "modules_file": "level3.json",
+      "tag": [
+        "Grow",
+        "विस्तार"
       ]
     }
   ]

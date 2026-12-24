@@ -1,37 +1,41 @@
 {% extends "base.html" %}
-{% block title %}{{ module.title }} · UdyamLoop{% endblock %}
+{% block title %}{{ module.title }} · UdyamiSaathi{% endblock %}
 {% block content %}
-<p class="muted">{{ level.title }}</p>
-<h1>{{ module.title }}</h1>
-{% if draft %}<p class="note">Draft lesson written with AI help, awaiting review by the team.</p>{% endif %}
-{% if missing_language %}<p class="note">The Hindi version of this lesson is not written yet, so it is shown in English.</p>{% endif %}
-<button type="button" id="speak" data-lang="{{ 'hi-IN' if language == 'hi' else 'en-IN' }}" hidden>Read aloud</button>
-<div id="lecture" class="lecture" lang="{{ language }}">
-  {% for p in paragraphs %}<p>{{ p }}</p>{% endfor %}
+<div lang="{{ lang }}" data-study>
+<p class="muted" style="margin:0">{{ level_title }}</p>
+<h1 style="margin-top:0">{{ module.title }}</h1>
+<p>{{ module.goal }}</p>
+{% if figures != "own" %}<p class="sample">{{ t["fig_" ~ figures] }} <a href="/business">{{ t.add_numbers }}</a></p>{% endif %}
+<button type="button" id="speak" data-lang="{{ 'hi-IN' if lang == 'hi' else 'en-IN' }}" data-start="{{ t.read_aloud }}" data-stop="{{ t.stop_reading }}" hidden>{{ t.read_aloud }}</button>
+<div id="lecture" class="lecture" style="margin-top:1.5rem">
+  {% for s in module.sections %}
+  <section><h2>{{ s.heading }}</h2>
+  <p>{{ s.text }}</p>
+  <div class="example {{ ["", "b", "c"][loop.index0 % 3] }}"><strong>{{ t.example_for.format(p=profile.product) }}</strong><p>{{ s.example }}</p></div></section>
+  {% endfor %}
 </div>
-<section class="card" aria-labelledby="ex-head">
-  <h2 id="ex-head">{% if from_sample %}An example from the sample stall{% else %}An example from your stall{% endif %}</h2>
-  <p>{{ example.text }}</p>
-  {% if from_sample %}<p class="note">Record a few normal days, and this example will use your own numbers.</p>{% endif %}
-  <p class="note">{% if example.source == "model" %}Written by AI from your numbers; every number was checked.{% else %}Calculated from your numbers.{% endif %}</p>
-</section>
+{% if by_model %}<p class="note">{{ t.by_model }}</p>{% endif %}
+{% if recorded %}<section class="card"><h2>{{ t.recorded }}</h2><p lang="en" style="margin:0">{{ recorded }}</p></section>{% endif %}
+<section class="tile yellow" id="task" style="margin-bottom:1rem"><h2>{{ t.your_task }}</h2><p style="margin:0">{{ module.task }}</p></section>
+{% if module.facts %}<p class="note">{{ module.facts }}</p>{% endif %}
 <form method="post" action="/learn/{{ module.id }}/read">
-  <button class="primary">{% if status == "passed" %}Take the test again{% else %}I have read this: start the test{% endif %}</button>
+  <button class="primary">{% if status == "passed" %}{{ t.retake_test }}{% else %}{{ t.start_test }}{% endif %}</button>
 </form>
-<p class="note">The test uses your own stall's numbers. Pass it to open the next lesson.</p>
-<a class="button" href="/learn">Back to the course</a>
+<a class="button" href="/learn">{{ t.back_course }}</a>
+{% if draft %}<p class="note" style="margin-top:1rem">{{ draft_note }}</p>{% endif %}
+</div>
 <script>
 (function () {
   var b = document.getElementById('speak');
   if (!('speechSynthesis' in window)) return;
   b.hidden = false;
   var on = false;
-  function stop() { window.speechSynthesis.cancel(); on = false; b.textContent = 'Read aloud'; }
+  function stop() { window.speechSynthesis.cancel(); on = false; b.textContent = b.dataset.start; }
   b.addEventListener('click', function () {
     if (on) { stop(); return; }
     var u = new SpeechSynthesisUtterance(document.getElementById('lecture').innerText);
     u.lang = b.dataset.lang; u.rate = 0.95; u.onend = stop;
-    window.speechSynthesis.speak(u); on = true; b.textContent = 'Stop reading';
+    window.speechSynthesis.speak(u); on = true; b.textContent = b.dataset.stop;
   });
   window.addEventListener('pagehide', stop);
 })();

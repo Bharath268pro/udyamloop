@@ -1,23 +1,15 @@
 import json
-import re
-from datetime import date
-from decimal import Decimal
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
 from app import simulation
 from app.cards import numbers_in
-from app.config import Settings
-from app.main import create_app
-from app.records import GeneratedText, SkillEvidence, TestAttempt, make_engine
+from app.records import GeneratedText, make_engine
 from app.sample import load_diary
 from app.writer import ClaudeWriter, TemplateWriter, check_numbers, personalized_example
 
 LABELS = {"bun": "Bun", "puff": "Puff", "tea": "Tea", "biscuit": "Biscuit packet"}
-SIGNUP = {"name": "Asha", "email": "asha@example.invalid", "password": "test-only-pass", "language": "en",
-          "consent": "on"}  # test values only
 
 
 @pytest.fixture(scope="module")
@@ -41,36 +33,11 @@ def test_no_records_falls_back_to_the_sample_and_says_so():
     assert text.startswith("At the sample stall")
 
 
-@pytest.mark.parametrize("skill", ["margin", "stock", "records"])
-def test_answers_are_computed_and_options_distinct(facts, skill):
-    for seed in range(20):
-        qs = simulation.build_test(skill, facts, seed)
-        assert len(qs) == 4
-        for q in qs:
-            assert len(set(q.options)) == len(q.options) >= 2
-            assert 0 <= q.answer < len(q.options)
-            assert q.topic in simulation.TOPICS
-
-
-def test_specific_answers_are_right(facts):
-    qs = {q.topic: q for q in simulation.build_test("margin", facts, 1)}
-    q = qs["unit_margin"]
-    m = re.search(r"sells for ₹(\d+) and costs you ₹(\d+)", q.text)
-    assert q.options[q.answer] == f"₹{int(m.group(1)) - int(m.group(2))}"
-    s = {q.topic: q for q in simulation.build_test("stock", facts, 1)}
-    q = s["leftover_vs_missed"]
-    cost, margin = (Decimal(x) for x in re.findall(r"₹(\d+)", q.text))
-    expected = "A leftover one" if cost > margin else "A missed sale" if margin > cost else "They cost the same"
-    assert q.options[q.answer] == expected
-
-
-def test_grading_and_weak_topics(facts):
-    qs = simulation.to_json(simulation.build_test("stock", facts, 3))
+def test_grading_and_weak_topics():
+    qs = [{"topic": t, "answer": i % 3} for i, t in enumerate(("a", "b", "c", "d"))]
     all_right = {f"q{i}": str(q["answer"]) for i, q in enumerate(qs)}
     assert simulation.grade(qs, all_right)[0] == 4
-    one_wrong = {**all_right, "q1": str((qs[1]["answer"] + 1) % len(qs[1]["options"]))}
-    right, weak, wrong = simulation.grade(qs, one_wrong)
-    assert (right, weak, wrong) == (3, [qs[1]["topic"]], [1]) and simulation.passed(3, 4)
+    assert simulation.grade(qs, {**all_right, "q1": "0"}) == (3, ["b"], [1]) and simulation.passed(3, 4)
     right, weak, _ = simulation.grade(qs, {})
     assert right == 0 and len(weak) == 4 and not simulation.passed(0, 4)
 
@@ -125,7 +92,7 @@ def write(session, client, facts, skill="stock", language="en"):
     fixed, allowed = simulation.example_facts(skill, facts)
     return personalized_example(
         session, ClaudeWriter(client=client, model="claude-opus-5-5"), owner_id=1, purpose=f"example:{skill}",
-        facts=simulation.facts_summary(skill, facts), fixed=fixed, allowed=allowed, language=language), fixed
+        facts={"skill": skill}, fixed=fixed, allowed=allowed, language=language), fixed
 
 
 def test_good_model_text_is_shown_and_stored(session, facts):
@@ -169,90 +136,6 @@ def test_template_writer_never_calls_anything(session, facts):
     w = personalized_example(session, TemplateWriter(), owner_id=1, purpose="x", facts={}, fixed=fixed,
                              allowed=allowed, language="en")
     assert w.text == fixed and session.exec(select(GeneratedText)).all() == []
-
-
-# ---- the pages: lesson example, test, pass or revise -------------------------------
-
-@pytest.fixture()
-def client():
-    engine = make_engine("sqlite://")
-    app = create_app(Settings(database_url="unused"), engine=engine, today=lambda: date(2026, 12, 13),
-                     writer=TemplateWriter())
-    c = TestClient(app)
-    c.post("/signup", data={**SIGNUP, "sample": "on"})
-    wrong_all = {"q1": "1", "q2": "1", "q3": "0", "q4": "1", "q5": "0", "q6": "1"}
-    c.post("/diagnostic", data=wrong_all)
-    c.engine = engine
-    return c
-
-
-def take_test(client, module_id, right=True):
-    page = client.get(f"/learn/{module_id}/test").text
-    attempt = int(re.search(rf"/learn/{module_id}/test/(\d+)", page).group(1))
-    with Session(client.engine) as s:
-        qs = json.loads(s.get(TestAttempt, attempt).questions_json)
-    answers = {f"q{i}": str(q["answer"] if right else (q["answer"] + 1) % len(q["options"])) for i, q in enumerate(qs)}
-    return client.post(f"/learn/{module_id}/test/{attempt}", data=answers), attempt
-
-
-def test_lesson_shows_an_example_from_the_owners_stall(client):
-    page = client.get("/learn/l1-stock", follow_redirects=False)
-    assert page.status_code == 303  # locked until margin is passed
-    page = client.get("/learn/l1-margin").text
-    assert "An example from your stall" in page and "At your stall: Bun sells for ₹8" in page
-
-
-def test_test_uses_the_stalls_numbers(client):
-    page = client.get("/learn/l1-margin/test").text
-    assert "using your own stall's numbers" in page and "Get 3 right" in page and "Bun" in page
-
-
-def test_failing_shows_weak_topics_and_keeps_next_locked(client):
-    r, attempt = take_test(client, "l1-margin", right=False)
-    assert "0 of 4 right" in r.text and "Brush up on these" in r.text and "What one item earns" in r.text
-    assert "The right answers" in r.text
-    assert client.get("/learn/l1-stock", follow_redirects=False).status_code == 303
-    with Session(client.engine) as s:
-        ev = s.exec(select(SkillEvidence).where(SkillEvidence.source == "module_test")).one()
-        assert ev.state == "practising" and "0 of 4" in ev.detail
-
-
-def test_passing_opens_the_next_lesson_and_updates_the_skill(client):
-    r, _ = take_test(client, "l1-margin")
-    assert "4 of 4 right" in r.text and "Passed" in r.text
-    assert client.get("/learn/l1-stock", follow_redirects=False).status_code == 200
-    assert "passed</span>" in client.get("/learn").text
-    assert "4 of 4 right in the what each item earns test" in client.get("/skills").text
-
-
-def test_an_attempt_is_graded_once(client):
-    r, attempt = take_test(client, "l1-margin", right=False)
-    with Session(client.engine) as s:
-        qs = json.loads(s.get(TestAttempt, attempt).questions_json)
-    again = client.post(f"/learn/l1-margin/test/{attempt}", data={f"q{i}": str(q["answer"]) for i, q in enumerate(qs)})
-    assert "0 of 4 right" in again.text  # still the first result
-
-
-def test_someone_elses_attempt_is_refused(client):
-    _, attempt = take_test(client, "l1-margin", right=False)
-    other = TestClient(client.app)
-    other.post("/signup", data={**SIGNUP, "email": "ravi@example.invalid", "sample": "on"})
-    other.post("/diagnostic", data={"q1": "1", "q2": "1", "q3": "0", "q4": "1", "q5": "0", "q6": "1"})
-    r = other.post(f"/learn/l1-margin/test/{attempt}", data={}, follow_redirects=False)
-    assert r.status_code == 303
-
-
-def test_locked_module_test_redirects(client):
-    assert client.get("/learn/l1-stock/test", follow_redirects=False).status_code == 303
-
-
-def test_new_owner_without_records_learns_from_the_sample_stall(client):
-    c = TestClient(client.app)
-    c.post("/signup", data={**SIGNUP, "email": "new@example.invalid"})
-    c.post("/diagnostic", data={"q1": "1", "q2": "1", "q3": "0", "q4": "1", "q5": "0", "q6": "1"})
-    page = c.get("/learn/l1-margin").text
-    assert "An example from the sample stall" in page and "Record a few normal days" in page
-    assert "using the sample stall's numbers" in c.get("/learn/l1-margin/test").text
 
 
 def test_number_check_reads_commas_as_punctuation_or_grouping():

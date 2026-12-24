@@ -32,7 +32,7 @@ def test_password_hash_round_trip_and_salt():
     assert not auth.verify_password("x", "not-a-hash")
 
 
-@pytest.mark.parametrize("path", ["/", "/learn", "/products", "/days", "/entry", "/diagnostic", "/skills"])
+@pytest.mark.parametrize("path", ["/today", "/calendar", "/progress", "/library", "/settings", "/learn", "/products", "/days", "/entry", "/diagnostic", "/skills"])
 def test_pages_need_sign_in(app, path):
     r = TestClient(app).get(path, follow_redirects=False)
     assert r.status_code == 303 and r.headers["location"] == "/login"
@@ -53,7 +53,7 @@ def test_sign_up_creates_owner_empty_business_and_session(app, engine):
         owner = s.exec(select(Owner)).one()
         biz = s.get(Business, owner.business_id)
         assert owner.language == "hi" and owner.password_hash.startswith("scrypt$")
-        assert biz.name == "Asha's stall" and not biz.is_sample
+        assert biz.name == "Asha's business" and not biz.is_sample
         assert s.exec(select(Item).where(Item.business_id == biz.id)).all() == []
         token = c.cookies.get(auth.COOKIE)
         assert s.exec(select(LoginSession)).one().token_hash != token  # only the hash is stored
@@ -93,7 +93,7 @@ def test_sign_in_and_out(app):
     c = TestClient(app)
     assert c.post("/login", data={"email": "asha@example.invalid", "password": "wrong-pass"}).status_code == 401
     r = c.post("/login", data={"email": " Asha@Example.invalid ", "password": "test-only-pass"}, follow_redirects=False)
-    assert r.headers["location"] == "/learn"
+    assert r.headers["location"] == "/"
     assert c.get("/skills").status_code == 200
     c.post("/logout")
     assert c.get("/skills", follow_redirects=False).headers["location"] == "/login"
