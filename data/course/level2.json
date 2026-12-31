@@ -1,110 +1,359 @@
 [
-{"id":"l2-customers","title":["Know your customers better","अपने ग्राहकों को बेहतर जानें"],
- "goal":["Find your best customers, learn why they stay, and win back the ones who left.","अपने सबसे अच्छे ग्राहक पहचानें, जानें कि वे क्यों टिके हैं, और छूटे ग्राहकों को वापस लाएँ।"],
- "sections":[
-  {"h":["Not all customers are the same","सब ग्राहक एक जैसे नहीं होते"],
-   "text":["Group your customers by how they buy: those who come often, those who buy a lot at once, and those who came once. Usually a small group brings much of the income. Spend your time where it matters most.","ग्राहकों को उनके ख़रीदने के तरीक़े से बाँटें: जो बार-बार आते हैं, जो एक साथ ज़्यादा लेते हैं, और जो एक ही बार आए। अक्सर एक छोटा समूह ही ज़्यादातर कमाई लाता है। अपना समय वहीं लगाएँ जहाँ सबसे ज़्यादा असर हो।"],
-   "ex":["For {p}, one group to look at closely is: {buyers}. Compare how often they buy with how often your other customers do.","{p} के लिए इस समूह को ध्यान से देखें: {buyers}। देखें कि वे कितनी बार ख़रीदते हैं और बाकी ग्राहक कितनी बार।"]},
-  {"h":["A repeat customer is worth a lot","लौटने वाला ग्राहक बहुत क़ीमती है"],
-   "text":["It usually takes less effort to sell again to someone who trusts you than to find someone new. Remember names and choices, keep your promises on time, and put mistakes right quickly.","जो आप पर भरोसा करता है उसे दोबारा बेचना, नया ग्राहक ढूँढने से आमतौर पर आसान होता है। नाम और पसंद याद रखें, समय पर वादा पूरा करें और ग़लती तुरंत सुधारें।"],
-   "ex":["A customer who buys one {unit} of {p} once leaves you {margin}. If she buys one every month for a year, that is {margin12}.","जो ग्राहक {p} का एक {unit} एक बार लेता है, उससे {margin} बचते हैं। वही साल भर हर महीने एक ले, तो {margin12}।"]},
-  {"h":["Ask, and look for patterns","पूछें और पैटर्न देखें"],
-   "text":["Keep a short list: who bought, what, when and why. Ask those who stopped what changed. One complaint is a story. The same complaint from several people is a pattern you should act on.","एक छोटी सूची रखें: किसने, क्या, कब और क्यों ख़रीदा। जिन्होंने ख़रीदना बंद किया, उनसे पूछें कि क्या बदला। एक शिकायत एक क़िस्सा है। कई लोगों की वही शिकायत एक पैटर्न है जिस पर क़दम उठाना चाहिए।"],
-   "ex":["If several buyers of {p} ask for the same change, test it with a few of them first. One change to try: {variant}.","{p} के कई ग्राहक एक ही बदलाव माँगें, तो पहले कुछ लोगों के साथ उसे परखें। एक बदलाव जो आज़मा सकती हैं: {variant}।"]}],
- "do":["List your last ten customers for {p}. Mark who came back, and ask one who did not come back why.","{p} के पिछले दस ग्राहकों की सूची बनाएँ। जो लौटे उन पर निशान लगाएँ, और जो नहीं लौटे उनमें से एक से वजह पूछें।"],
- "questions":[
-  {"s":1,"q":["A customer buys one {unit} of {p} every month for a year. You keep {margin} each time. What does she bring you in the year?","एक ग्राहक साल भर हर महीने {p} का एक {unit} लेता है। हर बार {margin} बचते हैं। साल में उससे कितनी कमाई होगी?"],
-   "o":[["{margin12}"],["{margin}"],["{price12}"],["{price}"]],
-   "why":["12 times {margin} is {margin12}. That is why keeping a customer matters.","12 गुणा {margin} बराबर {margin12}। इसलिए ग्राहक को बनाए रखना ज़रूरी है।"]},
-  {"s":0,"q":["You have two free hours a week. Which use is likely to help {p} most?","आपके पास हफ़्ते में दो घंटे हैं। {p} के लिए सबसे काम का इस्तेमाल क्या होगा?"],
-   "o":[["Speak with the group that buys most often","उस समूह से बात करें जो सबसे ज़्यादा बार ख़रीदता है"],["Treat every passer-by the same","हर राहगीर पर बराबर समय लगाएँ"],["Wait for customers to call","ग्राहकों के फ़ोन का इंतज़ार करें"]],
-   "why":["The people who buy often can tell you what to keep and what to improve.","बार-बार ख़रीदने वाले बता सकते हैं कि क्या बनाए रखें और क्या सुधारें।"]},
-  {"s":2,"q":["One buyer dislikes the colour or taste of {p}. Many others love it. What should you do?","एक ग्राहक को {p} का रंग या स्वाद पसंद नहीं आया। बाकी कई लोगों को बहुत पसंद है। क्या करें?"],
-   "o":[["Thank them, note it, and see if others say the same","धन्यवाद दें, लिख लें और देखें कि और लोग भी यही कहते हैं या नहीं"],["Change the product at once","उत्पाद तुरंत बदल दें"],["Argue with the buyer","ग्राहक से बहस करें"]],
-   "why":["One comment is not yet a pattern, but it is worth recording.","एक राय अभी पैटर्न नहीं है, पर लिखने लायक़ है।"]},
-  {"s":2,"q":["Three regular customers have stopped buying {p}. What helps most?","तीन नियमित ग्राहकों ने {p} ख़रीदना बंद कर दिया है। सबसे ज़्यादा मदद किससे मिलेगी?"],
-   "o":[["Ask each of them what changed","हर एक से पूछें कि क्या बदला"],["Guess the reason yourself","वजह का ख़ुद अंदाज़ा लगाएँ"],["Cut the price for everyone","सबके लिए दाम घटा दें"]],
-   "why":["They know the reason. A price cut costs you money and may not fix it.","वजह उन्हें पता है। दाम घटाने से आपका पैसा जाता है और शायद वजह ठीक भी न हो।"]}]},
-
-{"id":"l2-marketing","title":["Marketing and your brand","प्रचार और आपका ब्रांड"],
- "goal":["Say clearly why people should buy from you, and spend on marketing only when it pays back.","साफ़ बताएँ कि लोग आपसे क्यों ख़रीदें, और प्रचार पर तभी ख़र्च करें जब वह वसूल हो।"],
- "sections":[
-  {"h":["A brand is a promise","ब्रांड एक वादा है"],
-   "text":["A brand is what people expect when they hear your name. Choose a short name, use the same name and colours everywhere, and make one promise you always keep.","ब्रांड वह है जिसकी उम्मीद लोग आपका नाम सुनकर करते हैं। छोटा नाम चुनें, हर जगह वही नाम और रंग रखें, और एक ऐसा वादा करें जिसे आप हमेशा निभाएँ।"],
-   "ex":["For {p}, your promise could be: {story}. Put the same words on your pack or tag, your board and your phone messages.","{p} के लिए आपका वादा हो सकता है: {story}। यही शब्द पैक या टैग, बोर्ड और फ़ोन संदेशों पर रखें।"]},
-  {"h":["Show, do not only tell","सिर्फ़ बताएँ नहीं, दिखाएँ"],
-   "text":["Clear photos in daylight, a short video of how you make it, and real words from customers work better than big claims. Ask permission before you share anyone's name or photo. Tell people exactly how to order.","दिन की रोशनी में साफ़ फ़ोटो, बनाने का छोटा वीडियो और ग्राहकों के सच्चे शब्द बड़े दावों से बेहतर काम करते हैं। किसी का नाम या फ़ोटो साझा करने से पहले अनुमति लें। साफ़ बताएँ कि ऑर्डर कैसे करना है।"],
-   "ex":["A simple message: \"{p}, {price} for one {unit}. Message me by Thursday to order for the weekend.\" Add one bright photo.","एक सरल संदेश: \"{p}, एक {unit} {price}। शनिवार-रविवार के लिए गुरुवार तक मुझे संदेश भेजें।\" साथ में एक साफ़ फ़ोटो लगाएँ।"]},
-  {"h":["Check that marketing pays back","देखें कि प्रचार का ख़र्च वसूल हो"],
-   "text":["Before you pay for a poster, a stall or an online advertisement, work out how many extra sales cover its cost. Use your margin, not your price. Ask new customers how they heard about you.","पोस्टर, स्टॉल या ऑनलाइन विज्ञापन पर पैसे देने से पहले हिसाब लगाएँ कि कितनी अतिरिक्त बिक्री से ख़र्च निकलेगा। दाम नहीं, मार्जिन से गिनें। नए ग्राहकों से पूछें कि आपके बारे में कहाँ से पता चला।"],
-   "ex":["If a poster costs {ad} and you keep {margin} on each {unit} of {p}, you need {ad_n} extra sales just to cover it.","अगर पोस्टर पर {ad} लगते हैं और हर {unit} {p} पर {margin} बचते हैं, तो सिर्फ़ ख़र्च निकालने के लिए {ad_n} अतिरिक्त बिक्री चाहिए।"]}],
- "do":["Write one sentence that says what {p} is, who it is for and why it is special. Read it to three customers.","एक वाक्य लिखें: {p} क्या है, किसके लिए है और ख़ास क्यों है। इसे तीन ग्राहकों को पढ़कर सुनाएँ।"],
- "questions":[
-  {"s":2,"q":["A poster costs {ad}. You keep {margin} on each {unit} of {p}. How many extra sales cover the poster?","एक पोस्टर {ad} का है। हर {unit} {p} पर {margin} बचते हैं। कितनी अतिरिक्त बिक्री से पोस्टर का ख़र्च निकलेगा?"],
-   "o":[["{ad_n}"],["{ad_half}"],["1"],["{ad_double}"]],
-   "why":["{ad_n} times {margin} is {ad}. Only sales after that add to your earnings.","{ad_n} गुणा {margin} बराबर {ad}। कमाई उसके बाद की बिक्री से बढ़ती है।"]},
-  {"s":0,"q":["Which is the strongest brand promise for {p}?","{p} के लिए सबसे मज़बूत वादा कौन सा है?"],
-   "o":[["One true thing you can keep every time","एक सच्ची बात जो आप हर बार निभा सकें"],["\"The best in the whole world\"","\"पूरी दुनिया में सबसे अच्छा\""],["A new promise every week","हर हफ़्ते नया वादा"]],
-   "why":["People trust what they see kept again and again.","लोग उसी पर भरोसा करते हैं जो बार-बार निभता दिखे।"]},
-  {"s":1,"q":["Which message is most likely to bring an order for {p}?","{p} का ऑर्डर किस संदेश से आने की संभावना सबसे ज़्यादा है?"],
-   "o":[["A clear photo, the price and how to order","साफ़ फ़ोटो, दाम और ऑर्डर करने का तरीक़ा"],["\"Good morning\" to everyone each day","रोज़ सबको \"सुप्रभात\""],["A long message with no price","बिना दाम का लंबा संदेश"]],
-   "why":["The buyer can see it, judge the price and act at once.","ग्राहक देख सकता है, दाम समझ सकता है और तुरंत ऑर्डर कर सकता है।"]},
-  {"s":1,"q":["A customer sent you a lovely photo with your {p}. What do you do before you post it?","एक ग्राहक ने आपके {p} के साथ सुंदर फ़ोटो भेजी। उसे साझा करने से पहले क्या करें?"],
-   "o":[["Ask for permission","अनुमति लें"],["Post it at once with their phone number","उनके फ़ोन नंबर के साथ तुरंत डाल दें"],["Say a famous person sent it","कहें कि किसी मशहूर व्यक्ति ने भेजी है"]],
-   "why":["Asking keeps the customer's trust, and honest words sell better.","पूछने से ग्राहक का भरोसा बना रहता है, और सच्ची बात बेहतर बिकती है।"]}]},
-
-{"id":"l2-money","title":["Manage money and stock as you grow","बढ़ते कारोबार का पैसा और स्टॉक सँभालें"],
- "goal":["Plan your cash, cover fixed costs, and avoid running out of money while sales rise.","नक़दी की योजना बनाएँ, तय ख़र्च निकालें, और बिक्री बढ़ते समय पैसे की कमी से बचें।"],
- "sections":[
-  {"h":["Fixed costs and break-even","तय ख़र्च और बराबरी का बिंदु"],
-   "text":["Some costs stay the same however much you sell, such as rent, a phone plan or a helper's pay. Break-even is the number of sales that just covers them. Below it you lose money, above it you earn.","कुछ ख़र्च बिक्री कम हो या ज़्यादा, वही रहते हैं, जैसे किराया, फ़ोन प्लान या मददगार की तनख़्वाह। बराबरी का बिंदु उतनी बिक्री है जिससे ये ख़र्च बस निकल जाएँ। उससे कम पर नुक़सान, उससे ज़्यादा पर कमाई।"],
-   "ex":["If your fixed costs are {fixed} a month and you keep {margin} on each {unit} of {p}, you must sell {be_n} {units} to break even.","अगर तय ख़र्च महीने के {fixed} हैं और हर {unit} {p} पर {margin} बचते हैं, तो बराबरी के लिए {be_n} {units} बेचने होंगे।"]},
-  {"h":["Profit is not cash","मुनाफ़ा और हाथ का पैसा अलग हैं"],
-   "text":["You pay for materials before customers pay you. A growing business can be profitable and still run out of cash. Look ahead four weeks: write what must be paid, what will come in, and when.","सामग्री के पैसे आप पहले देती हैं, ग्राहक बाद में देते हैं। बढ़ता कारोबार मुनाफ़े में होकर भी नक़दी की कमी में आ सकता है। चार हफ़्ते आगे देखें: क्या चुकाना है, क्या आएगा और कब।"],
-   "ex":["A buyer orders {big_n} {units} of {p} and will pay after a month. You must first spend {big_cost} to make them. Ask for part of the money in advance.","एक ख़रीदार {big_n} {units} {p} का ऑर्डर देता है और महीने भर बाद पैसे देगा। पहले आपको बनाने में {big_cost} लगाने होंगे। कुछ पैसा एडवांस माँगें।"]},
-  {"h":["Stock is money on a shelf","स्टॉक यानी शेल्फ़ पर रखा पैसा"],
-   "text":["Keep enough materials so work does not stop, but not so much that your cash is stuck. For each main material, set a level at which you order again, based on how long delivery takes. Use the oldest stock first.","इतनी सामग्री रखें कि काम न रुके, पर इतनी नहीं कि पैसा फँस जाए। हर मुख्य सामग्री के लिए तय करें कि कितना बचने पर दोबारा मँगाना है, यह देखकर कि आने में कितने दिन लगते हैं। पुराना स्टॉक पहले इस्तेमाल करें।"],
-   "ex":["For {p}, set this reorder level for each of your main materials: {materials}. If you use {spent} worth of materials and other costs in a week and delivery takes two weeks, plan for at least {spent2} to cover the wait.","{p} की इन मुख्य चीज़ों के लिए दोबारा मँगाने का स्तर तय करें: {materials}। अगर हफ़्ते में {spent} का ख़र्च होता है और सामान आने में दो हफ़्ते लगते हैं, तो उतने समय के लिए कम से कम {spent2} की योजना रखें।"]}],
- "do":["List your fixed monthly costs. Divide them by what you keep on one {unit} of {p} to find your own break-even.","अपने हर महीने के तय ख़र्च लिखें। उन्हें एक {unit} {p} पर बचने वाले पैसे से भाग दें और अपना बराबरी का बिंदु निकालें।"],
- "questions":[
-  {"s":0,"q":["Fixed costs are {fixed} a month and you keep {margin} on each {unit} of {p}. How many must you sell to break even?","तय ख़र्च महीने के {fixed} हैं और हर {unit} {p} पर {margin} बचते हैं। बराबरी के लिए कितने बेचने होंगे?"],
-   "o":[["{be_n}"],["{be_half}"],["{be_double}"],["1"]],
-   "why":["{fixed} divided by {margin} is {be_n}.","{fixed} को {margin} से भाग देने पर {be_n}।"]},
-  {"s":1,"q":["An order for {big_n} {units} of {p} will be paid after a month. What must you arrange first?","{big_n} {units} {p} के ऑर्डर का पैसा महीने भर बाद मिलेगा। पहले किसका इंतज़ाम करना होगा?"],
-   "o":[["{big_cost} to make them","बनाने के लिए {big_cost}"],["Nothing, the order is profitable","कुछ नहीं, ऑर्डर फ़ायदे का है"],["Only {margin}","सिर्फ़ {margin}"]],
-   "why":["You pay to make them before the buyer pays: {big_n} times {cost} is {big_cost}.","ख़रीदार के पैसे देने से पहले बनाने का ख़र्च आपका है: {big_n} गुणा {cost} बराबर {big_cost}।"]},
-  {"s":1,"q":["How can you lower the risk in that big order?","उस बड़े ऑर्डर का जोखिम कैसे घटा सकती हैं?"],
-   "o":[["Ask for part payment in advance and write down the terms","कुछ पैसा एडवांस माँगें और शर्तें लिखें"],["Start work and talk about money later","काम शुरू करें, पैसों की बात बाद में करें"],["Use the money kept for school fees","स्कूल फ़ीस के पैसे लगा दें"]],
-   "why":["An advance pays for materials, and written terms prevent arguments.","एडवांस से सामग्री आती है, और लिखी शर्तों से झगड़ा नहीं होता।"]},
-  {"s":2,"q":["Materials for {p} take two weeks to arrive. When should you order more?","{p} की सामग्री आने में दो हफ़्ते लगते हैं। दोबारा कब मँगाएँ?"],
-   "o":[["While you still have more than two weeks of stock","जब दो हफ़्ते से ज़्यादा का स्टॉक बचा हो"],["When the shelf is empty","जब शेल्फ़ ख़ाली हो जाए"],["Buy a full year's stock today","आज ही साल भर का स्टॉक ले लें"]],
-   "why":["You need enough to keep working until the delivery comes, without tying up all your cash.","सामान आने तक काम चलता रहे, इतना चाहिए, पर सारा पैसा फँसाए बिना।"]}]},
-
-{"id":"l2-markets","title":["Sell in new places","नई जगहों पर बेचें"],
- "goal":["Choose a new market with evidence, and set a shop price that still leaves you a margin.","सबूत देखकर नया बाज़ार चुनें, और दुकानदार के लिए ऐसा दाम रखें जिसमें आपका मार्जिन बचे।"],
- "sections":[
-  {"h":["Every market is different","हर बाज़ार अलग होता है"],
-   "text":["What sells well in one place may not sell in another, because taste, weather, income and habits differ. Visit first. See what people buy, what it costs and what is missing. If a product fails, ask why before you blame the product.","एक जगह ख़ूब बिकने वाली चीज़ दूसरी जगह शायद न बिके, क्योंकि पसंद, मौसम, आमदनी और आदतें अलग होती हैं। पहले जाकर देखें कि लोग क्या ख़रीदते हैं, कितने में, और क्या नहीं मिलता। कोई चीज़ न बिके, तो उसे दोष देने से पहले वजह पूछें।"],
-   "ex":["A next market to study for {p}: {market}. If it sells slowly there, one thing to test is: {variant}. Or you may decide to stay with the market that already loves it. Both can be good choices.","{p} के लिए अगला बाज़ार जिसे देख सकती हैं: {market}। वहाँ कम बिके, तो यह परखें: {variant}। या आप उसी बाज़ार पर ध्यान दें जहाँ यह पहले से पसंद है। दोनों सही फ़ैसले हो सकते हैं।"]},
-  {"h":["Selling through shops","दुकानों के ज़रिए बेचना"],
-   "text":["A shop buys at a lower price because it also has to earn. You keep less on each item but can sell more with less of your own selling time. Never agree to a price below your full cost, and agree in writing when you will be paid and who takes back unsold items.","दुकानदार कम दाम पर लेता है क्योंकि उसे भी कमाना है। हर चीज़ पर आपकी बचत कम होती है, पर कम समय लगाकर ज़्यादा बिक सकता है। पूरी लागत से कम दाम कभी न मानें। लिखकर तय करें कि पैसे कब मिलेंगे और न बिका सामान कौन वापस लेगा।"],
-   "ex":["Sold directly at {price}, one {unit} of {p} leaves you {margin}. Sold to a shop at {wh}, it leaves {wh_margin}. If the shop takes {wh_n} a week, that is {wh_earned}.","सीधे {price} में बेचने पर एक {unit} {p} पर {margin} बचते हैं। दुकान को {wh} में देने पर {wh_margin}। दुकान हफ़्ते में {wh_n} ले, तो {wh_earned}।"]},
-  {"h":["Selling online","ऑनलाइन बेचना"],
-   "text":["Start simply, with orders on your phone and a payment before you send. Marketplaces reach more people but charge fees, expect fast delivery and take returns. Count fees, packing, delivery and returns before you set the price, and check the tax rules first.","सरल शुरुआत करें: फ़ोन पर ऑर्डर लें और भेजने से पहले भुगतान। मार्केटप्लेस ज़्यादा लोगों तक पहुँचाते हैं, पर शुल्क लेते हैं, जल्दी डिलीवरी चाहते हैं और सामान वापस भी आता है। दाम तय करने से पहले शुल्क, पैकिंग, डिलीवरी और वापसी गिनें, और कर के नियम जाँचें।"],
-   "ex":{"fresh":["Fresh {p} cannot travel far, so use online orders for nearby delivery the same day. To sell further away you would need something like: {e}.","ताज़ा {p} दूर नहीं भेजा जा सकता, इसलिए ऑनलाइन ऑर्डर पास की उसी दिन की डिलीवरी के लिए लें। दूर बेचने के लिए ऐसा कुछ चाहिए होगा: {e}।"],
-    "keeps":["If fees, packing and delivery add {online} to one {unit} of {p}, your total cost becomes {online_cost}. Set your online price above that.","अगर शुल्क, पैकिंग और डिलीवरी से एक {unit} {p} पर {online} और लगें, तो कुल लागत {online_cost} हो जाती है। ऑनलाइन दाम इससे ऊपर रखें।"]}}],
- "do":["Visit one new place where {p} could sell. Write three prices you see there and one thing that is missing.","एक नई जगह जाएँ जहाँ {p} बिक सकता है। वहाँ के तीन दाम लिखें और एक ऐसी चीज़ जो वहाँ नहीं मिलती।"],
- "questions":[
-  {"s":0,"q":["{p} sells well at home but slowly in a new town. What is the best first step?","{p} आपके यहाँ अच्छा बिकता है, पर नए कस्बे में धीरे। सबसे अच्छा पहला कदम क्या है?"],
-   "o":[["Find out what people there prefer and why","पता करें कि वहाँ लोग क्या पसंद करते हैं और क्यों"],["Send twice as much there","वहाँ दोगुना भेजें"],["Stop the whole business","पूरा कारोबार बंद कर दें"]],
-   "why":["Once you know the reason, you can adapt, or choose to focus on the market that works.","वजह पता हो तो आप बदलाव कर सकती हैं, या उसी बाज़ार पर ध्यान दे सकती हैं जो चल रहा है।"]},
-  {"s":1,"q":["A shop offers {wh} for one {unit} of {p}. It costs you {cost} to make. What do you keep?","एक दुकान एक {unit} {p} के {wh} देती है। बनाने की लागत {cost} है। आपके पास क्या बचेगा?"],
-   "o":[["{wh_margin}"],["{margin}"],["{wh}"],["{cost}"]],
-   "why":["{wh} minus {cost} is {wh_margin}. It is less than selling directly, so the shop must sell enough to be worth it.","{wh} में से {cost} घटाने पर {wh_margin}। यह सीधे बेचने से कम है, इसलिए दुकान की बिक्री इतनी हो कि फ़ायदा रहे।"]},
-  {"s":1,"q":["What should you agree in writing with the shop?","दुकान के साथ लिखकर क्या तय करना चाहिए?"],
-   "o":[["When you are paid and what happens to unsold items","पैसे कब मिलेंगे और न बिके सामान का क्या होगा"],["Nothing, a smile is enough","कुछ नहीं, मुस्कान काफ़ी है"],["Only the colour of the shelf","सिर्फ़ शेल्फ़ का रंग"]],
-   "why":["Late payment and returns are the two most common surprises.","देर से भुगतान और सामान की वापसी से ही अक्सर झटका लगता है।"]},
-  {"s":2,"q":["Before you set an online price for {p}, what must you count?","{p} का ऑनलाइन दाम तय करने से पहले क्या गिनना ज़रूरी है?"],
-   "o":[["Making cost, fees, packing, delivery and returns","बनाने की लागत, शुल्क, पैकिंग, डिलीवरी और वापसी"],["Only the making cost","सिर्फ़ बनाने की लागत"],["Only what other sellers charge","सिर्फ़ दूसरे विक्रेताओं का दाम"]],
-   "why":["If you leave these out, a sale can lose you money.","इन्हें छोड़ दें तो बिक्री पर भी नुक़सान हो सकता है।"]}]}
+ {
+  "id": "l2-customers",
+  "title": ["Know your customers better", "अपने ग्राहकों को बेहतर जानें"],
+  "goal": ["Find your best customers, learn why they stay, and win back the ones who left.", "अपने सबसे अच्छे ग्राहक पहचानें, जानें कि वे क्यों टिके हैं, और छूटे ग्राहकों को वापस लाएँ।"],
+  "outcomes": [["Segment customers and choose where to focus", "ग्राहकों को समूहों में बाँटना और ध्यान कहाँ देना है, चुनना"], ["Calculate customer lifetime value and retention", "ग्राहक का जीवनकाल मूल्य और टिके रहने की दर निकालना"], ["Map the customer journey and fix weak points", "ग्राहक की यात्रा का नक़्शा बनाना और कमज़ोर जगह सुधारना"]],
+  "sections": [
+   {
+    "h": ["Not all customers are the same", "सब ग्राहक एक जैसे नहीं होते"],
+    "text": ["Group your customers by how they buy: those who come often, those who buy a lot at once, and those who came once. Usually a small group brings much of the income. Spend your time where it matters most.", "ग्राहकों को उनके ख़रीदने के तरीक़े से बाँटें: जो बार-बार आते हैं, जो एक साथ ज़्यादा लेते हैं, और जो एक ही बार आए। अक्सर एक छोटा समूह ही ज़्यादातर कमाई लाता है। अपना समय वहीं लगाएँ जहाँ सबसे ज़्यादा असर हो।"],
+    "ex": ["For {p}, one group to look at closely is: {buyers}. Compare how often they buy with how often your other customers do.", "{p} के लिए इस समूह को ध्यान से देखें: {buyers}। देखें कि वे कितनी बार ख़रीदते हैं और बाकी ग्राहक कितनी बार।"]
+   },
+   {
+    "h": ["A repeat customer is worth a lot", "लौटने वाला ग्राहक बहुत क़ीमती है"],
+    "text": ["It usually takes less effort to sell again to someone who trusts you than to find someone new. Remember names and choices, keep your promises on time, and put mistakes right quickly.", "जो आप पर भरोसा करता है उसे दोबारा बेचना, नया ग्राहक ढूँढने से आमतौर पर आसान होता है। नाम और पसंद याद रखें, समय पर वादा पूरा करें और ग़लती तुरंत सुधारें।"],
+    "ex": ["A customer who buys one {unit} of {p} once leaves you {margin}. If she buys one every month for a year, that is {margin12}.", "जो ग्राहक {p} का एक {unit} एक बार लेता है, उससे {margin} बचते हैं। वही साल भर हर महीने एक ले, तो {margin12}।"]
+   },
+   {
+    "h": ["Ask, and look for patterns", "पूछें और पैटर्न देखें"],
+    "text": ["Keep a short list: who bought, what, when and why. Ask those who stopped what changed. One complaint is a story. The same complaint from several people is a pattern you should act on.", "एक छोटी सूची रखें: किसने, क्या, कब और क्यों ख़रीदा। जिन्होंने ख़रीदना बंद किया, उनसे पूछें कि क्या बदला। एक शिकायत एक क़िस्सा है। कई लोगों की वही शिकायत एक पैटर्न है जिस पर क़दम उठाना चाहिए।"],
+    "ex": ["If several buyers of {p} ask for the same change, test it with a few of them first. One change to try: {variant}.", "{p} के कई ग्राहक एक ही बदलाव माँगें, तो पहले कुछ लोगों के साथ उसे परखें। एक बदलाव जो आज़मा सकती हैं: {variant}।"]
+   },
+   {
+    "h": ["Measure who stays", "गिनें कि कौन टिका रहता है"],
+    "text": ["Retention rate is the share of customers who buy again in a period. Growth is like filling a pot: if it leaks, pouring in more water is tiring and costly. Measure retention every month before you spend on finding new customers. When it falls, talk to the ones who left within a week, while they still remember why.", "टिके रहने की दर (रिटेंशन) बताती है कि कितने ग्राहकों ने उस समय में दोबारा ख़रीदा। विकास घड़ा भरने जैसा है: घड़ा रिसता हो तो और पानी डालना थकाऊ और महँगा है। नए ग्राहकों पर ख़र्च से पहले हर महीने यह दर निकालें। दर गिरे तो छोड़कर गए ग्राहकों से एक हफ़्ते के अंदर बात करें, जब उन्हें वजह याद हो।"],
+    "ex": ["If 20 people bought {p} last month and 12 of them came back this month, your retention is 60%. The 8 who left could have brought {margin12} each over a year if they bought one {unit} a month.", "अगर पिछले महीने 20 लोगों ने {p} लिया और इस महीने उनमें से 12 लौटे, तो रिटेंशन 60% है। जो 8 नहीं लौटे, वे महीने का एक {unit} लेते तो साल में हर एक से {margin12} की कमाई होती।"]
+   },
+   {
+    "h": ["Map the customer journey", "ग्राहक की यात्रा का नक़्शा बनाएँ"],
+    "text": ["List every step a customer goes through: hears about you, asks a question, orders, receives, uses, and buys again or recommends you. At each step write what they want, what might go wrong and what you will do. Most small businesses lose people at two points: a slow reply to the first question and silence after delivery.", "ग्राहक के हर क़दम की सूची बनाएँ: आपके बारे में सुनना, सवाल पूछना, ऑर्डर देना, सामान पाना, इस्तेमाल करना, और फिर ख़रीदना या दूसरों को बताना। हर क़दम पर लिखें कि वे क्या चाहते हैं, क्या बिगड़ सकता है और आप क्या करेंगी। छोटे कारोबार ज़्यादातर दो जगह ग्राहक खोते हैं: पहले सवाल का देर से जवाब, और डिलीवरी के बाद चुप्पी।"],
+    "ex": ["For {p}, reply to every question the same day, and send a short message three days after delivery: \"How did you find the {p}?\" It costs nothing and often brings the next order or an early warning.", "{p} के लिए हर सवाल का उसी दिन जवाब दें, और डिलीवरी के तीन दिन बाद छोटा संदेश भेजें: \"{p} कैसा लगा?\" इसमें कुछ ख़र्च नहीं, और अक्सर अगला ऑर्डर या समय रहते चेतावनी मिल जाती है।"]
+   }
+  ],
+  "tool": {
+   "title": ["Your customer value worksheet", "आपकी ग्राहक मूल्य शीट"],
+   "rows": [
+    [["Focus group", "मुख्य समूह"], ["{buyers}", "{buyers}"]],
+    [["Margin on one purchase", "एक ख़रीद पर मार्जिन"], ["{margin}", "{margin}"]],
+    [["Purchases in a year, if monthly", "साल में ख़रीद, अगर हर महीने"], ["12", "12"]],
+    [["Value of one loyal customer in a year", "एक वफ़ादार ग्राहक का साल भर का मूल्य"], ["{margin12}", "{margin12}"]],
+    [["Most you should spend to win one", "एक ग्राहक लाने पर ज़्यादा से ज़्यादा ख़र्च"], ["Well below {margin12}", "{margin12} से काफ़ी कम"]],
+    [["Next change to test", "अगला बदलाव जो परखें"], ["{variant}", "{variant}"]]
+   ]
+  },
+  "terms": [
+   [["Segmentation", "सेगमेंटेशन"], ["Dividing customers into groups with similar needs", "एक जैसी ज़रूरत वाले ग्राहकों के समूह बनाना"]],
+   [["Retention rate", "रिटेंशन दर"], ["The share of customers who buy again", "दोबारा ख़रीदने वाले ग्राहकों का हिस्सा"]],
+   [["Lifetime value (LTV)", "जीवनकाल मूल्य (LTV)"], ["What one customer earns you over the whole relationship", "पूरे रिश्ते में एक ग्राहक से होने वाली कमाई"]],
+   [["Customer journey", "ग्राहक यात्रा"], ["All the steps from first hearing of you to buying again", "पहली बार सुनने से दोबारा ख़रीदने तक के सारे क़दम"]]
+  ],
+  "do": ["List your last ten customers for {p}. Mark who came back, and ask one who did not come back why.", "{p} के पिछले दस ग्राहकों की सूची बनाएँ। जो लौटे उन पर निशान लगाएँ, और जो नहीं लौटे उनमें से एक से वजह पूछें।"],
+  "questions": [
+   {
+    "s": 1,
+    "q": ["A customer buys one {unit} of {p} every month for a year. You keep {margin} each time. What does she bring you in the year?", "एक ग्राहक साल भर हर महीने {p} का एक {unit} लेता है। हर बार {margin} बचते हैं। साल में उससे कितनी कमाई होगी?"],
+    "o": [["{margin12}"], ["{margin}"], ["{price12}"], ["{price}"]],
+    "why": ["12 times {margin} is {margin12}. That is why keeping a customer matters.", "12 गुणा {margin} बराबर {margin12}। इसलिए ग्राहक को बनाए रखना ज़रूरी है।"]
+   },
+   {
+    "s": 0,
+    "q": ["You have two free hours a week. Which use is likely to help {p} most?", "आपके पास हफ़्ते में दो घंटे हैं। {p} के लिए सबसे काम का इस्तेमाल क्या होगा?"],
+    "o": [["Speak with the group that buys most often", "उस समूह से बात करें जो सबसे ज़्यादा बार ख़रीदता है"], ["Treat every passer-by the same", "हर राहगीर पर बराबर समय लगाएँ"], ["Wait for customers to call", "ग्राहकों के फ़ोन का इंतज़ार करें"]],
+    "why": ["The people who buy often can tell you what to keep and what to improve.", "बार-बार ख़रीदने वाले बता सकते हैं कि क्या बनाए रखें और क्या सुधारें।"]
+   },
+   {
+    "s": 2,
+    "q": ["One buyer dislikes the colour or taste of {p}. Many others love it. What should you do?", "एक ग्राहक को {p} का रंग या स्वाद पसंद नहीं आया। बाकी कई लोगों को बहुत पसंद है। क्या करें?"],
+    "o": [["Thank them, note it, and see if others say the same", "धन्यवाद दें, लिख लें और देखें कि और लोग भी यही कहते हैं या नहीं"], ["Change the product at once", "उत्पाद तुरंत बदल दें"], ["Argue with the buyer", "ग्राहक से बहस करें"]],
+    "why": ["One comment is not yet a pattern, but it is worth recording.", "एक राय अभी पैटर्न नहीं है, पर लिखने लायक़ है।"]
+   },
+   {
+    "s": 2,
+    "q": ["Three regular customers have stopped buying {p}. What helps most?", "तीन नियमित ग्राहकों ने {p} ख़रीदना बंद कर दिया है। सबसे ज़्यादा मदद किससे मिलेगी?"],
+    "o": [["Ask each of them what changed", "हर एक से पूछें कि क्या बदला"], ["Guess the reason yourself", "वजह का ख़ुद अंदाज़ा लगाएँ"], ["Cut the price for everyone", "सबके लिए दाम घटा दें"]],
+    "why": ["They know the reason. A price cut costs you money and may not fix it.", "वजह उन्हें पता है। दाम घटाने से आपका पैसा जाता है और शायद वजह ठीक भी न हो।"]
+   },
+   {
+    "s": 3,
+    "q": ["Last month 40 people bought {p}. This month 30 of them bought again. What is your retention rate?", "पिछले महीने 40 लोगों ने {p} लिया। इस महीने उनमें से 30 ने फिर ख़रीदा। रिटेंशन दर कितनी है?"],
+    "o": [["75%"], ["30%"], ["25%"]],
+    "why": ["30 divided by 40 is three quarters, or 75%.", "30 भाग 40 यानी तीन-चौथाई, या 75%।"]
+   },
+   {
+    "s": 4,
+    "q": ["Many people ask about {p} but few order. Where do you look first?", "बहुत लोग {p} के बारे में पूछते हैं, पर ऑर्डर कम करते हैं। पहले कहाँ देखेंगी?"],
+    "o": [["How fast and how clearly you answer questions", "आप कितनी जल्दी और कितना साफ़ जवाब देती हैं"], ["What happens after delivery", "डिलीवरी के बाद क्या होता है"], ["How to get even more people to ask", "और ज़्यादा लोगों से सवाल कैसे पुछवाएँ"]],
+    "why": ["The leak is between asking and ordering, so fix that step first.", "लोग पूछने और ऑर्डर करने के बीच छूट रहे हैं, इसलिए पहले वही क़दम सुधारें।"]
+   }
+  ]
+ },
+ {
+  "id": "l2-marketing",
+  "title": ["Marketing and your brand", "प्रचार और आपका ब्रांड"],
+  "goal": ["Say clearly why people should buy from you, and spend on marketing only when it pays back.", "साफ़ बताएँ कि लोग आपसे क्यों ख़रीदें, और प्रचार पर तभी ख़र्च करें जब वह वसूल हो।"],
+  "outcomes": [["Build a brand guide on one page", "एक पन्ने की ब्रांड गाइड बनाना"], ["Track a sales funnel from first look to purchase", "पहली नज़र से ख़रीद तक का सेल्स फ़नल देखना"], ["Compare the cost of winning a customer with their value", "ग्राहक लाने के ख़र्च की तुलना उसके मूल्य से करना"]],
+  "sections": [
+   {
+    "h": ["A brand is a promise", "ब्रांड एक वादा है"],
+    "text": ["A brand is what people expect when they hear your name. Choose a short name, use the same name and colours everywhere, and make one promise you always keep.", "ब्रांड वह है जिसकी उम्मीद लोग आपका नाम सुनकर करते हैं। छोटा नाम चुनें, हर जगह वही नाम और रंग रखें, और एक ऐसा वादा करें जिसे आप हमेशा निभाएँ।"],
+    "ex": ["For {p}, your promise could be: {story}. Put the same words on your pack or tag, your board and your phone messages.", "{p} के लिए आपका वादा हो सकता है: {story}। यही शब्द पैक या टैग, बोर्ड और फ़ोन संदेशों पर रखें।"]
+   },
+   {
+    "h": ["Show, do not only tell", "सिर्फ़ बताएँ नहीं, दिखाएँ"],
+    "text": ["Clear photos in daylight, a short video of how you make it, and real words from customers work better than big claims. Ask permission before you share anyone's name or photo. Tell people exactly how to order.", "दिन की रोशनी में साफ़ फ़ोटो, बनाने का छोटा वीडियो और ग्राहकों के सच्चे शब्द बड़े दावों से बेहतर काम करते हैं। किसी का नाम या फ़ोटो साझा करने से पहले अनुमति लें। साफ़ बताएँ कि ऑर्डर कैसे करना है।"],
+    "ex": ["A simple message: \"{p}, {price} for one {unit}. Message me by Thursday to order for the weekend.\" Add one bright photo.", "एक सरल संदेश: \"{p}, एक {unit} {price}। शनिवार-रविवार के लिए गुरुवार तक मुझे संदेश भेजें।\" साथ में एक साफ़ फ़ोटो लगाएँ।"]
+   },
+   {
+    "h": ["Check that marketing pays back", "देखें कि प्रचार का ख़र्च वसूल हो"],
+    "text": ["Before you pay for a poster, a stall or an online advertisement, work out how many extra sales cover its cost. Use your margin, not your price. Ask new customers how they heard about you.", "पोस्टर, स्टॉल या ऑनलाइन विज्ञापन पर पैसे देने से पहले हिसाब लगाएँ कि कितनी अतिरिक्त बिक्री से ख़र्च निकलेगा। दाम नहीं, मार्जिन से गिनें। नए ग्राहकों से पूछें कि आपके बारे में कहाँ से पता चला।"],
+    "ex": ["If a poster costs {ad} and you keep {margin} on each {unit} of {p}, you need {ad_n} extra sales just to cover it.", "अगर पोस्टर पर {ad} लगते हैं और हर {unit} {p} पर {margin} बचते हैं, तो सिर्फ़ ख़र्च निकालने के लिए {ad_n} अतिरिक्त बिक्री चाहिए।"]
+   },
+   {
+    "h": ["Follow the sales funnel", "सेल्स फ़नल को समझें"],
+    "text": ["Of everyone who sees your message, some ask, fewer order and a few come back. Marketers call this a funnel and count people at each stage. The biggest drop shows what to fix: few people asking means the message or audience is wrong; many asking but few ordering means price, trust or ordering is the problem. Change one stage at a time.", "जो लोग आपका संदेश देखते हैं, उनमें से कुछ पूछते हैं, उससे कम ऑर्डर देते हैं और थोड़े लौटते हैं। इसे फ़नल कहते हैं, और हर चरण पर लोगों को गिनते हैं। सबसे बड़ी गिरावट बताती है कि क्या सुधारना है: कम लोग पूछें तो संदेश या दर्शक ग़लत है; पूछें बहुत पर ऑर्डर कम हों तो दाम, भरोसा या ऑर्डर का तरीक़ा वजह है। एक बार में एक चरण बदलें।"],
+    "ex": ["Suppose 100 people see your post about {p}, 20 ask and 5 buy. One in four who ask buys. Clearer answers that turn 5 into 10 would double your sales without a single extra viewer.", "मान लें 100 लोग {p} की पोस्ट देखते हैं, 20 पूछते हैं और 5 ख़रीदते हैं। पूछने वालों में चार में से एक ख़रीदता है। साफ़ जवाबों से 5 के 10 हो जाएँ, तो एक भी नया दर्शक जोड़े बिना बिक्री दोगुनी हो जाएगी।"]
+   },
+   {
+    "h": ["Know what a new customer costs", "जानें कि नया ग्राहक कितने में आता है"],
+    "text": ["Customer acquisition cost is what you spend on marketing divided by the new customers it brought. Compare it with what a customer earns you over time, not only with the first sale. Track each channel separately by asking every new buyer where they heard of you, then move money from weak channels to strong ones.", "ग्राहक लाने की लागत (CAC) यानी प्रचार का ख़र्च भाग उससे आए नए ग्राहक। इसकी तुलना सिर्फ़ पहली बिक्री से नहीं, समय के साथ ग्राहक से होने वाली कमाई से करें। हर नए ग्राहक से पूछें कि कहाँ से पता चला, हर माध्यम का हिसाब अलग रखें, और पैसा कमज़ोर माध्यम से मज़बूत में लगाएँ।"],
+    "ex": ["If {ad} of advertising brings {ad_new} new buyers of {p}, each one cost {cac}. A buyer who returns every month for a year earns you {margin12}, so this channel is worth keeping.", "अगर {ad} के विज्ञापन से {p} के {ad_new} नए ग्राहक आएँ, तो हर एक {cac} में आया। साल भर हर महीने लौटने वाला ग्राहक {margin12} कमाकर देता है, इसलिए यह माध्यम रखने लायक़ है।"]
+   }
+  ],
+  "tool": {
+   "title": ["Your one-page marketing plan", "एक पन्ने की प्रचार योजना"],
+   "rows": [
+    [["Audience", "किसके लिए"], ["{buyers}", "{buyers}"]],
+    [["Promise", "वादा"], ["{story}", "{story}"]],
+    [["Offer", "प्रस्ताव"], ["{p}, {price} for one {unit}", "{p}, एक {unit} {price}"]],
+    [["Test budget", "परख का बजट"], ["{ad}", "{ad}"]],
+    [["Sales needed to cover it", "ख़र्च निकालने के लिए बिक्री"], ["{ad_n} {units}", "{ad_n} {units}"]],
+    [["Measure", "क्या गिनें"], ["People who saw, asked, bought and came back", "कितनों ने देखा, पूछा, ख़रीदा और लौटे"]]
+   ]
+  },
+  "terms": [
+   [["Sales funnel", "सेल्स फ़नल"], ["The stages from seeing your message to buying", "संदेश देखने से ख़रीदने तक के चरण"]],
+   [["Conversion rate", "कन्वर्ज़न दर"], ["The share of people who move to the next stage", "अगले चरण में जाने वाले लोगों का हिस्सा"]],
+   [["Customer acquisition cost (CAC)", "ग्राहक लाने की लागत (CAC)"], ["Marketing spend divided by new customers", "प्रचार का ख़र्च भाग नए ग्राहक"]],
+   [["Call to action", "कॉल टू एक्शन"], ["The clear next step you ask people to take", "वह साफ़ अगला क़दम जो आप लोगों से चाहती हैं"]]
+  ],
+  "do": ["Write one sentence that says what {p} is, who it is for and why it is special. Read it to three customers.", "एक वाक्य लिखें: {p} क्या है, किसके लिए है और ख़ास क्यों है। इसे तीन ग्राहकों को पढ़कर सुनाएँ।"],
+  "questions": [
+   {
+    "s": 2,
+    "q": ["A poster costs {ad}. You keep {margin} on each {unit} of {p}. How many extra sales cover the poster?", "एक पोस्टर {ad} का है। हर {unit} {p} पर {margin} बचते हैं। कितनी अतिरिक्त बिक्री से पोस्टर का ख़र्च निकलेगा?"],
+    "o": [["{ad_n}"], ["{ad_half}"], ["1"], ["{ad_double}"]],
+    "why": ["{ad_n} times {margin} is {ad}. Only sales after that add to your earnings.", "{ad_n} गुणा {margin} बराबर {ad}। कमाई उसके बाद की बिक्री से बढ़ती है।"]
+   },
+   {
+    "s": 0,
+    "q": ["Which is the strongest brand promise for {p}?", "{p} के लिए सबसे मज़बूत वादा कौन सा है?"],
+    "o": [["One true thing you can keep every time", "एक सच्ची बात जो आप हर बार निभा सकें"], ["\"The best in the whole world\"", "\"पूरी दुनिया में सबसे अच्छा\""], ["A new promise every week", "हर हफ़्ते नया वादा"]],
+    "why": ["People trust what they see kept again and again.", "लोग उसी पर भरोसा करते हैं जो बार-बार निभता दिखे।"]
+   },
+   {
+    "s": 1,
+    "q": ["Which message is most likely to bring an order for {p}?", "{p} का ऑर्डर किस संदेश से आने की संभावना सबसे ज़्यादा है?"],
+    "o": [["A clear photo, the price and how to order", "साफ़ फ़ोटो, दाम और ऑर्डर करने का तरीक़ा"], ["\"Good morning\" to everyone each day", "रोज़ सबको \"सुप्रभात\""], ["A long message with no price", "बिना दाम का लंबा संदेश"]],
+    "why": ["The buyer can see it, judge the price and act at once.", "ग्राहक देख सकता है, दाम समझ सकता है और तुरंत ऑर्डर कर सकता है।"]
+   },
+   {
+    "s": 1,
+    "q": ["A customer sent you a lovely photo with your {p}. What do you do before you post it?", "एक ग्राहक ने आपके {p} के साथ सुंदर फ़ोटो भेजी। उसे साझा करने से पहले क्या करें?"],
+    "o": [["Ask for permission", "अनुमति लें"], ["Post it at once with their phone number", "उनके फ़ोन नंबर के साथ तुरंत डाल दें"], ["Say a famous person sent it", "कहें कि किसी मशहूर व्यक्ति ने भेजी है"]],
+    "why": ["Asking keeps the customer's trust, and honest words sell better.", "पूछने से ग्राहक का भरोसा बना रहता है, और सच्ची बात बेहतर बिकती है।"]
+   },
+   {
+    "s": 3,
+    "q": ["100 people see your post, 40 ask the price of {p}, and 2 buy. Which stage needs work first?", "100 लोग पोस्ट देखते हैं, 40 {p} का दाम पूछते हैं और 2 ख़रीदते हैं। पहले किस चरण पर काम करें?"],
+    "o": [["From asking to buying", "पूछने से ख़रीदने तक"], ["From seeing to asking", "देखने से पूछने तक"], ["Getting more people to see it", "और लोगों को दिखाना"]],
+    "why": ["Interest is strong, but people stop after asking. Look at price, trust and how easy ordering is.", "रुचि अच्छी है, पर लोग पूछकर रुक जाते हैं। दाम, भरोसा और ऑर्डर की आसानी देखें।"]
+   },
+   {
+    "s": 4,
+    "q": ["You spend {ad} and win {ad_new} new customers. What did each one cost?", "आप {ad} ख़र्च करती हैं और {ad_new} नए ग्राहक आते हैं। हर एक कितने में आया?"],
+    "o": [["{cac}"], ["{ad}"], ["{margin12}"]],
+    "why": ["{ad} divided by {ad_new} is {cac}.", "{ad} को {ad_new} से भाग देने पर {cac}।"]
+   }
+  ]
+ },
+ {
+  "id": "l2-money",
+  "title": ["Manage money and stock as you grow", "बढ़ते कारोबार का पैसा और स्टॉक सँभालें"],
+  "goal": ["Plan your cash, cover fixed costs, and avoid running out of money while sales rise.", "नक़दी की योजना बनाएँ, तय ख़र्च निकालें, और बिक्री बढ़ते समय पैसे की कमी से बचें।"],
+  "outcomes": [["Find break-even and a profit target", "बराबरी का बिंदु और मुनाफ़े का लक्ष्य निकालना"], ["Manage working capital and payment terms", "कार्यशील पूँजी और भुगतान की शर्तें सँभालना"], ["Prepare a monthly budget and compare it with results", "महीने का बजट बनाना और नतीजों से मिलाना"]],
+  "sections": [
+   {
+    "h": ["Fixed costs and break-even", "तय ख़र्च और बराबरी का बिंदु"],
+    "text": ["Some costs stay the same however much you sell, such as rent, a phone plan or a helper's pay. Break-even is the number of sales that just covers them. Below it you lose money, above it you earn.", "कुछ ख़र्च बिक्री कम हो या ज़्यादा, वही रहते हैं, जैसे किराया, फ़ोन प्लान या मददगार की तनख़्वाह। बराबरी का बिंदु उतनी बिक्री है जिससे ये ख़र्च बस निकल जाएँ। उससे कम पर नुक़सान, उससे ज़्यादा पर कमाई।"],
+    "ex": ["If your fixed costs are {fixed} a month and you keep {margin} on each {unit} of {p}, you must sell {be_n} {units} to break even.", "अगर तय ख़र्च महीने के {fixed} हैं और हर {unit} {p} पर {margin} बचते हैं, तो बराबरी के लिए {be_n} {units} बेचने होंगे।"]
+   },
+   {
+    "h": ["Profit is not cash", "मुनाफ़ा और हाथ का पैसा अलग हैं"],
+    "text": ["You pay for materials before customers pay you. A growing business can be profitable and still run out of cash. Look ahead four weeks: write what must be paid, what will come in, and when.", "सामग्री के पैसे आप पहले देती हैं, ग्राहक बाद में देते हैं। बढ़ता कारोबार मुनाफ़े में होकर भी नक़दी की कमी में आ सकता है। चार हफ़्ते आगे देखें: क्या चुकाना है, क्या आएगा और कब।"],
+    "ex": ["A buyer orders {big_n} {units} of {p} and will pay after a month. You must first spend {big_cost} to make them. Ask for part of the money in advance.", "एक ख़रीदार {big_n} {units} {p} का ऑर्डर देता है और महीने भर बाद पैसे देगा। पहले आपको बनाने में {big_cost} लगाने होंगे। कुछ पैसा एडवांस माँगें।"]
+   },
+   {
+    "h": ["Stock is money on a shelf", "स्टॉक यानी शेल्फ़ पर रखा पैसा"],
+    "text": ["Keep enough materials so work does not stop, but not so much that your cash is stuck. For each main material, set a level at which you order again, based on how long delivery takes. Use the oldest stock first.", "इतनी सामग्री रखें कि काम न रुके, पर इतनी नहीं कि पैसा फँस जाए। हर मुख्य सामग्री के लिए तय करें कि कितना बचने पर दोबारा मँगाना है, यह देखकर कि आने में कितने दिन लगते हैं। पुराना स्टॉक पहले इस्तेमाल करें।"],
+    "ex": ["For {p}, set this reorder level for each of your main materials: {materials}. If you use {spent} worth of materials and other costs in a week and delivery takes two weeks, plan for at least {spent2} to cover the wait.", "{p} की इन मुख्य चीज़ों के लिए दोबारा मँगाने का स्तर तय करें: {materials}। अगर हफ़्ते में {spent} का ख़र्च होता है और सामान आने में दो हफ़्ते लगते हैं, तो उतने समय के लिए कम से कम {spent2} की योजना रखें।"]
+   },
+   {
+    "h": ["Working capital: shorten the wait", "कार्यशील पूँजी: इंतज़ार घटाएँ"],
+    "text": ["Working capital is the money tied up between paying for materials and being paid by customers. Three levers release it: hold less stock, collect faster and pay suppliers a little later by agreement. If you have a Udyam registration, the law says buyers should pay micro and small suppliers within the agreed time, and no later than 45 days, or 15 days when nothing is agreed in writing. Write the due date on every bill.", "कार्यशील पूँजी वह पैसा है जो सामग्री ख़रीदने और ग्राहक से पैसे मिलने के बीच फँसा रहता है। इसे तीन तरीक़ों से छुड़ाएँ: कम स्टॉक रखें, जल्दी वसूलें, और आपसी सहमति से सप्लायर को थोड़ा बाद में दें। उद्यम पंजीकरण हो तो क़ानून के अनुसार ख़रीदार को सूक्ष्म और छोटे सप्लायर को तय समय में, और ज़्यादा से ज़्यादा 45 दिन में, भुगतान करना चाहिए। लिखित शर्त न हो तो सीमा 15 दिन है। हर बिल पर आख़िरी तारीख़ लिखें।"],
+    "ex": ["If buyers of {p} pay after four weeks, about {month_spent} of your own money is always waiting. If they pay after two weeks, you free about {spent2} for the next batch.", "अगर {p} के ख़रीदार चार हफ़्ते बाद पैसे देते हैं, तो आपके लगभग {month_spent} हमेशा फँसे रहते हैं। दो हफ़्ते में दें, तो अगली खेप के लिए लगभग {spent2} छूट जाते हैं।"]
+   },
+   {
+    "h": ["Budget, compare, correct", "बजट बनाएँ, मिलाएँ, सुधारें"],
+    "text": ["A budget is your plan in numbers. Each month write expected sales and costs, then put the real figures beside them. The gap is called the variance. Do not only ask how large it is: ask whether it came from price, quantity or cost, because each needs a different action. Then update next month's plan.", "बजट यानी आँकड़ों में लिखी योजना। हर महीने अनुमानित बिक्री और ख़र्च लिखें, फिर बगल में असली आँकड़े रखें। इनके फ़र्क़ को वेरिएंस कहते हैं। सिर्फ़ यह न देखें कि फ़र्क़ कितना है: पूछें कि वह दाम, मात्रा या लागत में से किससे आया, क्योंकि हर एक का उपाय अलग है। फिर अगले महीने की योजना बदलें।"],
+    "ex": ["You planned to earn {earned} from {n} {units} of {p}, but sold {n_slow} and earned {earn_slow}. Price and cost did not change, so the gap comes from quantity. The question to ask is why fewer people bought.", "आपने {n} {units} {p} से {earned} कमाने की योजना बनाई, पर {n_slow} बिके और कमाई {earn_slow} हुई। दाम और लागत नहीं बदले, इसलिए फ़र्क़ मात्रा से आया। सवाल यह है कि कम लोगों ने क्यों ख़रीदा।"]
+   }
+  ],
+  "tool": {
+   "title": ["Your break-even and target sheet", "आपकी बराबरी और लक्ष्य की शीट"],
+   "rows": [
+    [["Fixed costs in a month (example)", "महीने के तय ख़र्च (उदाहरण)"], ["{fixed}", "{fixed}"]],
+    [["Margin on one {unit}", "एक {unit} पर मार्जिन"], ["{margin}", "{margin}"]],
+    [["Break-even sales", "बराबरी के लिए बिक्री"], ["{be_n} {units}", "{be_n} {units}"]],
+    [["Sales to earn {earned} more", "{earned} और कमाने के लिए बिक्री"], ["{target_n} {units}", "{target_n} {units}"]],
+    [["Cash needed for a normal month", "आम महीने के लिए ज़रूरी नक़दी"], ["{month_spent}", "{month_spent}"]]
+   ]
+  },
+  "terms": [
+   [["Break-even point", "बराबरी का बिंदु"], ["Sales at which you neither earn nor lose", "वह बिक्री जिस पर न कमाई हो न नुक़सान"]],
+   [["Working capital", "कार्यशील पूँजी"], ["Money tied up in stock and unpaid bills", "स्टॉक और बकाया बिलों में फँसा पैसा"]],
+   [["Payment terms", "भुगतान की शर्तें"], ["When and how the buyer must pay", "ख़रीदार कब और कैसे पैसे देगा"]],
+   [["Variance", "वेरिएंस"], ["The gap between plan and result", "योजना और नतीजे का फ़र्क़"]]
+  ],
+  "do": ["List your fixed monthly costs. Divide them by what you keep on one {unit} of {p} to find your own break-even.", "अपने हर महीने के तय ख़र्च लिखें। उन्हें एक {unit} {p} पर बचने वाले पैसे से भाग दें और अपना बराबरी का बिंदु निकालें।"],
+  "questions": [
+   {
+    "s": 0,
+    "q": ["Fixed costs are {fixed} a month and you keep {margin} on each {unit} of {p}. How many must you sell to break even?", "तय ख़र्च महीने के {fixed} हैं और हर {unit} {p} पर {margin} बचते हैं। बराबरी के लिए कितने बेचने होंगे?"],
+    "o": [["{be_n}"], ["{be_half}"], ["{be_double}"], ["1"]],
+    "why": ["{fixed} divided by {margin} is {be_n}.", "{fixed} को {margin} से भाग देने पर {be_n}।"]
+   },
+   {
+    "s": 1,
+    "q": ["An order for {big_n} {units} of {p} will be paid after a month. What must you arrange first?", "{big_n} {units} {p} के ऑर्डर का पैसा महीने भर बाद मिलेगा। पहले किसका इंतज़ाम करना होगा?"],
+    "o": [["{big_cost} to make them", "बनाने के लिए {big_cost}"], ["Nothing, the order is profitable", "कुछ नहीं, ऑर्डर फ़ायदे का है"], ["Only {margin}", "सिर्फ़ {margin}"]],
+    "why": ["You pay to make them before the buyer pays: {big_n} times {cost} is {big_cost}.", "ख़रीदार के पैसे देने से पहले बनाने का ख़र्च आपका है: {big_n} गुणा {cost} बराबर {big_cost}।"]
+   },
+   {
+    "s": 1,
+    "q": ["How can you lower the risk in that big order?", "उस बड़े ऑर्डर का जोखिम कैसे घटा सकती हैं?"],
+    "o": [["Ask for part payment in advance and write down the terms", "कुछ पैसा एडवांस माँगें और शर्तें लिखें"], ["Start work and talk about money later", "काम शुरू करें, पैसों की बात बाद में करें"], ["Use the money kept for school fees", "स्कूल फ़ीस के पैसे लगा दें"]],
+    "why": ["An advance pays for materials, and written terms prevent arguments.", "एडवांस से सामग्री आती है, और लिखी शर्तों से झगड़ा नहीं होता।"]
+   },
+   {
+    "s": 2,
+    "q": ["Materials for {p} take two weeks to arrive. When should you order more?", "{p} की सामग्री आने में दो हफ़्ते लगते हैं। दोबारा कब मँगाएँ?"],
+    "o": [["While you still have more than two weeks of stock", "जब दो हफ़्ते से ज़्यादा का स्टॉक बचा हो"], ["When the shelf is empty", "जब शेल्फ़ ख़ाली हो जाए"], ["Buy a full year's stock today", "आज ही साल भर का स्टॉक ले लें"]],
+    "why": ["You need enough to keep working until the delivery comes, without tying up all your cash.", "सामान आने तक काम चलता रहे, इतना चाहिए, पर सारा पैसा फँसाए बिना।"]
+   },
+   {
+    "s": 3,
+    "q": ["Which change frees cash without selling more {p}?", "कौन सा बदलाव ज़्यादा {p} बेचे बिना नक़दी छुड़ाता है?"],
+    "o": [["Buyers pay after two weeks and not four", "ख़रीदार चार के बजाय दो हफ़्ते में पैसे दें"], ["Keep twice as much stock", "दोगुना स्टॉक रखें"], ["Give every buyer longer credit", "हर ख़रीदार को ज़्यादा दिन का उधार दें"]],
+    "why": ["Faster payment shortens the time your money is waiting. The other two lengthen it.", "जल्दी भुगतान से पैसा कम समय फँसता है। बाकी दोनों से ज़्यादा समय फँसता है।"]
+   },
+   {
+    "s": 4,
+    "q": ["You sold the planned number of {p} at the planned price, but earned less. Where did the gap come from?", "आपने तय दाम पर तय मात्रा में {p} बेचा, पर कमाई कम हुई। फ़र्क़ कहाँ से आया?"],
+    "o": [["Higher costs", "बढ़ी हुई लागत"], ["Fewer customers", "कम ग्राहक"], ["A lower price", "कम दाम"]],
+    "why": ["Quantity and price matched the plan, so only cost is left.", "मात्रा और दाम योजना जैसे थे, इसलिए सिर्फ़ लागत बचती है।"]
+   }
+  ]
+ },
+ {
+  "id": "l2-markets",
+  "title": ["Sell in new places", "नई जगहों पर बेचें"],
+  "goal": ["Choose a new market with evidence, and set a shop price that still leaves you a margin.", "सबूत देखकर नया बाज़ार चुनें, और दुकानदार के लिए ऐसा दाम रखें जिसमें आपका मार्जिन बचे।"],
+  "outcomes": [["Score and choose a new market with evidence", "सबूत के आधार पर नए बाज़ार को अंक देना और चुनना"], ["Set prices for shops, bulk buyers and online sales", "दुकान, थोक और ऑनलाइन के लिए दाम तय करना"], ["Negotiate terms and plan a safe launch", "शर्तों पर मोलभाव करना और सुरक्षित शुरुआत की योजना बनाना"]],
+  "sections": [
+   {
+    "h": ["Every market is different", "हर बाज़ार अलग होता है"],
+    "text": ["What sells well in one place may not sell in another, because taste, weather, income and habits differ. Visit first. See what people buy, what it costs and what is missing. If a product fails, ask why before you blame the product.", "एक जगह ख़ूब बिकने वाली चीज़ दूसरी जगह शायद न बिके, क्योंकि पसंद, मौसम, आमदनी और आदतें अलग होती हैं। पहले जाकर देखें कि लोग क्या ख़रीदते हैं, कितने में, और क्या नहीं मिलता। कोई चीज़ न बिके, तो उसे दोष देने से पहले वजह पूछें।"],
+    "ex": ["A next market to study for {p}: {market}. If it sells slowly there, one thing to test is: {variant}. Or you may decide to stay with the market that already loves it. Both can be good choices.", "{p} के लिए अगला बाज़ार जिसे देख सकती हैं: {market}। वहाँ कम बिके, तो यह परखें: {variant}। या आप उसी बाज़ार पर ध्यान दें जहाँ यह पहले से पसंद है। दोनों सही फ़ैसले हो सकते हैं।"]
+   },
+   {
+    "h": ["Selling through shops", "दुकानों के ज़रिए बेचना"],
+    "text": ["A shop buys at a lower price because it also has to earn. You keep less on each item but can sell more with less of your own selling time. Never agree to a price below your full cost, and agree in writing when you will be paid and who takes back unsold items.", "दुकानदार कम दाम पर लेता है क्योंकि उसे भी कमाना है। हर चीज़ पर आपकी बचत कम होती है, पर कम समय लगाकर ज़्यादा बिक सकता है। पूरी लागत से कम दाम कभी न मानें। लिखकर तय करें कि पैसे कब मिलेंगे और न बिका सामान कौन वापस लेगा।"],
+    "ex": ["Sold directly at {price}, one {unit} of {p} leaves you {margin}. Sold to a shop at {wh}, it leaves {wh_margin}. If the shop takes {wh_n} a week, that is {wh_earned}.", "सीधे {price} में बेचने पर एक {unit} {p} पर {margin} बचते हैं। दुकान को {wh} में देने पर {wh_margin}। दुकान हफ़्ते में {wh_n} ले, तो {wh_earned}।"]
+   },
+   {
+    "h": ["Selling online", "ऑनलाइन बेचना"],
+    "text": ["Start simply, with orders on your phone and a payment before you send. Marketplaces reach more people but charge fees, expect fast delivery and take returns. Count fees, packing, delivery and returns before you set the price, and check the tax rules first.", "सरल शुरुआत करें: फ़ोन पर ऑर्डर लें और भेजने से पहले भुगतान। मार्केटप्लेस ज़्यादा लोगों तक पहुँचाते हैं, पर शुल्क लेते हैं, जल्दी डिलीवरी चाहते हैं और सामान वापस भी आता है। दाम तय करने से पहले शुल्क, पैकिंग, डिलीवरी और वापसी गिनें, और कर के नियम जाँचें।"],
+    "ex": {
+     "fresh": ["Fresh {p} cannot travel far, so use online orders for nearby delivery the same day. To sell further away you would need something like: {e}.", "ताज़ा {p} दूर नहीं भेजा जा सकता, इसलिए ऑनलाइन ऑर्डर पास की उसी दिन की डिलीवरी के लिए लें। दूर बेचने के लिए ऐसा कुछ चाहिए होगा: {e}।"],
+     "keeps": ["If fees, packing and delivery add {online} to one {unit} of {p}, your total cost becomes {online_cost}. Set your online price above that.", "अगर शुल्क, पैकिंग और डिलीवरी से एक {unit} {p} पर {online} और लगें, तो कुल लागत {online_cost} हो जाती है। ऑनलाइन दाम इससे ऊपर रखें।"]
+    }
+   },
+   {
+    "h": ["Score each market before you choose", "चुनने से पहले हर बाज़ार को अंक दें"],
+    "text": ["List two or three possible markets. Give each a score from 1 to 5 for demand, price people pay, competition, cost to reach and how well you know it. Weigh demand and cost to reach most heavily. The score does not decide for you, but it shows where your opinion is only a guess. Test the best one for a fixed time with a fixed budget.", "दो-तीन संभावित बाज़ारों की सूची बनाएँ। हर एक को 1 से 5 अंक दें: माँग, लोग कितना दाम देते हैं, मुक़ाबला, पहुँचने का ख़र्च और आप उसे कितना जानती हैं। माँग और पहुँचने के ख़र्च को सबसे ज़्यादा महत्व दें। अंक आपकी जगह फ़ैसला नहीं करते, पर दिखाते हैं कि कहाँ आप सिर्फ़ अंदाज़ा लगा रही हैं। सबसे अच्छे बाज़ार को तय समय और तय बजट में परखें।"],
+    "ex": ["For {p}, score your home market and this one side by side: {market}. If you cannot give a score for demand there, visit and count before you send stock.", "{p} के लिए अपने मौजूदा बाज़ार और इस बाज़ार को साथ रखकर अंक दें: {market}। वहाँ की माँग का अंक न दे पाएँ, तो सामान भेजने से पहले जाकर गिनें।"]
+   },
+   {
+    "h": ["Negotiate the whole deal", "पूरे सौदे पर मोलभाव करें"],
+    "text": ["Price is only one part of a deal. Before you meet a buyer, write your target, your lowest acceptable terms and what you will do if you do not agree. If they ask for a lower price, ask for something back: a larger order, faster payment or a better place on the shelf. Stay polite, be ready to pause, and confirm everything in writing the same day.", "दाम सौदे का सिर्फ़ एक हिस्सा है। ख़रीदार से मिलने से पहले लिखें: आपका लक्ष्य, आपकी सबसे कम शर्तें, और सहमति न बने तो आप क्या करेंगी। वे कम दाम माँगें तो बदले में कुछ माँगें: बड़ा ऑर्डर, जल्दी भुगतान या शेल्फ़ पर बेहतर जगह। विनम्र रहें, रुकने को तैयार रहें और उसी दिन सब कुछ लिखकर पक्का करें।"],
+    "ex": ["For a shop, your target could be {wh} for one {unit} of {p}, and your floor is above {cost}. If they push below {wh}, ask for payment on delivery or a firm order of {big_n} {units}.", "दुकान के लिए एक {unit} {p} का लक्ष्य {wh} हो सकता है, और सबसे नीचे की सीमा {cost} से ऊपर है। वे {wh} से कम माँगें, तो डिलीवरी पर भुगतान या {big_n} {units} का पक्का ऑर्डर माँगें।"]
+   }
+  ],
+  "tool": {
+   "title": ["Your channel comparison", "बेचने के रास्तों की तुलना"],
+   "rows": [
+    [["Direct: price and margin", "सीधे: दाम और मार्जिन"], ["{price}, you keep {margin}", "{price}, बचत {margin}"]],
+    [["Shop: price and margin", "दुकान: दाम और मार्जिन"], ["{wh}, you keep {wh_margin}", "{wh}, बचत {wh_margin}"]],
+    [["Online: full cost", "ऑनलाइन: पूरी लागत"], ["{online_cost}, so price above this", "{online_cost}, दाम इससे ऊपर रखें"]],
+    [["Direct sales of {n} and shop sales of {wh_n} together", "सीधे {n} और दुकान से {wh_n}, दोनों मिलाकर"], ["{mix_earned} a week", "हफ़्ते में {mix_earned}"]],
+    [["Market to test next", "अगला बाज़ार जो परखें"], ["{market}", "{market}"]]
+   ]
+  },
+  "terms": [
+   [["Channel", "चैनल"], ["A route to the customer: direct, shop or online", "ग्राहक तक पहुँचने का रास्ता: सीधे, दुकान या ऑनलाइन"]],
+   [["Wholesale price", "थोक दाम"], ["The price a shop pays you before adding its own margin", "दुकान आपको जो दाम देती है, अपना मार्जिन जोड़ने से पहले"]],
+   [["Consignment", "कंसाइनमेंट"], ["The shop pays only for what it sells and can return the rest", "दुकान सिर्फ़ बिके सामान के पैसे देती है और बाकी लौटा सकती है"]],
+   [["Walk-away point", "रुकने की सीमा"], ["The terms below which you will not agree", "वे शर्तें जिनसे नीचे आप सौदा नहीं करेंगी"]]
+  ],
+  "do": ["Visit one new place where {p} could sell. Write three prices you see there and one thing that is missing.", "एक नई जगह जाएँ जहाँ {p} बिक सकता है। वहाँ के तीन दाम लिखें और एक ऐसी चीज़ जो वहाँ नहीं मिलती।"],
+  "questions": [
+   {
+    "s": 0,
+    "q": ["{p} sells well at home but slowly in a new town. What is the best first step?", "{p} आपके यहाँ अच्छा बिकता है, पर नए कस्बे में धीरे। सबसे अच्छा पहला कदम क्या है?"],
+    "o": [["Find out what people there prefer and why", "पता करें कि वहाँ लोग क्या पसंद करते हैं और क्यों"], ["Send twice as much there", "वहाँ दोगुना भेजें"], ["Stop the whole business", "पूरा कारोबार बंद कर दें"]],
+    "why": ["Once you know the reason, you can adapt, or choose to focus on the market that works.", "वजह पता हो तो आप बदलाव कर सकती हैं, या उसी बाज़ार पर ध्यान दे सकती हैं जो चल रहा है।"]
+   },
+   {
+    "s": 1,
+    "q": ["A shop offers {wh} for one {unit} of {p}. It costs you {cost} to make. What do you keep?", "एक दुकान एक {unit} {p} के {wh} देती है। बनाने की लागत {cost} है। आपके पास क्या बचेगा?"],
+    "o": [["{wh_margin}"], ["{margin}"], ["{wh}"], ["{cost}"]],
+    "why": ["{wh} minus {cost} is {wh_margin}. It is less than selling directly, so the shop must sell enough to be worth it.", "{wh} में से {cost} घटाने पर {wh_margin}। यह सीधे बेचने से कम है, इसलिए दुकान की बिक्री इतनी हो कि फ़ायदा रहे।"]
+   },
+   {
+    "s": 1,
+    "q": ["What should you agree in writing with the shop?", "दुकान के साथ लिखकर क्या तय करना चाहिए?"],
+    "o": [["When you are paid and what happens to unsold items", "पैसे कब मिलेंगे और न बिके सामान का क्या होगा"], ["Nothing, a smile is enough", "कुछ नहीं, मुस्कान काफ़ी है"], ["Only the colour of the shelf", "सिर्फ़ शेल्फ़ का रंग"]],
+    "why": ["Late payment and returns are the two most common surprises.", "देर से भुगतान और सामान की वापसी से ही अक्सर झटका लगता है।"]
+   },
+   {
+    "s": 2,
+    "q": ["Before you set an online price for {p}, what must you count?", "{p} का ऑनलाइन दाम तय करने से पहले क्या गिनना ज़रूरी है?"],
+    "o": [["Making cost, fees, packing, delivery and returns", "बनाने की लागत, शुल्क, पैकिंग, डिलीवरी और वापसी"], ["Only the making cost", "सिर्फ़ बनाने की लागत"], ["Only what other sellers charge", "सिर्फ़ दूसरे विक्रेताओं का दाम"]],
+    "why": ["If you leave these out, a sale can lose you money.", "इन्हें छोड़ दें तो बिक्री पर भी नुक़सान हो सकता है।"]
+   },
+   {
+    "s": 4,
+    "q": ["A shop wants {p} below {wh}. What is the strongest reply?", "दुकान {p} को {wh} से कम में चाहती है। सबसे मज़बूत जवाब क्या है?"],
+    "o": [["\"I can look at that if you pay on delivery and order more\"", "\"अगर आप डिलीवरी पर पैसे दें और ज़्यादा लें, तो सोच सकती हूँ\""], ["\"All right, whatever you say\"", "\"ठीक है, जो आप कहें\""], ["\"Never ask me that again\"", "\"यह मुझसे फिर कभी मत पूछना\""]],
+    "why": ["Give something only when you get something. It keeps the deal and the relationship fair.", "कुछ तभी दें जब बदले में कुछ मिले। इससे सौदा और रिश्ता दोनों बराबरी के रहते हैं।"]
+   },
+   {
+    "s": 3,
+    "q": ["You cannot score the demand for {p} in a new town because you have no facts. What next?", "नए कस्बे में {p} की माँग का अंक आप नहीं दे पा रहीं, क्योंकि जानकारी नहीं है। आगे क्या?"],
+    "o": [["Visit, count and run a small test", "जाएँ, गिनें और छोटी परख करें"], ["Give it a 5 and send stock", "5 अंक देकर सामान भेज दें"], ["Give up on the town for ever", "उस कस्बे को हमेशा के लिए छोड़ दें"]],
+    "why": ["A missing fact is a task, not an answer.", "जानकारी की कमी एक काम है, जवाब नहीं।"]
+   }
+  ]
+ }
 ]

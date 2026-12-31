@@ -5,6 +5,7 @@
 {% block content %}
 <div lang="{{ lang }}">
 <h1>{{ tx(course.title) }}</h1>
+<a class="tile lavender lift simlink" href="/academy" style="margin-bottom:20px"><span class="disc" style="background:#fff">{{ ui.icon("cap") }}</span><span><strong>{{ t.academy }}</strong><br>{{ t.academy_lead }}</span></a>
 <section class="tile pink split banner" style="max-width:none;margin:0 0 20px" aria-labelledby="rec"><div>
   <p class="muted" style="margin:0">{{ t.recommended_course }}</p>
   <h2 id="rec">{{ tx(course.levels[placed.course_level - 1].title) }}</h2>
@@ -12,7 +13,8 @@
   {% if profile.vision %}<p>{{ t.your_vision }}: “{{ profile.vision }}”</p>{% else %}<p>{{ t.your_dream }}: {{ dream }}</p>{% endif %}
   {% if plan.start_module %}<a class="button primary" href="/learn/{{ plan.start_module }}">{{ t["continue"] }}</a>{% else %}<p class="ok">{{ t.all_done }}</p>{% endif %}
   <p style="margin:.75rem 0 0"><a href="/business">{{ t.change_business }}</a></p>
-  <p style="margin:.5rem 0 0"><a href="/level">{{ t.see_level }}</a></p></div>
+  <p style="margin:.5rem 0 0"><a href="/level">{{ t.see_level }}</a></p>
+  <p style="margin:.5rem 0 0"><a href="/simulator">{{ t.sim_page }}</a></p></div>
   {{ art.shop() }}
 </section>
 <div class="three">

@@ -559,6 +559,39 @@ class StudyDay(SQLModel, table=True):
     last_minute_at: datetime | None = None
 
 
+class AcademyRun(SQLModel, table=True):
+    """One play of an Academy simulation: its state, every decision and the reasons given."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    module: int
+    difficulty: str
+    run_json: str
+    created_at: datetime = Field(default_factory=_utcnow)
+    finished_at: datetime | None = None
+
+
+class AcademyWork(SQLModel, table=True):
+    """Saved work in an Academy module: lessons read, written answers, the portfolio page, the best test."""
+
+    __table_args__ = (UniqueConstraint("owner_id", "module", "kind"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    owner_id: int = Field(foreign_key="owner.id", index=True)
+    module: int
+    kind: str  # lessons | written | portfolio | test
+    data_json: str
+    updated_at: datetime = Field(default_factory=_utcnow)
+
+
+class MarketSnapshot(SQLModel, table=True):
+    """The last figures read from one public market source. Holds nothing about owners."""
+
+    source: str = Field(primary_key=True)  # prices | dollar
+    data_json: str
+    fetched_at: datetime
+
+
 class ChallengeAnswer(SQLModel, table=True):
     """The owner's answer to one day's business challenge."""
 

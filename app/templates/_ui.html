@@ -1,5 +1,10 @@
 {# Line icons and small building blocks. #}
 {% set paths = {
+  "play": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.500v7l5.500-3.500z",
+  "cap": "M2 9.500L12 5l10 4.500L12 14zM6 11.500V16c3.500 2.500 8.500 2.500 12 0v-4.500M22 9.500V15",
+  "paper": "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7",
+  "up": "M12 19V5M6 11l6-6 6 6",
+  "down": "M12 5v14M6 13l6 6 6-6",
   "home": "M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5",
   "courses": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4M9 7h6",
   "library": "M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14",
@@ -32,3 +37,7 @@
 {% macro bar(value, label) %}<div class="bar" role="progressbar" aria-label="{{ label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ value }}"><i style="--p:{{ value }}%"></i></div>{% endmacro %}
 {% macro ring(value, color="var(--accent)", size=58) %}<span class="ring" style="--size:{{ size }}px;--v:{{ value }};--c:{{ color }}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.915"/>{% if value %}<circle cx="18" cy="18" r="15.915"/>{% endif %}</svg>{% if caller %}{{ caller() }}{% endif %}</span>{% endmacro %}
 {% macro blob(kind) %}<svg class="blob" viewBox="0 0 100 100" aria-hidden="true">{% if kind == "flower" %}<path fill="currentColor" d="M50 50C20 60 10 10 45 20 50-5 95 5 80 40c30 5 20 50-10 40-5 30-50 20-40-10-25 5-25-30 20-20z"/>{% elif kind == "step" %}<path fill="currentColor" d="M0 70h30V45h30V20h40v80H0z"/>{% else %}<path fill="currentColor" d="M50 0l10 28 26-16-9 29 29 7-27 14 17 25-30-5-3 30-19-23-21 21 2-30-30 3 23-20-22-21 30-1-6-30 26 16z"/>{% endif %}</svg>{% endmacro %}
+{% set res_icons = {"video": "play", "course": "cap", "book": "book", "paper": "paper"} %}
+{% set res_tints = {"video": "pink", "course": "lavender", "book": "mint", "paper": "peach"} %}
+{% macro resource(r, t, topics=true) %}<a class="res lift" href="{{ r.url }}" target="_blank" rel="noopener noreferrer"><span class="disc {{ res_tints[r.type] }}">{{ icon(res_icons[r.type]) }}</span><span><strong lang="{{ r.lang }}">{{ r.title }}</strong><span class="sr"> ({{ t.new_tab }})</span>
+  <span class="note by">{{ r.by }}</span><span>{{ r.why }}</span><span class="tags"><span class="badge">{{ t["one_" ~ r.type] }}</span><span class="badge {{ "good" if r.lang == "hi" }}">{{ t["lang_" ~ r.lang] }}</span></span>{% if topics %}<span class="note">{{ t.helps_with }}: {{ r.topics | join(", ") }}</span>{% endif %}</span></a>{% endmacro %}

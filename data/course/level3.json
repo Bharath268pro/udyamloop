@@ -1,112 +1,363 @@
 [
-{"id":"l3-expand","title":["Plan your expansion","विस्तार की योजना"],
- "goal":["Grow in steps you can afford, with a team and quality that hold up.","ऐसे क़दमों में बढ़ें जो आप उठा सकें, और टीम व गुणवत्ता को मज़बूत रखें।"],
- "sections":[
-  {"h":["Is the business ready to grow?","क्या कारोबार बढ़ने के लिए तैयार है?"],
-   "text":["Growth makes strong things stronger and weak things worse. Before expanding, check three things: customers want more than you can make, each sale earns a clear margin, and your records are up to date.","विस्तार मज़बूत चीज़ों को और मज़बूत और कमज़ोर चीज़ों को और कमज़ोर करता है। बढ़ने से पहले तीन बातें देखें: ग्राहक आपकी क्षमता से ज़्यादा माँग रहे हैं, हर बिक्री पर साफ़ मार्जिन है, और हिसाब पूरा है।"],
-   "ex":["You keep {margin} on each {unit} of {p}. Write down how many orders you had to refuse last month. If the answer is none, find more customers first.","आप हर {unit} {p} पर {margin} बचाती हैं। लिखें कि पिछले महीने कितने ऑर्डर मना करने पड़े। अगर एक भी नहीं, तो पहले और ग्राहक ढूँढें।"]},
-  {"h":["Grow one step at a time","एक-एक क़दम बढ़ें"],
-   "text":["Choose one step: a second worker, a machine, a new place or a new product. Work out what it adds to your costs every month and how many extra sales pay for it. Decide in advance what result would make you stop.","एक क़दम चुनें: दूसरा मददगार, मशीन, नई जगह या नया उत्पाद। हिसाब लगाएँ कि इससे हर महीने कितना ख़र्च बढ़ेगा और कितनी अतिरिक्त बिक्री से वह निकलेगा। पहले से तय करें कि कौन सा नतीजा आने पर आप रुकेंगी।"],
-   "ex":["If a bigger workspace adds {fixed} a month, it needs {be_n} extra {units} of {p} a month to pay for itself, because you keep {margin} on each.","बड़ी जगह से महीने का ख़र्च {fixed} बढ़े, तो उसे निकालने के लिए महीने में {be_n} अतिरिक्त {units} {p} बेचने होंगे, क्योंकि हर एक पर {margin} बचते हैं।"]},
-  {"h":["Build a team that keeps your quality","ऐसी टीम बनाएँ जो गुणवत्ता बनाए रखे"],
-   "text":["You cannot check everything yourself for ever. Write down each task, train one person at a time, and agree on pay and hours clearly. Let people own a task, and check results at fixed points and not all day.","आप हमेशा सब कुछ ख़ुद नहीं जाँच सकतीं। हर काम लिखें, एक-एक व्यक्ति को सिखाएँ, और वेतन व समय साफ़ तय करें। लोगों को काम की ज़िम्मेदारी दें, और दिन भर नज़र रखने के बजाय तय समय पर नतीजे जाँचें।"],
-   "ex":["Teach your team the final check for {p}: {check}. When someone else can pass this check without you, you have time to work on your dream: {dream}.","अपनी टीम को {p} की अंतिम जाँच सिखाएँ: {check}। जब कोई और आपके बिना यह जाँच कर सके, तो आपको अपने सपने पर काम करने का समय मिलता है: {dream}।"]}],
- "do":["Choose one growth step. Write its monthly cost, the extra sales it needs, and the date when you will review it.","विस्तार का एक क़दम चुनें। उसका महीने का ख़र्च, ज़रूरी अतिरिक्त बिक्री और समीक्षा की तारीख़ लिखें।"],
- "questions":[
-  {"s":1,"q":["A bigger workspace adds {fixed} a month. You keep {margin} on each {unit} of {p}. How many extra sales a month pay for it?","बड़ी जगह से महीने का ख़र्च {fixed} बढ़ता है। हर {unit} {p} पर {margin} बचते हैं। महीने में कितनी अतिरिक्त बिक्री से यह निकलेगा?"],
-   "o":[["{be_n}"],["{be_half}"],["{be_double}"],["1"]],
-   "why":["{fixed} divided by {margin} is {be_n}. Plan for more than that, so growth also earns.","{fixed} को {margin} से भाग देने पर {be_n}। इससे ज़्यादा की योजना रखें, ताकि विस्तार से कमाई भी हो।"]},
-  {"s":0,"q":["Which is the best sign that it is time to make more {p}?","ज़्यादा {p} बनाने का सही समय आ गया है, इसका सबसे अच्छा संकेत क्या है?"],
-   "o":[["You refuse good orders month after month","हर महीने अच्छे ऑर्डर मना करने पड़ते हैं"],["A neighbour bought a new machine","पड़ोसी ने नई मशीन ली"],["You had one very good day","एक दिन बहुत अच्छा गया"]],
-   "why":["Steady demand you cannot meet is real evidence. One good day is not.","लगातार माँग जिसे आप पूरा न कर पाएँ, असली सबूत है। एक अच्छा दिन नहीं।"]},
-  {"s":2,"q":["A new helper's {p} is not as good as yours. What works best?","नई मददगार का बनाया {p} आपके जैसा अच्छा नहीं है। सबसे अच्छा तरीक़ा क्या है?"],
-   "o":[["Show the written method and check at fixed points","लिखा हुआ तरीक़ा दिखाएँ और तय समय पर जाँचें"],["Do everything yourself again","फिर से सब ख़ुद करने लगें"],["Sell it anyway and hope","वैसे ही बेच दें और उम्मीद करें"]],
-   "why":["Training and checks let you grow without losing quality.","सिखाने और जाँचने से गुणवत्ता खोए बिना कारोबार बढ़ता है।"]},
-  {"s":1,"q":["Why decide in advance when you would stop an expansion step?","पहले से क्यों तय करें कि विस्तार का क़दम कब रोकना है?"],
-   "o":[["So a small loss does not become a big one","ताकि छोटा नुक़सान बड़ा न बने"],["Because expansion always fails","क्योंकि विस्तार हमेशा नाकाम होता है"],["So you never have to look at the numbers","ताकि आँकड़े कभी न देखने पड़ें"]],
-   "why":["It is easier to judge clearly before money and pride are involved.","पैसा और मान लगने से पहले साफ़ फ़ैसला करना आसान होता है।"]}]},
-
-{"id":"l3-funding","title":["Raise money safely","सुरक्षित तरीक़े से पैसे जुटाएँ"],
- "goal":["Decide how much you need, compare sources, and borrow only what the business can repay.","तय करें कि कितना चाहिए, स्रोतों की तुलना करें, और उतना ही उधार लें जितना कारोबार चुका सके।"],
- "facts":["Scheme details checked in December 2026. Confirm current limits and terms with a bank before you apply.","योजना की जानकारी दिसंबर 2026 में जाँची गई। आवेदन से पहले बैंक से मौजूदा सीमा और शर्तें पूछ लें।"],
- "sections":[
-  {"h":["Know exactly what the money is for","जानें कि पैसा किसलिए चाहिए"],
-   "text":["Write what you will buy, what it costs and how it will bring in more. Borrowing for something that earns is different from borrowing to cover a loss. Start with the smallest amount that does the job.","लिखें कि क्या ख़रीदेंगी, कितने का है और उससे कमाई कैसे बढ़ेगी। कमाई बढ़ाने वाली चीज़ के लिए उधार और घाटा भरने के लिए उधार अलग बातें हैं। उतनी ही रक़म लें जितने में काम हो जाए।"],
-   "ex":["For {p}, a clear request sounds like: \"I need {big_cost} for the materials and other costs of {big_n} {units}, which I will sell for {big_income}.\"","{p} के लिए साफ़ माँग ऐसी होती है: \"मुझे {big_n} {units} की सामग्री और दूसरे ख़र्च के लिए {big_cost} चाहिए, जिन्हें मैं {big_income} में बेचूँगी।\""]},
-  {"h":["Where money can come from","पैसा कहाँ से आ सकता है"],
-   "text":["Compare your own savings, customer advances, a self-help group and a bank. Under the government's Mudra scheme, banks give small business loans: Shishu up to ₹50,000, Kishor up to ₹5 lakh and Tarun up to ₹10 lakh. Tarun Plus, up to ₹20 lakh, is for people who have repaid a Tarun loan. Compare the total you will repay, not only the monthly amount.","अपनी बचत, ग्राहकों का एडवांस, स्वयं सहायता समूह और बैंक की तुलना करें। सरकार की मुद्रा योजना में बैंक छोटे कारोबार को लोन देते हैं: शिशु ₹50,000 तक, किशोर ₹5 लाख तक और तरुण ₹10 लाख तक। तरुण प्लस, ₹20 लाख तक, उनके लिए है जो तरुण लोन चुका चुके हैं। सिर्फ़ महीने की क़िस्त नहीं, कुल चुकाई जाने वाली रक़म देखें।"],
-   "ex":["To make {big_n} {units} of {p} you need {big_cost}. First ask the buyer for an advance. Borrow only what is still missing.","{big_n} {units} {p} बनाने के लिए {big_cost} चाहिए। पहले ख़रीदार से एडवांस माँगें। जो कम पड़े, बस उतना ही उधार लें।"]},
-  {"h":["Can the business repay?","क्या कारोबार चुका पाएगा?"],
-   "text":["Compare the monthly payment with what you earn in a normal month, after your own pay and fixed costs. Leave room for a bad month. Be wary of anyone who asks for a fee before giving a loan, or who hurries you to sign.","महीने की क़िस्त की तुलना आम महीने की कमाई से करें, अपनी तनख़्वाह और तय ख़र्च निकालने के बाद। ख़राब महीने के लिए गुंजाइश रखें। लोन से पहले शुल्क माँगने वाले या जल्दी दस्तख़त कराने वाले से सावधान रहें।"],
-   "ex":["Selling {n} {units} of {p} a week earns about {month_earned} in four weeks, before fixed costs. A payment of {emi} a month would leave {month_left}. Ask whether that still covers everything else in a slow month.","हफ़्ते में {n} {units} {p} बेचने से चार हफ़्तों में लगभग {month_earned} की कमाई होती है, तय ख़र्च निकालने से पहले। महीने की {emi} क़िस्त के बाद {month_left} बचेंगे। सोचें कि धीमे महीने में भी बाकी सब ख़र्च इससे निकलेगा या नहीं।"]}],
- "do":["Write a one-page request: what you need, what it costs, how it earns, and how you will repay.","एक पन्ने की माँग लिखें: क्या चाहिए, कितने का है, उससे कमाई कैसे होगी, और कैसे चुकाएँगी।"],
- "questions":[
-  {"s":2,"q":["{p} earns {month_earned} in a normal month, before fixed costs. A loan payment is {emi}. What is left for everything else?","आम महीने में {p} से तय ख़र्च से पहले {month_earned} की कमाई होती है। लोन की क़िस्त {emi} है। बाकी सब के लिए कितना बचेगा?"],
-   "o":[["{month_left}"],["{month_earned}"],["{emi}"],["{month_plus_emi}"]],
-   "why":["{month_earned} minus {emi} is {month_left}. Your pay, fixed costs and slow months must fit in that.","{month_earned} में से {emi} घटाने पर {month_left}। आपकी तनख़्वाह, तय ख़र्च और धीमे महीने इसी में आने चाहिए।"]},
-  {"s":0,"q":["Which is the strongest reason to borrow for {p}?","{p} के लिए उधार लेने की सबसे मज़बूत वजह कौन सी है?"],
-   "o":[["Confirmed orders you cannot yet afford to make","पक्के ऑर्डर, जिन्हें बनाने का पैसा अभी नहीं है"],["A bank called and offered it","बैंक का फ़ोन आया और उन्होंने देने को कहा"],["To cover losses without knowing the cause","वजह जाने बिना घाटा भरने के लिए"]],
-   "why":["Confirmed orders bring in the money that repays the loan.","पक्के ऑर्डर से वही पैसा आता है जिससे लोन चुकता है।"]},
-  {"s":1,"q":["You compare two loans. What should you look at first?","आप दो लोन की तुलना कर रही हैं। सबसे पहले क्या देखें?"],
-   "o":[["The total you will repay, with all fees","सभी शुल्क सहित कुल कितना चुकाना है"],["Only the monthly amount","सिर्फ़ महीने की क़िस्त"],["Which office is prettier","किसका दफ़्तर ज़्यादा सुंदर है"]],
-   "why":["A small monthly amount over a long time can cost much more.","लंबे समय की छोटी क़िस्त कुल मिलाकर बहुत महँगी पड़ सकती है।"]},
-  {"s":2,"q":["Someone promises a quick loan if you pay a fee first today. What do you do?","कोई कहता है कि आज पहले शुल्क दो तो तुरंत लोन मिल जाएगा। क्या करेंगी?"],
-   "o":[["Refuse, and check with a bank yourself","मना करें और ख़ुद बैंक से पता करें"],["Pay, so you do not miss it","पैसे दे दें, ताकि मौक़ा न छूटे"],["Give them your bank PIN","उन्हें अपना बैंक PIN दे दें"]],
-   "why":["A fee before the loan, with pressure to hurry, is a common trick. Never share a PIN or OTP.","जल्दी का दबाव डालकर पहले शुल्क माँगना आम ठगी है। PIN या OTP कभी न दें।"]}]},
-
-{"id":"l3-supply","title":["Suppliers and partners","सप्लायर और साझेदार"],
- "goal":["Get steady materials and choose partners who help you reach more customers.","सामग्री की आपूर्ति स्थिर रखें और ऐसे साझेदार चुनें जो ज़्यादा ग्राहकों तक पहुँचाएँ।"],
- "sections":[
-  {"h":["Do not depend on one supplier","एक ही सप्लायर पर निर्भर न रहें"],
-   "text":["List every material and who supplies it. For the most important ones, find a second supplier and test a small order. Compare quality and delivery on time as well as price.","हर सामग्री और उसके सप्लायर की सूची बनाएँ। सबसे ज़रूरी चीज़ों के लिए दूसरा सप्लायर ढूँढें और छोटा ऑर्डर देकर परखें। दाम के साथ गुणवत्ता और समय पर डिलीवरी भी देखें।"],
-   "ex":["For {p}, look at each of these: {materials}. Mark the one that would stop your work if it did not arrive, and find a second source for it first.","{p} के लिए इनमें से हर एक को देखें: {materials}। जिसके न आने से काम रुक जाए, उस पर निशान लगाएँ और पहले उसी का दूसरा स्रोत ढूँढें।"]},
-  {"h":["Buying together and in larger amounts","मिलकर और ज़्यादा मात्रा में ख़रीदना"],
-   "text":["Larger orders often cost less for each item, but only help if you will use the material before it spoils or goes out of fashion. Buying with other women gives you the lower price without filling your own store.","ज़्यादा मात्रा में लेने पर हर चीज़ अक्सर सस्ती पड़ती है, पर फ़ायदा तभी है जब सामग्री ख़राब होने या चलन से बाहर होने से पहले इस्तेमाल हो जाए। दूसरी महिलाओं के साथ मिलकर ख़रीदने से अपना गोदाम भरे बिना कम दाम मिलता है।"],
-   "ex":["If buying together lowers the cost of one {unit} of {p} by {rise}, you save {bulk_save} on {big_n} {units}.","मिलकर ख़रीदने से एक {unit} {p} की लागत {rise} घटे, तो {big_n} {units} पर {bulk_save} बचते हैं।"]},
-  {"h":["Choose partners with clear terms","साफ़ शर्तों पर साझेदार चुनें"],
-   "text":["A good partner brings something you lack: customers, space, transport or skill. Before you begin, write who does what, who pays for what, how money is shared and how either side can leave. Start with a short trial.","अच्छा साझेदार वह लाता है जो आपके पास नहीं है: ग्राहक, जगह, परिवहन या हुनर। शुरू करने से पहले लिखें कि कौन क्या करेगा, कौन क्या ख़र्च देगा, पैसा कैसे बँटेगा और कोई अलग कैसे हो सकता है। छोटी परख से शुरू करें।"],
-   "ex":["A useful partner for {p} could be: {partner}. Offer a one-month trial of {wh_n} {units} a week at {wh} each, then look at the results together.","{p} के लिए काम का साझेदार हो सकता है: {partner}। एक महीने की परख का प्रस्ताव दें: हफ़्ते में {wh_n} {units}, हर एक {wh} में। फिर साथ बैठकर नतीजे देखें।"]}],
- "do":["Find one second supplier for your most important material and ask for a price and delivery time.","अपनी सबसे ज़रूरी सामग्री का एक दूसरा सप्लायर ढूँढें और दाम व डिलीवरी का समय पूछें।"],
- "questions":[
-  {"s":1,"q":["Buying together saves {rise} on each {unit} of {p}. What do you save on {big_n} {units}?","मिलकर ख़रीदने से हर {unit} {p} पर {rise} बचते हैं। {big_n} {units} पर कितने बचेंगे?"],
-   "o":[["{bulk_save}"],["{rise}"],["{big_cost}"],["{bulk_save2}"]],
-   "why":["{big_n} times {rise} is {bulk_save}.","{big_n} गुणा {rise} बराबर {bulk_save}।"]},
-  {"s":0,"q":["Your only supplier for {p} is late and a big order is due. What would have helped most?","{p} का आपका इकलौता सप्लायर देर कर रहा है और बड़ा ऑर्डर देना है। पहले से क्या किया होता तो सबसे ज़्यादा मदद मिलती?"],
-   "o":[["A second supplier you had already tested","पहले से परखा हुआ दूसरा सप्लायर"],["A cheaper supplier you had never tried","सस्ता सप्लायर जिसे कभी आज़माया नहीं"],["Promising faster delivery to the customer","ग्राहक से और जल्दी देने का वादा"]],
-   "why":["A tested backup keeps your promise to the customer.","परखा हुआ विकल्प ग्राहक से किया वादा बचाता है।"]},
-  {"s":1,"q":["A seller offers a big discount if you buy ten times your usual materials. When is it a good deal?","एक विक्रेता आम से दस गुना सामग्री लेने पर बड़ी छूट देता है। यह सौदा कब अच्छा है?"],
-   "o":[["When you will use it all in time and can spare the cash","जब सब समय पर इस्तेमाल हो जाए और उतना पैसा ख़ाली हो"],["Always, a discount is a discount","हमेशा, छूट तो छूट है"],["When you must borrow to buy it","जब इसके लिए उधार लेना पड़े"]],
-   "why":["Material that spoils or sits for months costs more than the discount saves.","ख़राब होने या महीनों पड़ी रहने वाली सामग्री छूट से ज़्यादा महँगी पड़ती है।"]},
-  {"s":2,"q":["A partner wants to sell {p} with you. What should happen first?","एक साझेदार आपके साथ {p} बेचना चाहता है। पहले क्या होना चाहिए?"],
-   "o":[["Write clear terms and run a short trial","साफ़ शर्तें लिखें और छोटी परख करें"],["Give them all your stock today","आज ही सारा स्टॉक दे दें"],["Agree by phone and write nothing","फ़ोन पर हाँ कहें और कुछ न लिखें"]],
-   "why":["A trial limits the risk, and written terms protect both sides.","परख से जोखिम घटता है, और लिखी शर्तें दोनों को बचाती हैं।"]}]},
-
-{"id":"l3-export","title":["Sell abroad","विदेश में बेचें"],
- "goal":["Know the steps, papers and full costs before you accept an order from another country.","दूसरे देश का ऑर्डर लेने से पहले क़दम, काग़ज़ और पूरी लागत जानें।"],
- "facts":["Export rules checked in December 2026 and they change often. Confirm with DGFT or an export adviser before you ship.","निर्यात के नियम दिसंबर 2026 में जाँचे गए और अक्सर बदलते हैं। भेजने से पहले DGFT या निर्यात सलाहकार से पुष्टि करें।"],
- "sections":[
-  {"h":["Choose one country and one buyer","एक देश और एक ख़रीदार चुनें"],
-   "text":["Do not try to sell to the whole world. Pick one country where people already buy something similar, learn its rules and tastes, and start with samples. Fairs, export councils and Indian shops abroad are good places to meet buyers.","पूरी दुनिया को एक साथ बेचने की कोशिश न करें। ऐसा एक देश चुनें जहाँ लोग पहले से मिलती-जुलती चीज़ ख़रीदते हैं, उसके नियम और पसंद जानें, और नमूनों से शुरू करें। मेले, निर्यात परिषदें और विदेश में भारतीय दुकानें ख़रीदारों से मिलने की अच्छी जगहें हैं।"],
-   "ex":["What you could offer abroad: {e}. Your story for the buyer: {story}.","विदेश में आप यह दे सकती हैं: {e}। ख़रीदार के लिए आपकी कहानी: {story}।"]},
-  {"h":["Papers you need","ज़रूरी काग़ज़"],
-   "text":["Most exporters need an Importer Exporter Code (IEC) from the government's DGFT website, dgft.gov.in. The application fee is about ₹500. You will also need a bank account that can receive foreign payments, an invoice, a packing list and shipping papers. The buyer's country may ask for more.","ज़्यादातर निर्यातकों को सरकार की DGFT वेबसाइट dgft.gov.in से आयातक-निर्यातक कोड (IEC) चाहिए। आवेदन शुल्क लगभग ₹500 है। साथ में विदेशी भुगतान ले सकने वाला बैंक खाता, बिल, पैकिंग सूची और भेजने के काग़ज़ भी चाहिए। ख़रीदार का देश और भी माँग सकता है।"],
-   "ex":{"food":["Because {p} is food, also ask APEDA or the Spices Board which registration covers it, and check the ingredient, testing and label rules of the buyer's country.","{p} खाने की चीज़ है, इसलिए APEDA या मसाला बोर्ड से भी पूछें कि किस पंजीकरण की ज़रूरत है, और ख़रीदार के देश के सामग्री, जाँच और लेबल के नियम देखें।"],
-    "textile":["For {p}, ask the export promotion council for handlooms, handicrafts or garments which one covers your work, and check the buyer's rules on fibre labels and dyes.","{p} के लिए हथकरघा, हस्तशिल्प या परिधान की निर्यात संवर्धन परिषद से पूछें कि आपका काम किसमें आता है, और ख़रीदार के रेशे के लेबल और रंगों के नियम देखें।"]}},
-  {"h":["Count the full cost before you quote","दाम बताने से पहले पूरी लागत गिनें"],
-   "text":["Add stronger packing, transport, insurance, bank charges and samples to your making cost. Agree in writing who pays for shipping and duty. Ask for part payment before you make the goods, and use your bank's advice on safe payment.","बनाने की लागत में मज़बूत पैकिंग, भाड़ा, बीमा, बैंक शुल्क और नमूने जोड़ें। लिखकर तय करें कि भाड़ा और शुल्क कौन देगा। सामान बनाने से पहले कुछ भुगतान माँगें, और सुरक्षित भुगतान के लिए अपने बैंक से सलाह लें।"],
-   "ex":["Suppose one {unit} costs {cost} to make, {pack} to pack for export and {freight} to ship. Your full cost is {landed}, before any duty. A price of {price}, which works at home, may not be enough abroad.","मान लें एक {unit} बनाने में {cost}, निर्यात की पैकिंग में {pack} और भेजने में {freight} लगते हैं। शुल्क से पहले पूरी लागत {landed} है। अपने देश में चलने वाला {price} का दाम विदेश के लिए कम पड़ सकता है।"]}],
- "do":["Choose one country. Find one product there that is like {p}, its price, and one rule you would have to meet.","एक देश चुनें। वहाँ {p} जैसी एक चीज़, उसका दाम और एक ऐसा नियम पता करें जो आपको पूरा करना होगा।"],
- "questions":[
-  {"s":2,"q":["One {unit} costs {cost} to make, {pack} to pack for export and {freight} to ship. What is your full cost before duty?","एक {unit} बनाने में {cost}, निर्यात की पैकिंग में {pack} और भेजने में {freight} लगते हैं। शुल्क से पहले पूरी लागत कितनी है?"],
-   "o":[["{landed}"],["{cost}"],["{cost_pack}"],["{landed_price}"]],
-   "why":["{cost} plus {pack} plus {freight} is {landed}. Your export price must be above this.","{cost}, {pack} और {freight} जोड़ने पर {landed}। निर्यात का दाम इससे ऊपर होना चाहिए।"]},
-  {"s":0,"q":["What is the best way to start exporting?","निर्यात शुरू करने का सबसे अच्छा तरीक़ा क्या है?"],
-   "o":[["One country, one buyer and samples first","एक देश, एक ख़रीदार और पहले नमूने"],["Many countries at the same time","एक साथ कई देश"],["Send a full container and look for buyers later","पूरा कंटेनर भेजें, ख़रीदार बाद में ढूँढें"]],
-   "why":["Rules and tastes differ by country. Learning one well costs far less.","हर देश के नियम और पसंद अलग हैं। एक को ठीक से जानना कहीं सस्ता पड़ता है।"]},
-  {"s":1,"q":["Which code do most Indian exporters need before they ship?","भेजने से पहले ज़्यादातर भारतीय निर्यातकों को कौन सा कोड चाहिए?"],
-   "o":[["The Importer Exporter Code (IEC)","आयातक-निर्यातक कोड (IEC)"],["A PIN code only","सिर्फ़ पिन कोड"],["A shop's discount code","दुकान का छूट कोड"]],
-   "why":["You apply for the IEC on dgft.gov.in.","IEC के लिए dgft.gov.in पर आवेदन करते हैं।"]},
-  {"s":2,"q":["A new buyer abroad wants a large order and will pay after delivery. What is the safest answer?","विदेश का नया ख़रीदार बड़ा ऑर्डर चाहता है और डिलीवरी के बाद पैसे देगा। सबसे सुरक्षित जवाब क्या है?"],
-   "o":[["Ask for part payment first and talk to your bank","पहले कुछ भुगतान माँगें और अपने बैंक से बात करें"],["Accept at once, big orders are rare","तुरंत मान लें, बड़े ऑर्डर कम मिलते हैं"],["Borrow to make it and hope they pay","उधार लेकर बनाएँ और भुगतान की उम्मीद करें"]],
-   "why":["It is hard to recover money from another country. Your bank can explain safer ways to be paid.","दूसरे देश से पैसा वसूलना मुश्किल होता है। बैंक भुगतान के सुरक्षित तरीक़े बता सकता है।"]}]}
+ {
+  "id": "l3-expand",
+  "title": ["Plan your expansion", "विस्तार की योजना"],
+  "goal": ["Grow in steps you can afford, with a team and quality that hold up.", "ऐसे क़दमों में बढ़ें जो आप उठा सकें, और टीम व गुणवत्ता को मज़बूत रखें।"],
+  "outcomes": [["Test whether growth will pay back, and when", "देखना कि विस्तार का पैसा कब और कैसे वसूल होगा"], ["Plan roles, delegation and performance", "भूमिकाएँ, ज़िम्मेदारी और काम की समीक्षा तय करना"], ["Prepare for the main risks of growing", "विस्तार के मुख्य जोखिमों की तैयारी करना"]],
+  "sections": [
+   {
+    "h": ["Is the business ready to grow?", "क्या कारोबार बढ़ने के लिए तैयार है?"],
+    "text": ["Growth makes strong things stronger and weak things worse. Before expanding, check three things: customers want more than you can make, each sale earns a clear margin, and your records are up to date.", "विस्तार मज़बूत चीज़ों को और मज़बूत और कमज़ोर चीज़ों को और कमज़ोर करता है। बढ़ने से पहले तीन बातें देखें: ग्राहक आपकी क्षमता से ज़्यादा माँग रहे हैं, हर बिक्री पर साफ़ मार्जिन है, और हिसाब पूरा है।"],
+    "ex": ["You keep {margin} on each {unit} of {p}. Write down how many orders you had to refuse last month. If the answer is none, find more customers first.", "आप हर {unit} {p} पर {margin} बचाती हैं। लिखें कि पिछले महीने कितने ऑर्डर मना करने पड़े। अगर एक भी नहीं, तो पहले और ग्राहक ढूँढें।"]
+   },
+   {
+    "h": ["Grow one step at a time", "एक-एक क़दम बढ़ें"],
+    "text": ["Choose one step: a second worker, a machine, a new place or a new product. Work out what it adds to your costs every month and how many extra sales pay for it. Decide in advance what result would make you stop.", "एक क़दम चुनें: दूसरा मददगार, मशीन, नई जगह या नया उत्पाद। हिसाब लगाएँ कि इससे हर महीने कितना ख़र्च बढ़ेगा और कितनी अतिरिक्त बिक्री से वह निकलेगा। पहले से तय करें कि कौन सा नतीजा आने पर आप रुकेंगी।"],
+    "ex": ["If a bigger workspace adds {fixed} a month, it needs {be_n} extra {units} of {p} a month to pay for itself, because you keep {margin} on each.", "बड़ी जगह से महीने का ख़र्च {fixed} बढ़े, तो उसे निकालने के लिए महीने में {be_n} अतिरिक्त {units} {p} बेचने होंगे, क्योंकि हर एक पर {margin} बचते हैं।"]
+   },
+   {
+    "h": ["Build a team that keeps your quality", "ऐसी टीम बनाएँ जो गुणवत्ता बनाए रखे"],
+    "text": ["You cannot check everything yourself for ever. Write down each task, train one person at a time, and agree on pay and hours clearly. Let people own a task, and check results at fixed points and not all day.", "आप हमेशा सब कुछ ख़ुद नहीं जाँच सकतीं। हर काम लिखें, एक-एक व्यक्ति को सिखाएँ, और वेतन व समय साफ़ तय करें। लोगों को काम की ज़िम्मेदारी दें, और दिन भर नज़र रखने के बजाय तय समय पर नतीजे जाँचें।"],
+    "ex": ["Teach your team the final check for {p}: {check}. When someone else can pass this check without you, you have time to work on your dream: {dream}.", "अपनी टीम को {p} की अंतिम जाँच सिखाएँ: {check}। जब कोई और आपके बिना यह जाँच कर सके, तो आपको अपने सपने पर काम करने का समय मिलता है: {dream}।"]
+   },
+   {
+    "h": ["Calculate the payback", "वसूली का समय निकालें"],
+    "text": ["Before buying a machine or taking a new space, calculate the payback period: the cost divided by the extra earnings it brings each week or month. Shorter is safer. Then test a worse case: what if you sell only half the extra amount? If the answer still makes sense, go ahead. If not, rent, share or outsource first.", "मशीन ख़रीदने या नई जगह लेने से पहले वसूली का समय निकालें: ख़र्च भाग उससे हर हफ़्ते या महीने होने वाली अतिरिक्त कमाई। समय जितना कम, उतना सुरक्षित। फिर बुरी स्थिति देखें: अतिरिक्त बिक्री आधी ही हो तो? तब भी ठीक लगे तो आगे बढ़ें। नहीं, तो पहले किराए पर लें, साझा करें या बाहर से काम करवाएँ।"],
+    "ex": ["A tool costs {mach} and lets you sell {left} more {units} of {p} a week. That earns {mach_gain} extra a week, so it pays for itself in {mach_weeks} weeks. If only half sell, it takes {mach_weeks2} weeks.", "एक औज़ार {mach} का है और उससे हफ़्ते में {left} ज़्यादा {units} {p} बिक सकते हैं। इससे हफ़्ते में {mach_gain} की अतिरिक्त कमाई होती है, यानी {mach_weeks} हफ़्ते में पैसा वसूल। आधे ही बिकें तो {mach_weeks2} हफ़्ते लगेंगे।"]
+   },
+   {
+    "h": ["Manage the risks of growth", "विस्तार के जोखिम सँभालें"],
+    "text": ["Keep a simple risk list. For each risk write how likely it is, how badly it would hurt and what you will do now. Common ones are depending on one big buyer, losing a key worker, running out of cash and falling quality. A useful warning sign: if one customer brings more than about a third of your income, make finding others a priority.", "जोखिमों की सरल सूची रखें। हर जोखिम के लिए लिखें: कितनी संभावना है, कितना नुक़सान होगा और आप अभी क्या करेंगी। आम जोखिम हैं: एक ही बड़े ख़रीदार पर निर्भरता, ज़रूरी कर्मचारी का जाना, नक़दी ख़त्म होना और गुणवत्ता गिरना। एक काम का संकेत: अगर एक ग्राहक से लगभग एक-तिहाई से ज़्यादा आमदनी आती है, तो दूसरे ग्राहक ढूँढना ज़रूरी काम बना लें।"],
+    "ex": ["Suppose one buyer takes most of your {p}. If they stop, you still have to pay for {materials}. Add a second buyer, such as {partner}, before you expand for the first one.", "मान लें एक ही ख़रीदार ज़्यादातर {p} लेता है। वह रुक जाए, तब भी इनका ख़र्च आपको देना होगा: {materials}। उसके लिए विस्तार करने से पहले दूसरा ख़रीदार जोड़ें, जैसे: {partner}।"]
+   }
+  ],
+  "tool": {
+   "title": ["Your investment check", "आपकी निवेश जाँच"],
+   "rows": [
+    [["Investment (example)", "निवेश (उदाहरण)"], ["{mach}", "{mach}"]],
+    [["Extra sales a week", "हफ़्ते की अतिरिक्त बिक्री"], ["{left} {units}", "{left} {units}"]],
+    [["Extra earnings a week", "हफ़्ते की अतिरिक्त कमाई"], ["{mach_gain}", "{mach_gain}"]],
+    [["Payback", "वसूली का समय"], ["{mach_weeks} weeks", "{mach_weeks} हफ़्ते"]],
+    [["Payback if half sell", "आधी बिक्री पर वसूली"], ["{mach_weeks2} weeks", "{mach_weeks2} हफ़्ते"]],
+    [["Stop if", "कब रुकें"], ["Extra sales stay below half for two months", "दो महीने तक अतिरिक्त बिक्री आधी से कम रहे"]]
+   ]
+  },
+  "terms": [
+   [["Payback period", "वसूली का समय"], ["Time until extra earnings cover the investment", "जितने समय में अतिरिक्त कमाई से निवेश निकल आए"]],
+   [["Scalability", "स्केलेबिलिटी"], ["How easily you can grow without costs growing as fast", "ख़र्च उतनी तेज़ी से बढ़े बिना कारोबार कितना बढ़ सकता है"]],
+   [["Delegation", "काम सौंपना"], ["Giving someone a task and the authority to do it", "किसी को काम और उसे करने का अधिकार देना"]],
+   [["Concentration risk", "एक पर निर्भरता का जोखिम"], ["Danger from relying on one buyer or supplier", "एक ही ख़रीदार या सप्लायर पर टिके रहने का ख़तरा"]]
+  ],
+  "do": ["Choose one growth step. Write its monthly cost, the extra sales it needs, and the date when you will review it.", "विस्तार का एक क़दम चुनें। उसका महीने का ख़र्च, ज़रूरी अतिरिक्त बिक्री और समीक्षा की तारीख़ लिखें।"],
+  "questions": [
+   {
+    "s": 1,
+    "q": ["A bigger workspace adds {fixed} a month. You keep {margin} on each {unit} of {p}. How many extra sales a month pay for it?", "बड़ी जगह से महीने का ख़र्च {fixed} बढ़ता है। हर {unit} {p} पर {margin} बचते हैं। महीने में कितनी अतिरिक्त बिक्री से यह निकलेगा?"],
+    "o": [["{be_n}"], ["{be_half}"], ["{be_double}"], ["1"]],
+    "why": ["{fixed} divided by {margin} is {be_n}. Plan for more than that, so growth also earns.", "{fixed} को {margin} से भाग देने पर {be_n}। इससे ज़्यादा की योजना रखें, ताकि विस्तार से कमाई भी हो।"]
+   },
+   {
+    "s": 0,
+    "q": ["Which is the best sign that it is time to make more {p}?", "ज़्यादा {p} बनाने का सही समय आ गया है, इसका सबसे अच्छा संकेत क्या है?"],
+    "o": [["You refuse good orders month after month", "हर महीने अच्छे ऑर्डर मना करने पड़ते हैं"], ["A neighbour bought a new machine", "पड़ोसी ने नई मशीन ली"], ["You had one very good day", "एक दिन बहुत अच्छा गया"]],
+    "why": ["Steady demand you cannot meet is real evidence. One good day is not.", "लगातार माँग जिसे आप पूरा न कर पाएँ, असली सबूत है। एक अच्छा दिन नहीं।"]
+   },
+   {
+    "s": 2,
+    "q": ["A new helper's {p} is not as good as yours. What works best?", "नई मददगार का बनाया {p} आपके जैसा अच्छा नहीं है। सबसे अच्छा तरीक़ा क्या है?"],
+    "o": [["Show the written method and check at fixed points", "लिखा हुआ तरीक़ा दिखाएँ और तय समय पर जाँचें"], ["Do everything yourself again", "फिर से सब ख़ुद करने लगें"], ["Sell it anyway and hope", "वैसे ही बेच दें और उम्मीद करें"]],
+    "why": ["Training and checks let you grow without losing quality.", "सिखाने और जाँचने से गुणवत्ता खोए बिना कारोबार बढ़ता है।"]
+   },
+   {
+    "s": 1,
+    "q": ["Why decide in advance when you would stop an expansion step?", "पहले से क्यों तय करें कि विस्तार का क़दम कब रोकना है?"],
+    "o": [["So a small loss does not become a big one", "ताकि छोटा नुक़सान बड़ा न बने"], ["Because expansion always fails", "क्योंकि विस्तार हमेशा नाकाम होता है"], ["So you never have to look at the numbers", "ताकि आँकड़े कभी न देखने पड़ें"]],
+    "why": ["It is easier to judge clearly before money and pride are involved.", "पैसा और मान लगने से पहले साफ़ फ़ैसला करना आसान होता है।"]
+   },
+   {
+    "s": 3,
+    "q": ["A tool costs {mach} and brings {mach_gain} extra a week. How many weeks until it pays for itself?", "एक औज़ार {mach} का है और हफ़्ते में {mach_gain} की अतिरिक्त कमाई देता है। कितने हफ़्ते में पैसा वसूल होगा?"],
+    "o": [["{mach_weeks}"], ["{mach_weeks2}"], ["10"]],
+    "why": ["{mach} divided by {mach_gain} is {mach_weeks}.", "{mach} को {mach_gain} से भाग देने पर {mach_weeks}।"]
+   },
+   {
+    "s": 4,
+    "q": ["One buyer brings 70% of your income from {p}. What is the wisest priority?", "एक ख़रीदार से {p} की 70% आमदनी आती है। सबसे समझदारी का काम क्या है?"],
+    "o": [["Win other buyers while this one is still happy", "जब तक यह ख़ुश है, तभी दूसरे ख़रीदार जोड़ें"], ["Borrow to serve only this buyer", "सिर्फ़ इसी के लिए उधार लेकर काम बढ़ाएँ"], ["Stop selling to them at once", "इसे तुरंत बेचना बंद कर दें"]],
+    "why": ["Keep the good customer, but do not let one decision outside your control end your business.", "अच्छा ग्राहक बनाए रखें, पर कारोबार को किसी एक के फ़ैसले पर न छोड़ें।"]
+   }
+  ]
+ },
+ {
+  "id": "l3-funding",
+  "title": ["Raise money safely", "सुरक्षित तरीक़े से पैसे जुटाएँ"],
+  "goal": ["Decide how much you need, compare sources, and borrow only what the business can repay.", "तय करें कि कितना चाहिए, स्रोतों की तुलना करें, और उतना ही उधार लें जितना कारोबार चुका सके।"],
+  "outcomes": [["Compare debt, equity and grants", "लोन, हिस्सेदारी और अनुदान की तुलना करना"], ["Work out the true cost of a loan", "लोन का असली ख़र्च निकालना"], ["Prepare a file that a lender can trust", "ऐसी फ़ाइल बनाना जिस पर बैंक भरोसा करे"]],
+  "facts": ["Scheme details checked in December 2026. Confirm current limits and terms with a bank before you apply.", "योजना की जानकारी दिसंबर 2026 में जाँची गई। आवेदन से पहले बैंक से मौजूदा सीमा और शर्तें पूछ लें।"],
+  "sections": [
+   {
+    "h": ["Know exactly what the money is for", "जानें कि पैसा किसलिए चाहिए"],
+    "text": ["Write what you will buy, what it costs and how it will bring in more. Borrowing for something that earns is different from borrowing to cover a loss. Start with the smallest amount that does the job.", "लिखें कि क्या ख़रीदेंगी, कितने का है और उससे कमाई कैसे बढ़ेगी। कमाई बढ़ाने वाली चीज़ के लिए उधार और घाटा भरने के लिए उधार अलग बातें हैं। उतनी ही रक़म लें जितने में काम हो जाए।"],
+    "ex": ["For {p}, a clear request sounds like: \"I need {big_cost} for the materials and other costs of {big_n} {units}, which I will sell for {big_income}.\"", "{p} के लिए साफ़ माँग ऐसी होती है: \"मुझे {big_n} {units} की सामग्री और दूसरे ख़र्च के लिए {big_cost} चाहिए, जिन्हें मैं {big_income} में बेचूँगी।\""]
+   },
+   {
+    "h": ["Where money can come from", "पैसा कहाँ से आ सकता है"],
+    "text": ["Compare your own savings, customer advances, a self-help group and a bank. Under the government's Mudra scheme, banks give small business loans: Shishu up to ₹50,000, Kishor up to ₹5 lakh and Tarun up to ₹10 lakh. Tarun Plus, up to ₹20 lakh, is for people who have repaid a Tarun loan. Compare the total you will repay, not only the monthly amount.", "अपनी बचत, ग्राहकों का एडवांस, स्वयं सहायता समूह और बैंक की तुलना करें। सरकार की मुद्रा योजना में बैंक छोटे कारोबार को लोन देते हैं: शिशु ₹50,000 तक, किशोर ₹5 लाख तक और तरुण ₹10 लाख तक। तरुण प्लस, ₹20 लाख तक, उनके लिए है जो तरुण लोन चुका चुके हैं। सिर्फ़ महीने की क़िस्त नहीं, कुल चुकाई जाने वाली रक़म देखें।"],
+    "ex": ["To make {big_n} {units} of {p} you need {big_cost}. First ask the buyer for an advance. Borrow only what is still missing.", "{big_n} {units} {p} बनाने के लिए {big_cost} चाहिए। पहले ख़रीदार से एडवांस माँगें। जो कम पड़े, बस उतना ही उधार लें।"]
+   },
+   {
+    "h": ["Can the business repay?", "क्या कारोबार चुका पाएगा?"],
+    "text": ["Compare the monthly payment with what you earn in a normal month, after your own pay and fixed costs. Leave room for a bad month. Be wary of anyone who asks for a fee before giving a loan, or who hurries you to sign.", "महीने की क़िस्त की तुलना आम महीने की कमाई से करें, अपनी तनख़्वाह और तय ख़र्च निकालने के बाद। ख़राब महीने के लिए गुंजाइश रखें। लोन से पहले शुल्क माँगने वाले या जल्दी दस्तख़त कराने वाले से सावधान रहें।"],
+    "ex": ["Selling {n} {units} of {p} a week earns about {month_earned} in four weeks, before fixed costs. A payment of {emi} a month would leave {month_left}. Ask whether that still covers everything else in a slow month.", "हफ़्ते में {n} {units} {p} बेचने से चार हफ़्तों में लगभग {month_earned} की कमाई होती है, तय ख़र्च निकालने से पहले। महीने की {emi} क़िस्त के बाद {month_left} बचेंगे। सोचें कि धीमे महीने में भी बाकी सब ख़र्च इससे निकलेगा या नहीं।"]
+   },
+   {
+    "h": ["Debt, equity or grant?", "लोन, हिस्सेदारी या अनुदान?"],
+    "text": ["With a loan (debt) you keep full ownership but must repay on time whether sales are good or bad. With an investor (equity) there is no monthly payment, but you share ownership and decisions for good. A grant does not have to be repaid, but it has conditions, takes time and may arrive after you have spent. Match the money to its use: short loans for stock, longer ones for equipment.", "लोन में मालिकाना हक़ पूरा आपका रहता है, पर बिक्री अच्छी हो या बुरी, समय पर चुकाना होता है। निवेशक (हिस्सेदारी) के साथ महीने की क़िस्त नहीं होती, पर मालिकाना हक़ और फ़ैसले हमेशा के लिए बँट जाते हैं। अनुदान लौटाना नहीं होता, पर शर्तें होती हैं, समय लगता है और पैसा ख़र्च के बाद भी आ सकता है। पैसे को काम से मिलाएँ: स्टॉक के लिए छोटी अवधि का लोन, उपकरण के लिए लंबी अवधि का।"],
+    "ex": ["To make {big_n} {units} of {p} for a confirmed order you need {big_cost} for a few weeks: a short loan or an advance fits. For a workspace that serves you for years, a longer loan fits better.", "पक्के ऑर्डर के {big_n} {units} {p} बनाने के लिए कुछ हफ़्तों के लिए {big_cost} चाहिए: एडवांस या छोटी अवधि का लोन ठीक है। सालों काम आने वाली जगह के लिए लंबी अवधि का लोन बेहतर है।"]
+   },
+   {
+    "h": ["Build a file a lender trusts", "ऐसी फ़ाइल बनाएँ जिस पर बैंक भरोसा करे"],
+    "text": ["A lender asks three things: what is the money for, will the business earn enough to repay, and does this person keep promises? Answer with papers: a one-page plan, six months of accounts, bank statements, your Udyam certificate, confirmed orders and quotes for what you will buy. Your credit score also matters, so repay even small loans on time and check your report for mistakes.", "बैंक तीन बातें पूछता है: पैसा किसलिए है, क्या कारोबार चुकाने लायक़ कमाएगा, और क्या यह व्यक्ति वादा निभाता है? जवाब काग़ज़ों से दें: एक पन्ने की योजना, छह महीने का हिसाब, बैंक स्टेटमेंट, उद्यम प्रमाणपत्र, पक्के ऑर्डर और जो ख़रीदना है उसके कोटेशन। क्रेडिट स्कोर भी मायने रखता है, इसलिए छोटे लोन भी समय पर चुकाएँ और अपनी रिपोर्ट में ग़लतियाँ देखें।"],
+    "ex": ["Your summary for the bank: \"I sell about {n} {units} of {p} a week and earn {month_earned} in four weeks before fixed costs. I need {loan} and can repay {emi} a month.\"", "बैंक के लिए आपका सार: \"मैं हफ़्ते में लगभग {n} {units} {p} बेचती हूँ और चार हफ़्ते में तय ख़र्च से पहले {month_earned} कमाती हूँ। मुझे {loan} चाहिए और मैं महीने के {emi} चुका सकती हूँ।\""]
+   }
+  ],
+  "tool": {
+   "title": ["Your loan affordability check", "लोन चुकाने की क्षमता की जाँच"],
+   "rows": [
+    [["Loan (example)", "लोन (उदाहरण)"], ["{loan}", "{loan}"]],
+    [["Monthly payment", "महीने की क़िस्त"], ["{emi} for 12 months", "{emi}, 12 महीने तक"]],
+    [["Total repaid", "कुल चुकाया"], ["{emi12}", "{emi12}"]],
+    [["Cost of borrowing", "उधार का ख़र्च"], ["{interest}", "{interest}"]],
+    [["Earned in four weeks, before fixed costs", "तय ख़र्च से पहले चार हफ़्ते की कमाई"], ["{month_earned}", "{month_earned}"]],
+    [["Left after the payment", "क़िस्त के बाद बचत"], ["{month_left}", "{month_left}"]]
+   ]
+  },
+  "terms": [
+   [["Principal", "मूलधन"], ["The amount you borrow", "जितना पैसा आप उधार लेती हैं"]],
+   [["Equity", "हिस्सेदारी"], ["A share of ownership given in return for money", "पैसे के बदले मालिकाना हक़ का हिस्सा"]],
+   [["Collateral", "गिरवी"], ["Property a lender can take if you do not repay", "वह संपत्ति जिसे न चुकाने पर बैंक ले सकता है"]],
+   [["Credit score", "क्रेडिट स्कोर"], ["A number showing how reliably you have repaid", "एक अंक जो बताता है कि आपने कितने भरोसे से क़र्ज़ चुकाया है"]]
+  ],
+  "do": ["Write a one-page request: what you need, what it costs, how it earns, and how you will repay.", "एक पन्ने की माँग लिखें: क्या चाहिए, कितने का है, उससे कमाई कैसे होगी, और कैसे चुकाएँगी।"],
+  "questions": [
+   {
+    "s": 2,
+    "q": ["{p} earns {month_earned} in a normal month, before fixed costs. A loan payment is {emi}. What is left for everything else?", "आम महीने में {p} से तय ख़र्च से पहले {month_earned} की कमाई होती है। लोन की क़िस्त {emi} है। बाकी सब के लिए कितना बचेगा?"],
+    "o": [["{month_left}"], ["{month_earned}"], ["{emi}"], ["{month_plus_emi}"]],
+    "why": ["{month_earned} minus {emi} is {month_left}. Your pay, fixed costs and slow months must fit in that.", "{month_earned} में से {emi} घटाने पर {month_left}। आपकी तनख़्वाह, तय ख़र्च और धीमे महीने इसी में आने चाहिए।"]
+   },
+   {
+    "s": 0,
+    "q": ["Which is the strongest reason to borrow for {p}?", "{p} के लिए उधार लेने की सबसे मज़बूत वजह कौन सी है?"],
+    "o": [["Confirmed orders you cannot yet afford to make", "पक्के ऑर्डर, जिन्हें बनाने का पैसा अभी नहीं है"], ["A bank called and offered it", "बैंक का फ़ोन आया और उन्होंने देने को कहा"], ["To cover losses without knowing the cause", "वजह जाने बिना घाटा भरने के लिए"]],
+    "why": ["Confirmed orders bring in the money that repays the loan.", "पक्के ऑर्डर से वही पैसा आता है जिससे लोन चुकता है।"]
+   },
+   {
+    "s": 1,
+    "q": ["You compare two loans. What should you look at first?", "आप दो लोन की तुलना कर रही हैं। सबसे पहले क्या देखें?"],
+    "o": [["The total you will repay, with all fees", "सभी शुल्क सहित कुल कितना चुकाना है"], ["Only the monthly amount", "सिर्फ़ महीने की क़िस्त"], ["Which office is prettier", "किसका दफ़्तर ज़्यादा सुंदर है"]],
+    "why": ["A small monthly amount over a long time can cost much more.", "लंबे समय की छोटी क़िस्त कुल मिलाकर बहुत महँगी पड़ सकती है।"]
+   },
+   {
+    "s": 2,
+    "q": ["Someone promises a quick loan if you pay a fee first today. What do you do?", "कोई कहता है कि आज पहले शुल्क दो तो तुरंत लोन मिल जाएगा। क्या करेंगी?"],
+    "o": [["Refuse, and check with a bank yourself", "मना करें और ख़ुद बैंक से पता करें"], ["Pay, so you do not miss it", "पैसे दे दें, ताकि मौक़ा न छूटे"], ["Give them your bank PIN", "उन्हें अपना बैंक PIN दे दें"]],
+    "why": ["A fee before the loan, with pressure to hurry, is a common trick. Never share a PIN or OTP.", "जल्दी का दबाव डालकर पहले शुल्क माँगना आम ठगी है। PIN या OTP कभी न दें।"]
+   },
+   {
+    "s": 4,
+    "q": ["You borrow {loan} and repay {emi} a month for 12 months, {emi12} in all. What did borrowing cost you?", "आप {loan} उधार लेती हैं और 12 महीने तक {emi} देती हैं, कुल {emi12}। उधार का ख़र्च कितना हुआ?"],
+    "o": [["{interest}"], ["{emi12}"], ["{emi}"], ["{loan}"]],
+    "why": ["{emi12} minus {loan} is {interest}.", "{emi12} में से {loan} घटाने पर {interest}।"]
+   },
+   {
+    "s": 3,
+    "q": ["You need money for six weeks to fill a confirmed order for {p}. Which source fits best?", "{p} के पक्के ऑर्डर के लिए छह हफ़्ते तक पैसा चाहिए। कौन सा स्रोत सबसे सही है?"],
+    "o": [["A customer advance or a short loan", "ग्राहक का एडवांस या छोटी अवधि का लोन"], ["Selling part of your business", "कारोबार का हिस्सा बेचना"], ["A ten-year loan", "दस साल का लोन"]],
+    "why": ["A short need should have a short, small commitment. Ownership, once sold, is hard to get back.", "छोटी ज़रूरत के लिए छोटी ज़िम्मेदारी ठीक है। बेचा हुआ हिस्सा वापस पाना मुश्किल है।"]
+   }
+  ]
+ },
+ {
+  "id": "l3-supply",
+  "title": ["Suppliers and partners", "सप्लायर और साझेदार"],
+  "goal": ["Get steady materials and choose partners who help you reach more customers.", "सामग्री की आपूर्ति स्थिर रखें और ऐसे साझेदार चुनें जो ज़्यादा ग्राहकों तक पहुँचाएँ।"],
+  "outcomes": [["Score suppliers on more than price", "सप्लायर को दाम के अलावा भी अंक देना"], ["Set reorder points and safety stock", "दोबारा मँगाने का स्तर और सुरक्षित स्टॉक तय करना"], ["Write a partnership agreement that prevents disputes", "ऐसा साझेदारी समझौता लिखना जो झगड़े रोके"]],
+  "sections": [
+   {
+    "h": ["Do not depend on one supplier", "एक ही सप्लायर पर निर्भर न रहें"],
+    "text": ["List every material and who supplies it. For the most important ones, find a second supplier and test a small order. Compare quality and delivery on time as well as price.", "हर सामग्री और उसके सप्लायर की सूची बनाएँ। सबसे ज़रूरी चीज़ों के लिए दूसरा सप्लायर ढूँढें और छोटा ऑर्डर देकर परखें। दाम के साथ गुणवत्ता और समय पर डिलीवरी भी देखें।"],
+    "ex": ["For {p}, look at each of these: {materials}. Mark the one that would stop your work if it did not arrive, and find a second source for it first.", "{p} के लिए इनमें से हर एक को देखें: {materials}। जिसके न आने से काम रुक जाए, उस पर निशान लगाएँ और पहले उसी का दूसरा स्रोत ढूँढें।"]
+   },
+   {
+    "h": ["Buying together and in larger amounts", "मिलकर और ज़्यादा मात्रा में ख़रीदना"],
+    "text": ["Larger orders often cost less for each item, but only help if you will use the material before it spoils or goes out of fashion. Buying with other women gives you the lower price without filling your own store.", "ज़्यादा मात्रा में लेने पर हर चीज़ अक्सर सस्ती पड़ती है, पर फ़ायदा तभी है जब सामग्री ख़राब होने या चलन से बाहर होने से पहले इस्तेमाल हो जाए। दूसरी महिलाओं के साथ मिलकर ख़रीदने से अपना गोदाम भरे बिना कम दाम मिलता है।"],
+    "ex": ["If buying together lowers the cost of one {unit} of {p} by {rise}, you save {bulk_save} on {big_n} {units}.", "मिलकर ख़रीदने से एक {unit} {p} की लागत {rise} घटे, तो {big_n} {units} पर {bulk_save} बचते हैं।"]
+   },
+   {
+    "h": ["Choose partners with clear terms", "साफ़ शर्तों पर साझेदार चुनें"],
+    "text": ["A good partner brings something you lack: customers, space, transport or skill. Before you begin, write who does what, who pays for what, how money is shared and how either side can leave. Start with a short trial.", "अच्छा साझेदार वह लाता है जो आपके पास नहीं है: ग्राहक, जगह, परिवहन या हुनर। शुरू करने से पहले लिखें कि कौन क्या करेगा, कौन क्या ख़र्च देगा, पैसा कैसे बँटेगा और कोई अलग कैसे हो सकता है। छोटी परख से शुरू करें।"],
+    "ex": ["A useful partner for {p} could be: {partner}. Offer a one-month trial of {wh_n} {units} a week at {wh} each, then look at the results together.", "{p} के लिए काम का साझेदार हो सकता है: {partner}। एक महीने की परख का प्रस्ताव दें: हफ़्ते में {wh_n} {units}, हर एक {wh} में। फिर साथ बैठकर नतीजे देखें।"]
+   },
+   {
+    "h": ["Score suppliers and share plans", "सप्लायर को अंक दें और योजना बताएँ"],
+    "text": ["Every three months, score each main supplier from 1 to 5 on quality, delivery on time, price, flexibility and how they handle problems. Show them the result and agree on one improvement. Good suppliers become better when they know your plans, so share your expected orders. Judge the total cost: cheap material that arrives late or must be rejected is not cheap.", "हर तीन महीने में हर मुख्य सप्लायर को 1 से 5 अंक दें: गुणवत्ता, समय पर डिलीवरी, दाम, लचीलापन और परेशानी सुलझाना। उन्हें नतीजा दिखाएँ और एक सुधार तय करें। अच्छे सप्लायर आपकी योजना जानकर और अच्छा काम करते हैं, इसलिए आने वाले ऑर्डर बताएँ। कुल लागत देखें: देर से आने वाली या लौटानी पड़े ऐसी सस्ती सामग्री सस्ती नहीं होती।"],
+    "ex": ["A cheaper supplier saves {rise} on each {unit} of {p}. But if 1 in 10 is spoiled by poor material, you lose {fail_cost} on a batch of {n}. Compare that with the {rise_n} you save.", "एक सस्ता सप्लायर हर {unit} {p} पर {rise} बचाता है। पर ख़राब सामग्री से 10 में से 1 बिगड़े, तो {n} की खेप पर {fail_cost} का नुक़सान है। इसे बचत {rise_n} से मिलाएँ।"]
+   },
+   {
+    "h": ["Set a reorder point", "दोबारा मँगाने का स्तर तय करें"],
+    "text": ["The reorder point tells you when to order again: what you use during the delivery time, plus a safety stock for surprises. Work it out for each main material. More safety stock protects you from delays but ties up cash, so keep more only for materials that are hard to replace.", "दोबारा मँगाने का स्तर बताता है कि ऑर्डर कब देना है: डिलीवरी के समय में जितना लगेगा, और अचानक की ज़रूरत के लिए सुरक्षित स्टॉक। हर मुख्य सामग्री के लिए निकालें। ज़्यादा सुरक्षित स्टॉक देरी से बचाता है पर पैसा फँसाता है, इसलिए ज़्यादा स्टॉक सिर्फ़ उन्हीं चीज़ों का रखें जो आसानी से नहीं मिलतीं।"],
+    "ex": ["You make {n} {units} of {p} a week and delivery takes two weeks. Order again when you have materials left for {rop} {units}: {n2} for the wait and {left} for safety.", "आप हफ़्ते में {n} {units} {p} बनाती हैं और डिलीवरी में दो हफ़्ते लगते हैं। जब {rop} {units} की सामग्री बचे तब ऑर्डर दें: {n2} इंतज़ार के लिए और {left} सुरक्षा के लिए।"]
+   }
+  ],
+  "tool": {
+   "title": ["Your supply plan", "आपकी आपूर्ति योजना"],
+   "rows": [
+    [["Main materials", "मुख्य सामग्री"], ["{materials}", "{materials}"]],
+    [["Used in two weeks of waiting", "दो हफ़्ते के इंतज़ार में लगेगी"], ["Materials for {n2} {units}", "{n2} {units} की सामग्री"]],
+    [["Safety stock", "सुरक्षित स्टॉक"], ["Materials for {left} {units}", "{left} {units} की सामग्री"]],
+    [["Order again at", "दोबारा कब मँगाएँ"], ["Materials for {rop} {units}", "{rop} {units} की सामग्री बचने पर"]],
+    [["Partner to approach", "किससे साझेदारी करें"], ["{partner}", "{partner}"]],
+    [["Trial terms", "परख की शर्तें"], ["{wh_n} {units} a week at {wh}, for one month", "हफ़्ते में {wh_n} {units}, {wh} पर, एक महीने तक"]]
+   ]
+  },
+  "terms": [
+   [["Lead time", "लीड टाइम"], ["The time between ordering and receiving", "ऑर्डर देने और सामान आने के बीच का समय"]],
+   [["Safety stock", "सुरक्षित स्टॉक"], ["Extra stock kept for delays or sudden demand", "देरी या अचानक माँग के लिए अतिरिक्त स्टॉक"]],
+   [["Reorder point", "दोबारा मँगाने का स्तर"], ["The stock level at which you order again", "स्टॉक का वह स्तर जिस पर फिर ऑर्डर देना है"]],
+   [["Memorandum of understanding (MoU)", "समझौता ज्ञापन (MoU)"], ["A written note of what partners have agreed", "साझेदारों के बीच तय बातों का लिखित दस्तावेज़"]]
+  ],
+  "do": ["Find one second supplier for your most important material and ask for a price and delivery time.", "अपनी सबसे ज़रूरी सामग्री का एक दूसरा सप्लायर ढूँढें और दाम व डिलीवरी का समय पूछें।"],
+  "questions": [
+   {
+    "s": 1,
+    "q": ["Buying together saves {rise} on each {unit} of {p}. What do you save on {big_n} {units}?", "मिलकर ख़रीदने से हर {unit} {p} पर {rise} बचते हैं। {big_n} {units} पर कितने बचेंगे?"],
+    "o": [["{bulk_save}"], ["{rise}"], ["{big_cost}"], ["{bulk_save2}"]],
+    "why": ["{big_n} times {rise} is {bulk_save}.", "{big_n} गुणा {rise} बराबर {bulk_save}।"]
+   },
+   {
+    "s": 0,
+    "q": ["Your only supplier for {p} is late and a big order is due. What would have helped most?", "{p} का आपका इकलौता सप्लायर देर कर रहा है और बड़ा ऑर्डर देना है। पहले से क्या किया होता तो सबसे ज़्यादा मदद मिलती?"],
+    "o": [["A second supplier you had already tested", "पहले से परखा हुआ दूसरा सप्लायर"], ["A cheaper supplier you had never tried", "सस्ता सप्लायर जिसे कभी आज़माया नहीं"], ["Promising faster delivery to the customer", "ग्राहक से और जल्दी देने का वादा"]],
+    "why": ["A tested backup keeps your promise to the customer.", "परखा हुआ विकल्प ग्राहक से किया वादा बचाता है।"]
+   },
+   {
+    "s": 1,
+    "q": ["A seller offers a big discount if you buy ten times your usual materials. When is it a good deal?", "एक विक्रेता आम से दस गुना सामग्री लेने पर बड़ी छूट देता है। यह सौदा कब अच्छा है?"],
+    "o": [["When you will use it all in time and can spare the cash", "जब सब समय पर इस्तेमाल हो जाए और उतना पैसा ख़ाली हो"], ["Always, a discount is a discount", "हमेशा, छूट तो छूट है"], ["When you must borrow to buy it", "जब इसके लिए उधार लेना पड़े"]],
+    "why": ["Material that spoils or sits for months costs more than the discount saves.", "ख़राब होने या महीनों पड़ी रहने वाली सामग्री छूट से ज़्यादा महँगी पड़ती है।"]
+   },
+   {
+    "s": 2,
+    "q": ["A partner wants to sell {p} with you. What should happen first?", "एक साझेदार आपके साथ {p} बेचना चाहता है। पहले क्या होना चाहिए?"],
+    "o": [["Write clear terms and run a short trial", "साफ़ शर्तें लिखें और छोटी परख करें"], ["Give them all your stock today", "आज ही सारा स्टॉक दे दें"], ["Agree by phone and write nothing", "फ़ोन पर हाँ कहें और कुछ न लिखें"]],
+    "why": ["A trial limits the risk, and written terms protect both sides.", "परख से जोखिम घटता है, और लिखी शर्तें दोनों को बचाती हैं।"]
+   },
+   {
+    "s": 4,
+    "q": ["You make {n} {units} of {p} a week, delivery takes two weeks, and you keep safety stock for {left}. At what level do you order again?", "आप हफ़्ते में {n} {units} {p} बनाती हैं, डिलीवरी में दो हफ़्ते लगते हैं और {left} का सुरक्षित स्टॉक रखती हैं। किस स्तर पर दोबारा ऑर्डर देंगी?"],
+    "o": [["{rop}"], ["{n2}"], ["{left}"], ["{n_up}"]],
+    "why": ["Two weeks use {n2}, plus {left} for safety, makes {rop}.", "दो हफ़्ते में {n2} लगेंगे, और सुरक्षा के {left} जोड़कर {rop}।"]
+   },
+   {
+    "s": 3,
+    "q": ["Which supplier is the best choice for your main material?", "अपनी मुख्य सामग्री के लिए कौन सा सप्लायर सबसे अच्छा है?"],
+    "o": [["Fair price, steady quality and always on time", "ठीक दाम, एक जैसी गुणवत्ता और हमेशा समय पर"], ["Lowest price, but often late", "सबसे कम दाम, पर अक्सर देर से"], ["Highest price, with no reason given", "सबसे ऊँचा दाम, बिना कोई वजह बताए"]],
+    "why": ["Late or poor material costs you orders. Judge the total cost, not only the price.", "देर से आई या ख़राब सामग्री से ऑर्डर जाते हैं। सिर्फ़ दाम नहीं, कुल लागत देखें।"]
+   }
+  ]
+ },
+ {
+  "id": "l3-export",
+  "title": ["Sell abroad", "विदेश में बेचें"],
+  "goal": ["Know the steps, papers and full costs before you accept an order from another country.", "दूसरे देश का ऑर्डर लेने से पहले क़दम, काग़ज़ और पूरी लागत जानें।"],
+  "outcomes": [["Choose an export market and find its rules", "निर्यात बाज़ार चुनना और उसके नियम जानना"], ["Quote a complete export price", "निर्यात का पूरा दाम बताना"], ["Reduce payment and delivery risk", "भुगतान और डिलीवरी का जोखिम घटाना"]],
+  "facts": ["Export rules checked in December 2026 and they change often. Confirm with DGFT or an export adviser before you ship.", "निर्यात के नियम दिसंबर 2026 में जाँचे गए और अक्सर बदलते हैं। भेजने से पहले DGFT या निर्यात सलाहकार से पुष्टि करें।"],
+  "sections": [
+   {
+    "h": ["Choose one country and one buyer", "एक देश और एक ख़रीदार चुनें"],
+    "text": ["Do not try to sell to the whole world. Pick one country where people already buy something similar, learn its rules and tastes, and start with samples. Fairs, export councils and Indian shops abroad are good places to meet buyers.", "पूरी दुनिया को एक साथ बेचने की कोशिश न करें। ऐसा एक देश चुनें जहाँ लोग पहले से मिलती-जुलती चीज़ ख़रीदते हैं, उसके नियम और पसंद जानें, और नमूनों से शुरू करें। मेले, निर्यात परिषदें और विदेश में भारतीय दुकानें ख़रीदारों से मिलने की अच्छी जगहें हैं।"],
+    "ex": ["What you could offer abroad: {e}. Your story for the buyer: {story}.", "विदेश में आप यह दे सकती हैं: {e}। ख़रीदार के लिए आपकी कहानी: {story}।"]
+   },
+   {
+    "h": ["Papers you need", "ज़रूरी काग़ज़"],
+    "text": ["Most exporters need an Importer Exporter Code (IEC) from the government's DGFT website, dgft.gov.in. The application fee is about ₹500. You will also need a bank account that can receive foreign payments, an invoice, a packing list and shipping papers. The buyer's country may ask for more.", "ज़्यादातर निर्यातकों को सरकार की DGFT वेबसाइट dgft.gov.in से आयातक-निर्यातक कोड (IEC) चाहिए। आवेदन शुल्क लगभग ₹500 है। साथ में विदेशी भुगतान ले सकने वाला बैंक खाता, बिल, पैकिंग सूची और भेजने के काग़ज़ भी चाहिए। ख़रीदार का देश और भी माँग सकता है।"],
+    "ex": {
+     "food": ["Because {p} is food, also ask APEDA or the Spices Board which registration covers it, and check the ingredient, testing and label rules of the buyer's country.", "{p} खाने की चीज़ है, इसलिए APEDA या मसाला बोर्ड से भी पूछें कि किस पंजीकरण की ज़रूरत है, और ख़रीदार के देश के सामग्री, जाँच और लेबल के नियम देखें।"],
+     "textile": ["For {p}, ask the export promotion council for handlooms, handicrafts or garments which one covers your work, and check the buyer's rules on fibre labels and dyes.", "{p} के लिए हथकरघा, हस्तशिल्प या परिधान की निर्यात संवर्धन परिषद से पूछें कि आपका काम किसमें आता है, और ख़रीदार के रेशे के लेबल और रंगों के नियम देखें।"]
+    }
+   },
+   {
+    "h": ["Count the full cost before you quote", "दाम बताने से पहले पूरी लागत गिनें"],
+    "text": ["Add stronger packing, transport, insurance, bank charges and samples to your making cost. Agree in writing who pays for shipping and duty. Ask for part payment before you make the goods, and use your bank's advice on safe payment.", "बनाने की लागत में मज़बूत पैकिंग, भाड़ा, बीमा, बैंक शुल्क और नमूने जोड़ें। लिखकर तय करें कि भाड़ा और शुल्क कौन देगा। सामान बनाने से पहले कुछ भुगतान माँगें, और सुरक्षित भुगतान के लिए अपने बैंक से सलाह लें।"],
+    "ex": ["Suppose one {unit} costs {cost} to make, {pack} to pack for export and {freight} to ship. Your full cost is {landed}, before any duty. A price of {price}, which works at home, may not be enough abroad.", "मान लें एक {unit} बनाने में {cost}, निर्यात की पैकिंग में {pack} और भेजने में {freight} लगते हैं। शुल्क से पहले पूरी लागत {landed} है। अपने देश में चलने वाला {price} का दाम विदेश के लिए कम पड़ सकता है।"]
+   },
+   {
+    "h": ["Learn the language of trade: HS codes and Incoterms", "व्यापार की भाषा सीखें: HS कोड और इनकोटर्म्स"],
+    "text": ["Every product has an HS code, a number customs offices use to decide duty and rules. Find yours first, because every other answer depends on it. Incoterms are standard three-letter terms that say who pays for transport and who carries the risk. Under FOB, your duty ends when goods are loaded on the ship. Under CIF, you also pay for freight and insurance to the buyer's port. Always write the term and the place in your quote.", "हर उत्पाद का एक HS कोड होता है, जिससे सीमा शुल्क विभाग शुल्क और नियम तय करता है। पहले अपना कोड पता करें, क्योंकि बाकी सारे जवाब उसी पर टिके हैं। इनकोटर्म्स तीन अक्षरों वाली मानक शर्तें हैं जो बताती हैं कि भाड़ा कौन देगा और जोखिम किसका होगा। FOB में सामान जहाज़ पर चढ़ने तक आपकी ज़िम्मेदारी है। CIF में ख़रीदार के बंदरगाह तक का भाड़ा और बीमा भी आप देती हैं। कोटेशन में शर्त और जगह हमेशा लिखें।"],
+    "ex": ["For your export product ({e}), ask a customs agent for the HS code before you quote. If you include shipping of {freight} a {unit}, say so clearly. If the buyer pays it, your price can be lower.", "अपने निर्यात उत्पाद ({e}) का दाम बताने से पहले कस्टम एजेंट से HS कोड पूछें। एक {unit} पर {freight} का भाड़ा शामिल हो, तो साफ़ लिखें। ख़रीदार भाड़ा दे, तो आपका दाम कम हो सकता है।"]
+   },
+   {
+    "h": ["Protect your payment and your price", "अपना भुगतान और दाम सुरक्षित करें"],
+    "text": ["Payment methods differ in who carries the risk. Advance payment is safest for you. A letter of credit means a bank promises to pay if your papers are exactly right. Payment after delivery is the riskiest with a new buyer. Export credit insurance, for example from ECGC, can cover non-payment. Exchange rates also move, so keep your quote valid for a short time and leave room in the price.", "भुगतान के तरीक़ों में फ़र्क़ यह है कि जोखिम कौन उठाता है। एडवांस आपके लिए सबसे सुरक्षित है। लेटर ऑफ़ क्रेडिट में बैंक वादा करता है कि काग़ज़ बिल्कुल सही होने पर पैसे देगा। नए ख़रीदार के साथ डिलीवरी के बाद भुगतान सबसे जोखिम भरा है। निर्यात ऋण बीमा, जैसे ECGC का, भुगतान न मिलने पर मदद कर सकता है। मुद्रा की दर भी बदलती है, इसलिए कोटेशन कम समय के लिए मान्य रखें और दाम में गुंजाइश रखें।"],
+    "ex": ["Your full cost for one {unit} is {landed}. At an export price of {exp_price} you keep {exp_margin}. If the exchange rate or freight takes away more than that, the order loses money.", "एक {unit} की आपकी पूरी लागत {landed} है। {exp_price} के निर्यात दाम पर {exp_margin} बचते हैं। मुद्रा दर या भाड़े में इससे ज़्यादा का फ़र्क़ आया, तो ऑर्डर में नुक़सान होगा।"]
+   }
+  ],
+  "tool": {
+   "title": ["Your export price sheet", "आपकी निर्यात दाम शीट"],
+   "rows": [
+    [["Cost to make", "बनाने की लागत"], ["{cost}", "{cost}"]],
+    [["Export packing", "निर्यात पैकिंग"], ["{pack}", "{pack}"]],
+    [["Freight and insurance (example)", "भाड़ा और बीमा (उदाहरण)"], ["{freight}", "{freight}"]],
+    [["Full cost before duty", "शुल्क से पहले पूरी लागत"], ["{landed}", "{landed}"]],
+    [["Quoted price (example)", "बताया गया दाम (उदाहरण)"], ["{exp_price}", "{exp_price}"]],
+    [["You keep", "आपकी बचत"], ["{exp_margin}", "{exp_margin}"]]
+   ]
+  },
+  "terms": [
+   [["HS code", "HS कोड"], ["The number customs offices use to identify a product", "वह नंबर जिससे सीमा शुल्क विभाग उत्पाद पहचानता है"]],
+   [["Incoterms", "इनकोटर्म्स"], ["Standard terms for who pays and who carries the risk", "भाड़ा और जोखिम किसका, यह बताने वाली मानक शर्तें"]],
+   [["Letter of credit", "लेटर ऑफ़ क्रेडिट"], ["A bank's promise to pay when the papers are correct", "काग़ज़ सही होने पर भुगतान का बैंक का वादा"]],
+   [["Landed cost", "पूरी पहुँच लागत"], ["The full cost of getting goods to the buyer", "सामान ख़रीदार तक पहुँचाने की पूरी लागत"]]
+  ],
+  "do": ["Choose one country. Find one product there that is like {p}, its price, and one rule you would have to meet.", "एक देश चुनें। वहाँ {p} जैसी एक चीज़, उसका दाम और एक ऐसा नियम पता करें जो आपको पूरा करना होगा।"],
+  "questions": [
+   {
+    "s": 2,
+    "q": ["One {unit} costs {cost} to make, {pack} to pack for export and {freight} to ship. What is your full cost before duty?", "एक {unit} बनाने में {cost}, निर्यात की पैकिंग में {pack} और भेजने में {freight} लगते हैं। शुल्क से पहले पूरी लागत कितनी है?"],
+    "o": [["{landed}"], ["{cost}"], ["{cost_pack}"], ["{landed_price}"]],
+    "why": ["{cost} plus {pack} plus {freight} is {landed}. Your export price must be above this.", "{cost}, {pack} और {freight} जोड़ने पर {landed}। निर्यात का दाम इससे ऊपर होना चाहिए।"]
+   },
+   {
+    "s": 0,
+    "q": ["What is the best way to start exporting?", "निर्यात शुरू करने का सबसे अच्छा तरीक़ा क्या है?"],
+    "o": [["One country, one buyer and samples first", "एक देश, एक ख़रीदार और पहले नमूने"], ["Many countries at the same time", "एक साथ कई देश"], ["Send a full container and look for buyers later", "पूरा कंटेनर भेजें, ख़रीदार बाद में ढूँढें"]],
+    "why": ["Rules and tastes differ by country. Learning one well costs far less.", "हर देश के नियम और पसंद अलग हैं। एक को ठीक से जानना कहीं सस्ता पड़ता है।"]
+   },
+   {
+    "s": 1,
+    "q": ["Which code do most Indian exporters need before they ship?", "भेजने से पहले ज़्यादातर भारतीय निर्यातकों को कौन सा कोड चाहिए?"],
+    "o": [["The Importer Exporter Code (IEC)", "आयातक-निर्यातक कोड (IEC)"], ["A PIN code only", "सिर्फ़ पिन कोड"], ["A shop's discount code", "दुकान का छूट कोड"]],
+    "why": ["You apply for the IEC on dgft.gov.in.", "IEC के लिए dgft.gov.in पर आवेदन करते हैं।"]
+   },
+   {
+    "s": 2,
+    "q": ["A new buyer abroad wants a large order and will pay after delivery. What is the safest answer?", "विदेश का नया ख़रीदार बड़ा ऑर्डर चाहता है और डिलीवरी के बाद पैसे देगा। सबसे सुरक्षित जवाब क्या है?"],
+    "o": [["Ask for part payment first and talk to your bank", "पहले कुछ भुगतान माँगें और अपने बैंक से बात करें"], ["Accept at once, big orders are rare", "तुरंत मान लें, बड़े ऑर्डर कम मिलते हैं"], ["Borrow to make it and hope they pay", "उधार लेकर बनाएँ और भुगतान की उम्मीद करें"]],
+    "why": ["It is hard to recover money from another country. Your bank can explain safer ways to be paid.", "दूसरे देश से पैसा वसूलना मुश्किल होता है। बैंक भुगतान के सुरक्षित तरीक़े बता सकता है।"]
+   },
+   {
+    "s": 3,
+    "q": ["A buyer asks for a CIF price to their port. What must your price include?", "ख़रीदार अपने बंदरगाह तक का CIF दाम माँगता है। दाम में क्या शामिल होना चाहिए?"],
+    "o": [["The goods, freight and insurance", "सामान, भाड़ा और बीमा"], ["Only the goods", "सिर्फ़ सामान"], ["Only the packing", "सिर्फ़ पैकिंग"]],
+    "why": ["CIF stands for cost, insurance and freight.", "CIF यानी लागत, बीमा और भाड़ा।"]
+   },
+   {
+    "s": 4,
+    "q": ["One {unit} costs {landed} in full and you quote {exp_price}. What do you keep?", "एक {unit} की पूरी लागत {landed} है और आप {exp_price} दाम बताती हैं। कितना बचेगा?"],
+    "o": [["{exp_margin}"], ["{exp_price}"], ["{margin_home}"], ["{landed}"]],
+    "why": ["{exp_price} minus {landed} is {exp_margin}, before any duty or change in the exchange rate.", "{exp_price} में से {landed} घटाने पर {exp_margin}, शुल्क या मुद्रा दर के बदलाव से पहले।"]
+   }
+  ]
+ }
 ]

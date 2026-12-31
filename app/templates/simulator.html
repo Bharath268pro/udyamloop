@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block html_lang %}{{ lang }}{% endblock %}
+{% block title %}{{ t.simulator }} · UdyamiSaathi{% endblock %}
+{% block content %}
+<h1>{{ t.simulator }}</h1>
+  <section class="card sim" style="margin:0" id="simulator"><p>{{ t.sim_lead.format(p=profile.product) }}</p>
+    {% set step = 1 if sim.price >= 20 else "0.5" %}
+    <div id="sim" hidden>
+      <label for="sim-price">{{ t.sim_price }}<output id="sim-price-out"></output></label><input id="sim-price" type="range" min="1" max="{{ (sim.price * 2)|round(0, "ceil")|int }}" step="{{ step }}" value="{{ sim.price }}">
+      <label for="sim-cost">{{ t.sim_cost }}<output id="sim-cost-out"></output></label><input id="sim-cost" type="range" min="1" max="{{ (sim.price * 2)|round(0, "ceil")|int }}" step="{{ step }}" value="{{ sim.cost }}">
+      <label for="sim-sales">{{ t.sim_sales }}<output id="sim-sales-out"></output></label><input id="sim-sales" type="range" min="0" max="{{ [sim.weekly * 3, 10]|max }}" step="1" value="{{ sim.weekly }}">
+      <div class="reply lavender" style="margin-top:1rem"><span>{{ t.sim_result }}</span><output class="big" id="sim-total" for="sim-price sim-cost sim-sales"></output></div>
+      <p class="reply peach" id="sim-loss" hidden>{{ t.sim_loss }}</p>
+    </div>
+    <p class="note" style="margin:0">{{ t.sim_note }}</p></section>
+<a class="button" href="/learn">{{ t.back_course }}</a>
+{% endblock %}

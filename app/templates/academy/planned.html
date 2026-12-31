@@ -1,0 +1,8 @@
+{% extends "academy/_base.html" %}
+{% block title %}Module {{ plan.n }}: {{ plan.title }}{% endblock %}
+{% block body %}
+<h1>{{ plan.title }}</h1><p class="sample">This module is in preparation. Here is what it will cover.</p><p>{{ plan.focus }}</p>
+<section class="card"><h2>What it will teach</h2><ul>{% for x in plan.teaches %}<li>{{ x }}</li>{% endfor %}</ul><p><strong>Frameworks:</strong> {{ plan.frameworks | join(", ") }}</p><p style="margin:0"><strong>Programme outcomes:</strong></p><ul>{% for x in plan.plo %}<li>{{ outcomes["PLO%d" % x][2] }}</li>{% endfor %}</ul></section>
+<section class="card"><h2>What you will do</h2><p><strong>Simulation:</strong> {{ plan.sim }}</p><p><strong>Assignments:</strong> {{ plan.assignments | join(", ") }}</p><p><strong>You will produce:</strong> {{ plan.output }}</p><p style="margin:0"><strong>You need first:</strong> {{ plan.needs }}</p></section>
+<a class="button" href="/academy">Back to the Academy</a>
+{% endblock %}

@@ -216,8 +216,8 @@ def test_full_loop_through_pages(client, engine):
 
 def test_settings_from_environment():
     s = load_settings({"DATABASE_URL": "sqlite:///x.db", "UDYAMLOOP_SECURE_COOKIES": "1"})
-    assert s == Settings(database_url="sqlite:///x.db", secure_cookies=True)
-    assert load_settings({}) == Settings()
+    assert s == Settings(database_url="sqlite:///x.db", secure_cookies=True, live_market=True)
+    assert load_settings({}) == Settings(live_market=True)
     with pytest.raises(ValueError):
         load_settings({"UDYAMLOOP_SECURE_COOKIES": "maybe"})
 

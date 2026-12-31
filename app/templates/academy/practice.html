@@ -1,0 +1,7 @@
+{% extends "academy/_base.html" %}
+{% block title %}Practice · Module {{ plan.n }}{% endblock %}
+{% macro task(x) %}<article class="card"><h3>{{ x.title }}</h3><p>{{ x.objective }}</p><p><strong>You need:</strong> {{ x.materials }}</p><ol>{% for s in x.steps %}<li>{{ s }}</li>{% endfor %}</ol><table class="sheet"><tr><th scope="row">You will have</th><td>{{ x.output }}</td></tr><tr><th scope="row">How it is judged</th><td>{{ x.criteria }}</td></tr><tr><th scope="row">Avoid</th><td>{{ x.mistakes }}</td></tr></table></article>{% endmacro %}
+{% block body %}<h1>Practice</h1><div data-study>
+<h2>Short exercises</h2>{% for x in m.exercises %}{{ task(x) }}{% endfor %}<h2 class="wide">Assignments</h2>{% for x in m.assignments %}{{ task(x) }}{% endfor %}
+<h2 class="wide">Frameworks explained</h2>{% for f in m.frameworks %}<article class="card"><h3>{{ f.name }}</h3><p>{{ f.purpose }}</p><ul>{% for x in f.parts %}<li>{{ x }}</li>{% endfor %}</ul><p><strong>How to use it:</strong> {{ f.apply }}</p><p class="example"><strong>Example (hypothetical)</strong> {{ f.example }}</p><p><strong>Limits:</strong> {{ f.limits }}</p><p style="margin:0"><strong>Try it:</strong> {{ f.exercise }}</p>{% if f.source %}<p class="note" style="margin:.6rem 0 0">Source: <a href="{{ f.source[1] }}" target="_blank" rel="noopener noreferrer">{{ f.source[0] }}</a></p>{% endif %}</article>{% endfor %}</div>
+<a class="button" href="/academy/{{ plan.n }}">Back to the module</a>{% endblock %}

@@ -13,6 +13,7 @@ To add a sector, add it with its kinds to ``sectors.json`` and to the sector-key
 from __future__ import annotations
 
 import json
+import math
 import random
 from dataclasses import asdict, dataclass
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal, InvalidOperation
@@ -25,6 +26,7 @@ from app.learning import COURSE_DIR, text_in
 from app.records import BusinessProfile, paise_to_rupees, rupees_to_paise
 
 MAX_PRODUCT, MAX_VISION = 40, 300
+PAYBACK_WEEKS = 20  # in the example investment
 MAX_MONEY, MAX_WEEKLY = Decimal("1000000"), 100000
 
 
@@ -188,6 +190,11 @@ def slots(p: BusinessProfile, language: str) -> dict[str, str]:
     emi = _round(month / 4, month)
     pack, freight, online = _round(cost * Decimal("0.15"), cost), _round(price * Decimal("0.4"), price), _round(price / 5, price)
     landed = cost + pack + freight
+    disc = max(_round(margin / 4, margin), Decimal("0.01"))
+    disc_n = math.ceil(earned / (margin - disc)) if margin > disc else n * 2
+    failed, slow = max(1, math.ceil(n / 10)), max(1, n * 7 // 10)
+    gain = left * margin  # what selling the extra quantity would earn in a week
+    loan, export_price = _round(emi * 12 / Decimal("1.1"), month), _round(landed * Decimal("1.25"), landed)
     money = {
         "price": price, "cost": cost, "margin": margin, "price_plus_cost": price + cost,
         "income": income, "spent": spent, "earned": earned, "spent2": spent * 2,
@@ -200,15 +207,24 @@ def slots(p: BusinessProfile, language: str) -> dict[str, str]:
         "online": online, "online_cost": cost + online,
         "month_earned": month, "emi": emi, "month_left": month - emi, "month_plus_emi": month + emi,
         "pack": pack, "freight": freight, "landed": landed, "cost_pack": cost + pack, "landed_price": landed + price,
+        "disc": disc, "disc_price": price - disc, "disc_margin": margin - disc, "fail_cost": failed * cost,
+        "earn_slow": margin * slow, "earn_up": margin * (n + left), "month_income": income * 4, "month_spent": spent * 4,
+        "cac": margin / 2, "mix_earned": earned + (shop - cost) * n, "rise_n": rise * n,
+        "mach": gain * PAYBACK_WEEKS, "mach_gain": gain, "loan": loan, "emi12": emi * 12, "interest": emi * 12 - loan,
+        "exp_price": export_price, "exp_margin": export_price - landed, "margin_home": margin,
         "own_price": paise_to_rupees(p.price_paise or 0), "own_cost": paise_to_rupees(p.cost_paise or 0),
     }
     counts = {"n": n, "left": left, "n_up": n + left, "n_total": n * 2 + left, "wh_n": n, "big_n": big_n,
               "be_n": be_n, "be_half": be_n // 2, "be_double": be_n * 2,
+              "reach": n * 10, "reach_half": n * 5, "disc_n": disc_n, "fail_n": failed, "n_slow": slow, "n2": n * 2,
+              "rop": n * 2 + left, "target_n": be_n + n, "ad_new": ad_n * 2, "mach_weeks": PAYBACK_WEEKS,
+              "mach_weeks2": PAYBACK_WEEKS * 2,
               "ad_n": ad_n, "ad_half": ad_n // 2, "ad_double": ad_n * 2}
     words = {k: text_in(kind[k], language)
              for k in ("materials", "variant", "buyers", "market", "story", "check", "partner")}
     return {
         **{k: rupees(v) for k, v in money.items()}, **{k: str(v) for k, v in counts.items()}, **words,
+        "margin_pct": f"{100 * margin / price:.0f}%",
         "p": p.product, "e": text_in(kind["export"], language) if kind["export"] else p.product,
         "unit": unit[2] if language == "hi" else unit[0], "units": unit[2] if language == "hi" else unit[1],
         "dream": text_in(s["dreams"][p.dream], language),
@@ -239,6 +255,10 @@ def lesson(module: Mapping[str, Any], p: BusinessProfile, language: str) -> dict
         "facts": text_in(module["facts"], language) if "facts" in module else None,
         "sections": [{"heading": text_in(s["h"], language), "text": text_in(s["text"], language),
                       "example": own(s["ex"])} for s in module["sections"]],
+        "outcomes": [text_in(o, language) for o in module["outcomes"]],
+        "tool": {"title": text_in(module["tool"]["title"], language),
+                 "rows": [(own(label), own(value)) for label, value in module["tool"]["rows"]]},
+        "terms": [(text_in(term, language), text_in(meaning, language)) for term, meaning in module["terms"]],
         "task": own(module["do"]),
     }
 

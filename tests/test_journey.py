@@ -50,7 +50,7 @@ def test_new_owner_is_sent_to_the_test_before_the_dashboard(client):
 
 
 @pytest.mark.parametrize("language", ["en", "hi"])
-@pytest.mark.parametrize("path", ["/", "/learn", "/library", "/calendar", "/progress", "/settings", "/level", "/today",
+@pytest.mark.parametrize("path", ["/", "/learn", "/library", "/calendar", "/progress", "/settings", "/simulator", "/level", "/today",
                                   "/products", "/skills", "/business", "/learn/l1-idea", "/learn/l1-idea/test"])
 def test_every_page_loads_with_navigation_and_escaped_name(learner, path, language):
     learner.post("/language", data={"language": language})
@@ -81,7 +81,7 @@ def test_minutes_are_counted_at_most_once_a_minute(learner):
         assert not journey.add_minute(s, owner, TODAY, now + timedelta(seconds=20))
         assert journey.add_minute(s, owner, TODAY, now + timedelta(seconds=60))
     assert rows(learner, StudyDay)[0].minutes == 2
-    assert "2 min" in learner.get("/").text
+    assert "2 min" in learner.get("/progress").text
 
 
 def test_minute_endpoint_needs_sign_in(client):
@@ -133,7 +133,7 @@ def test_calendar_moves_between_months_and_survives_bad_input(learner):
 
 
 def test_library_search_and_sector_links(learner):
-    assert "Price and what each sale earns" in learner.get("/library?q=PRICE").text
+    assert "Five Steps for Setting a Price" in learner.get("/library?q=PRICE").text
     r = learner.get("/library", params={"q": "<b>zzz"})
     assert "Nothing found" in r.text and "<b>zzz" not in r.text
     assert "foscos.fssai.gov.in" in learner.get("/library").text
@@ -160,7 +160,7 @@ def test_test_results_appear_on_the_progress_page(learner):
     page = learner.get("/learn/l1-idea/test").text
     attempt = re.search(r"/test/(\d+)", page).group(1)
     learner.post(f"/learn/l1-idea/test/{attempt}", data={})
-    assert "0 of 4 right" in learner.get("/progress").text
+    assert "0 of 6 right" in learner.get("/progress").text
 
 
 def test_library_and_challenge_files_have_known_icons():
@@ -168,3 +168,9 @@ def test_library_and_challenge_files_have_known_icons():
     names = {x["icon"] for f in ("library.json", "challenges.json")
              for x in json.loads((learning.COURSE_DIR / f).read_text(encoding="utf-8"))} | set(journey.MODULE_ICONS.values())
     assert all(f'"{n}":' in ui for n in names)
+
+
+def test_long_parts_have_their_own_pages(learner):
+    page = learner.get("/").text
+    assert "Your business mentor" in page and "Weekly earnings" not in page and 'href="/simulator"' in page
+    assert "Weekly earnings" in learner.get("/simulator").text

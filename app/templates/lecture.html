@@ -5,18 +5,23 @@
 <p class="muted" style="margin:0">{{ level_title }}</p>
 <h1 style="margin-top:0">{{ module.title }}</h1>
 <p>{{ module.goal }}</p>
+<section class="tile lavender" style="margin-bottom:1rem"><h2>{{ t.outcomes }}</h2><ul class="ticks">{% for o in module.outcomes %}<li>{{ ui.icon("check") }}{{ o }}</li>{% endfor %}</ul></section>
 {% if figures != "own" %}<p class="sample">{{ t["fig_" ~ figures] }} <a href="/business">{{ t.add_numbers }}</a></p>{% endif %}
 <button type="button" id="speak" data-lang="{{ 'hi-IN' if lang == 'hi' else 'en-IN' }}" data-start="{{ t.read_aloud }}" data-stop="{{ t.stop_reading }}" hidden>{{ t.read_aloud }}</button>
 <div id="lecture" class="lecture" style="margin-top:1.5rem">
   {% for s in module.sections %}
-  <section><h2>{{ s.heading }}</h2>
+  <section><h2><span class="num">{{ loop.index }}</span>{{ s.heading }}</h2>
   <p>{{ s.text }}</p>
   <div class="example {{ ["", "b", "c"][loop.index0 % 3] }}"><strong>{{ t.example_for.format(p=profile.product) }}</strong><p>{{ s.example }}</p></div></section>
   {% endfor %}
 </div>
 {% if by_model %}<p class="note">{{ t.by_model }}</p>{% endif %}
 {% if recorded %}<section class="card"><h2>{{ t.recorded }}</h2><p lang="en" style="margin:0">{{ recorded }}</p></section>{% endif %}
+<section class="card"><p class="muted" style="margin:0">{{ t.tool_label }}</p><h2>{{ module.tool.title }}</h2>
+  <table class="sheet">{% for label, value in module.tool.rows %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}</table></section>
+<section class="card"><h2>{{ t.key_terms }}</h2><dl class="terms">{% for term, meaning in module.terms %}<dt>{{ term }}</dt><dd>{{ meaning }}</dd>{% endfor %}</dl></section>
 <section class="tile yellow" id="task" style="margin-bottom:1rem"><h2>{{ t.your_task }}</h2><p style="margin:0">{{ module.task }}</p></section>
+{% if extra %}<section style="margin:1.5rem 0"><h2>{{ t.learn_more }}</h2><div class="shelf one">{% for r in extra %}{{ ui.resource(r, t, false) }}{% endfor %}</div></section>{% endif %}
 {% if module.facts %}<p class="note">{{ module.facts }}</p>{% endif %}
 <form method="post" action="/learn/{{ module.id }}/read">
   <button class="primary">{% if status == "passed" %}{{ t.retake_test }}{% else %}{{ t.start_test }}{% endif %}</button>

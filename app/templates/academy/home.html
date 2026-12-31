@@ -1,0 +1,9 @@
+{% extends "academy/_base.html" %}
+{% block title %}The Entrepreneurship Academy · UdyamiSaathi{% endblock %}
+{% block main_class %}{% endblock %}{% block crumbs %}{% endblock %}
+{% block body %}
+<section class="tile pink split banner" style="max-width:none;margin:0 0 20px"><div><h1 style="margin-bottom:.4rem">{{ p.name }}</h1><p>{{ p.motto }}</p><p>15 modules, 3 levels, {{ p.weeks }} weeks at about 7 hours a week.</p><a class="button primary" href="/academy/1">Go to Module 1{{ ui.icon("arrow") }}</a><p style="margin:.8rem 0 0"><a href="/academy/programme">See the full programme plan</a></p></div>{{ art.shop() }}</section>
+{% if lang != "en" %}<p class="sample" lang="hi">अकादमी अभी अंग्रेज़ी में है। समीक्षा के बाद इसका हिन्दी अनुवाद होगा। आपका मौजूदा कोर्स हिन्दी में उपलब्ध है।</p>{% endif %}
+<div class="three">{% for lv in p.levels %}<section class="card" style="padding:12px"><div class="tile stage {{ ["lavender", "peach", "mint"][loop.index0] }}"><div><span class="tag">Level {{ lv.level }} · {{ lv.stage }}</span><h2 style="margin:2px 0 6px">{{ lv.title }}</h2><p>{{ lv.objective }}</p></div>{{ art.stage(lv.level) }}</div>
+<ul class="plain" style="padding:4px 10px;margin:0">{% for m in p.modules if m.level == lv.level %}<li style="display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center"><span class="disc {{ ["lavender", "peach", "mint"][lv.level - 1] }}"><b>{{ m.n }}</b></span><div><a href="/academy/{{ m.n }}" style="font-weight:700">{{ m.title }}</a><br>{% if m.n in open %}<span class="badge good">{% if open[m.n].done %}complete{% else %}open, {{ open[m.n].percent }}% done{% endif %}</span>{% else %}<span class="badge">in preparation</span>{% endif %}</div></li>{% endfor %}</ul></section>{% endfor %}</div>
+{% endblock %}

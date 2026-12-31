@@ -2,14 +2,28 @@
 {% block html_lang %}{{ lang }}{% endblock %}
 {% block title %}{{ t.nav_library }} · UdyamiSaathi{% endblock %}
 {% block main_class %}{% endblock %}
+{% macro on(d) %}{{ d.day }} {{ months[d.month - 1] }}{% endmacro %}
 {% block content %}
 <h1 style="margin-bottom:.2rem">{{ t.nav_library }}</h1><p class="muted">{{ t.library_lead }}</p>
-<div class="finder" style="margin-bottom:1.2rem"><form action="/library" role="search">{{ ui.icon("search") }}<label class="sr" for="q">{{ t.search }}</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="{{ t.search }}" maxlength="60"></form>{% if q %}<a class="pill" href="/library">{{ t.clear_search }}</a>{% endif %}</div>
-{% if not topics and not links %}<p class="sample">{{ t.nothing_found.format(q=q) }}</p>{% endif %}
-{% if topics %}<h2>{{ t.library_topics }}</h2><div class="three">
-  {% for m in topics %}<article class="tile {{ ["lavender", "peach", "mint"][m.level - 1] }} lift"><h3 class="title-icon"><span class="disc" style="background:#fff">{{ ui.icon(m.icon) }}</span>{{ m.title }}</h3><p style="margin:.6rem 0">{{ m.goal }}</p>
-    <ul style="margin:0 0 .8rem;padding-left:1.2rem">{% for p in m.parts %}<li>{{ p }}</li>{% endfor %}</ul>
-    {% if m.locked %}<span class="note title-icon">{{ ui.icon("lock") }}{{ t.opens_later }}</span>{% else %}<a class="button small" href="/learn/{{ m.id }}">{{ t.open_lesson }}</a>{% endif %}</article>{% endfor %}</div>{% endif %}
+{% if market %}
+<section class="market" id="market">
+  <h2 class="title-icon">{{ ui.icon("chart") }}{{ t.market_title }}</h2>
+  {% if market.lines %}
+  <p class="note">{{ t.market_day.format(day=on(market.day)) }}</p>
+  <div class="goods">{% for x in market.lines %}<div class="ware"><strong>{{ x.name }}</strong><b>{{ rupees(x.per_kg) }}</b> <span class="note">{{ t.per_kg }}</span>
+    <span class="move {{ "hot" if x.notable }}">{% if x.change is none %}{{ t.m_new }}{% elif x.change == 0 %}{{ t.m_same }}{% elif x.change > 0 %}{{ ui.icon("up") }}{{ t.m_up.format(n=x.change) }}{% else %}{{ ui.icon("down") }}{{ t.m_down.format(n=-x.change) }}{% endif %}</span></div>{% endfor %}</div>
+  <p class="bubble" style="margin:1rem 0 .7rem">{% if market.notable %}{{ (t.advice_up if market.notable.change > 0 else t.advice_down).format(name=market.notable.name, n=market.notable.change | abs, p=profile.product) }}{% else %}{{ t.advice_calm }}{% endif %}</p>
+  {% else %}<p>{{ t.market_none }}</p>{% endif %}
+  {% if market.dollar %}<p><strong>{{ t.dollar }}: {{ rupees(market.dollar.rate) }}</strong> <span class="note">({{ on(market.dollar.day) }})</span><br>{% set c = market.dollar.change %}{{ (t.dollar_same if c is none or c | abs < 0.3 else t.dollar_up if c > 0 else t.dollar_down).format(n=c | abs if c is not none, day=on(market.dollar.since)) }}</p>{% endif %}
+  <p class="note" style="margin:0">{% if market.lines %}{{ t.market_note }} {% endif %}{{ t.market_source }}: <a href="https://agmarknet.gov.in" target="_blank" rel="noopener noreferrer">Agmarknet, Government of India</a>{% if market.dollar %}; <a href="https://frankfurter.dev" target="_blank" rel="noopener noreferrer">European Central Bank rates via Frankfurter</a>{% endif %}. <a href="https://fcainfoweb.nic.in" target="_blank" rel="noopener noreferrer">{{ t.market_more }}</a></p>
+</section>
+{% endif %}
+<div class="finder" style="margin:1.4rem 0 .8rem"><form action="/library" role="search">{{ ui.icon("search") }}<label class="sr" for="q">{{ t.search }}</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="{{ t.search }}" maxlength="60">{% if kind %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}</form></div>
+<nav class="chips" aria-label="{{ t.nav_library }}" style="margin-bottom:1.4rem"><a class="pill" href="/library" {% if not kind and not q %}aria-current="page"{% endif %}>{{ t.r_all }}</a>{% for k in kinds %}<a class="pill" href="/library?kind={{ k }}" {% if kind == k %}aria-current="page"{% endif %}>{{ t["r_" ~ k] }}</a>{% endfor %}</nav>
+{% if not found and not links %}<p class="sample">{{ t.nothing_found.format(q=q) }} <a href="/library">{{ t.clear_search }}</a></p>{% endif %}
+{% if now %}<h2>{{ t.for_module.format(title=next_title) }}</h2><div class="shelf">{% for r in now %}{{ ui.resource(r, t, false) }}{% endfor %}</div>{% endif %}
+{% set rest = found if not now else found | rejectattr("now") | list %}
+{% if rest %}{% if now %}<h2 class="wide">{{ t.more_resources }}</h2>{% endif %}<div class="shelf">{% for r in rest %}{{ ui.resource(r, t) }}{% endfor %}</div>{% endif %}
 {% if links %}<h2 class="wide">{{ t.library_links }}</h2><div class="three">
   {% for x in links %}<a class="card lift" href="{{ x.url }}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:flex;gap:14px"><span class="disc sky">{{ ui.icon(x.icon) }}</span><span><strong>{{ x.title }}</strong><br><span class="note">{{ x.about }}<br>{{ x.url.split("//")[1] }}</span></span></a>{% endfor %}</div>{% endif %}
 {% endblock %}

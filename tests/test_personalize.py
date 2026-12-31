@@ -55,11 +55,14 @@ def pairs(node):
 
 @pytest.mark.parametrize("m", MODULES, ids=lambda m: m["id"])
 def test_every_module_is_complete_in_both_languages(m):
-    assert len(m["sections"]) >= 3 and len(m["questions"]) == 4
+    assert len(m["sections"]) == 5 and len(m["questions"]) == 6 and len(m["outcomes"]) == 3
+    assert len(m["tool"]["rows"]) >= 5 and len(m["terms"]) == 4
+    assert {q["s"] for q in m["questions"]} >= {3, 4}  # the advanced sections are tested too
     for pair in pairs(m):
-        assert len(pair) == 2 or (len(pair) == 1 and re.fullmatch(r"\{\w+\}|\d+", pair[0])), pair
+        assert len(pair) == 2 or (len(pair) == 1 and re.fullmatch(r"\{\w+\}|\d+%?", pair[0])), pair
         if len(pair) == 2:
-            assert re.search(r"[\u0900-\u097f]", pair[1]), pair
+            if re.search(r"[A-Za-z]", re.sub(r"\{\w+\}", "", pair[0])):  # words, not only figures
+                assert re.search(r"[\u0900-\u097f]", pair[1]), pair
             assert set(re.findall(r"\{\w+\}", pair[0])) - {"{units}", "{unit}"} == \
                 set(re.findall(r"\{\w+\}", pair[1])) - {"{units}", "{unit}"}, pair
 
@@ -106,6 +109,32 @@ def test_calculated_answers():
     assert right_answers("l3-supply")[0] == "₹540"  # 60 jars, 9 each
     assert right_answers("l3-export")[0] == "₹164"  # 90 + 14 + 60
 
+
+
+def test_calculated_answers_in_the_advanced_sections():
+    """The same jar: 5 more a week when busy, 14 in a slow week, 15 off as a discount."""
+    assert right_answers("l1-idea")[5] == "200"
+    assert right_answers("l1-margin")[5] == "₹45"
+    assert right_answers("l1-stock")[4] == "₹840"
+    assert right_answers("l1-records")[4] == "₹4,800"  # 12,000 less 7,200
+    assert right_answers("l2-marketing")[5] == "₹30"  # 300 for 10 customers
+    assert right_answers("l3-expand")[4] == "20"
+    assert right_answers("l3-funding")[4] == "₹1,309"  # 14,400 less 13,091
+    assert right_answers("l3-supply")[4] == "45"  # two weeks of 20, and 5 for safety
+    assert right_answers("l3-export")[5] == "₹41"  # 205 less 164
+
+
+def test_tool_is_filled_in_for_the_business():
+    rows = dict(personalize.lesson(module("l1-margin"), made(), "en")["tool"]["rows"])
+    assert rows["Margin"] == "₹60 (40% of the price)" and rows["Earned each week, before fixed costs"] == "₹1,200"
+    page = browser().get("/learn/l1-idea").text
+    assert "Your one-page business model" in page and "Value proposition" in page and "What you will be able to do" in page
+
+
+def test_a_discount_always_needs_more_sales():
+    for price, cost, weekly in AMOUNTS:
+        v = personalize.slots(made(price=price, cost=cost, weekly=weekly), "en")
+        assert int(v["disc_n"]) > int(v["n"])
 
 @pytest.mark.parametrize("price, cost, weekly, source", [
     (15000, 9000, 20, "own"), (15000, 9000, None, "part"), (None, None, None, "typical"), (None, None, 8, "part"),
@@ -197,19 +226,19 @@ def test_passing_a_module_test_opens_the_next_module():
     c = browser()
     assert c.get("/learn/l1-product", follow_redirects=False).status_code == 303
     r, _ = take_test(c, "l1-idea")
-    assert "4 of 4 right" in r.text and "You passed" in r.text and 'href="/learn/l1-product"' in r.text
+    assert "6 of 6 right" in r.text and "You passed" in r.text and 'href="/learn/l1-product"' in r.text
     assert c.get("/learn/l1-product", follow_redirects=False).status_code == 200
 
 
 def test_failing_names_the_parts_to_read_and_explains_the_answers():
     c = browser()
     r, attempt = take_test(c, "l1-idea", right=False)
-    assert "0 of 4 right" in r.text and "Test small, then improve" in r.text and "stronger evidence" in r.text
+    assert "0 of 6 right" in r.text and "Test small, then improve" in r.text and "stronger evidence" in r.text
     assert c.get("/learn/l1-product", follow_redirects=False).status_code == 303
     with Session(c.engine) as s:
         qs = json.loads(s.get(TestAttempt, attempt).questions_json)
     again = c.post(f"/learn/l1-idea/test/{attempt}", data={f"q{i}": str(q["answer"]) for i, q in enumerate(qs)})
-    assert "0 of 4 right" in again.text  # graded once
+    assert "0 of 6 right" in again.text  # graded once
 
 
 def test_whole_course_can_be_finished():
@@ -240,7 +269,7 @@ def test_course_is_in_hindi_when_chosen():
     page = c.get("/learn/l1-idea").text
     assert "ग्राहक की ज़रूरत से शुरू करें" in page and "Start with the customer" not in page and 'data-lang="hi-IN"' in page
     r, _ = take_test(c, "l1-idea")
-    assert "4 में से 4 सही" in r.text
+    assert "6 में से 6 सही" in r.text
 
 
 def test_changing_the_business_changes_the_examples():
@@ -274,9 +303,9 @@ class FakeClient:
 
 
 @pytest.mark.parametrize("reply, used", [
-    ("First one.\n\nSecond one.\n\nThird one at ₹150.", True),
+    ("First one.\n\nSecond one.\n\nThird one at ₹150.\n\nFourth one.\n\nFifth one.", True),
     ("Only one example.", False),  # an example is missing
-    ("First.\n\nSecond.\n\nEarn ₹99,999!", False),  # an invented number
+    ("First.\n\nSecond.\n\nThird.\n\nFourth.\n\nEarn ₹99,999!", False),  # an invented number
 ])
 def test_model_wording_is_used_only_when_complete_and_its_numbers_check(reply, used):
     client = FakeClient(reply)

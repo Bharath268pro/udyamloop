@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block html_lang %}en{% endblock %}
+{% block content %}<div lang="en">{% block crumbs %}<p class="note crumbs"><a href="/academy">Academy</a>{% if plan %} › <a href="/academy/{{ plan.n }}">Module {{ plan.n }}: {{ plan.title }}</a>{% endif %}</p>{% endblock %}
+{% block body %}{% endblock %}</div>{% endblock %}

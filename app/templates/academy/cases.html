@@ -1,0 +1,7 @@
+{% extends "academy/_base.html" %}
+{% block title %}Case studies · Module {{ plan.n }}{% endblock %}
+{% block body %}<h1>Case studies</h1><div data-study>
+{% for c in m.cases %}<article class="card"><span class="badge {{ "good" if c.real }}">{{ "Real enterprise" if c.real else "Hypothetical, for practice" }}</span><h2 style="margin-top:.4rem">{{ c.title }}</h2>
+{% for h, x in c.parts %}<h3>{{ h }}</h3><p>{{ x }}</p>{% endfor %}<h3>Discuss</h3>{% for q, a in c.questions %}<details class="more"><summary>{{ q }}</summary><p class="reply mint">{{ a }}</p></details>{% endfor %}
+<p><strong>In this module:</strong> {{ c.link }}</p>{% if c.sources %}<p class="note" style="margin:0">Source: {% for n, u in c.sources %}<a href="{{ u }}" target="_blank" rel="noopener noreferrer">{{ n }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}</article>{% endfor %}</div>
+<a class="button" href="/academy/{{ plan.n }}">Back to the module</a>{% endblock %}

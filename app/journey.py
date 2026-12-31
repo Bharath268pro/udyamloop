@@ -43,6 +43,13 @@ def library_links(sector: str) -> list[dict]:
     return [x for x in _content("library.json") if x.get("sector", sector) == sector]
 
 
+def resources(sector: str, language: str, *, module_id: str | None = None) -> list[dict]:
+    """Books, videos, courses and papers beyond the course; those in the owner's language come first."""
+    found = [r for r in _content("resources.json")
+             if r.get("sector", sector) == sector and (module_id is None or module_id in r["modules"])]
+    return [{**r, "why": text_in(r["why"], language)} for r in sorted(found, key=lambda r: r["lang"] != language)]
+
+
 # ---- study days -------------------------------------------------------------------------
 
 def _study_day(session: Session, owner_id: int, day: date) -> StudyDay:

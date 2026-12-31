@@ -1,0 +1,18 @@
+{% extends "academy/_base.html" %}
+{% block title %}Module {{ plan.n }}: {{ plan.title }}{% endblock %}
+{% block body %}
+{% set s = done.steps %}
+<section class="tile lavender"><p class="muted" style="margin:0">Module {{ plan.n }} · Level {{ plan.level }}</p><h1 style="margin:0 0 .4rem">{{ plan.title }}</h1><p>{{ plan.focus }}</p>{{ ui.bar(done.percent, "Module progress") }}<p style="margin:.5rem 0 0">{% if done.done %}<strong>Module complete. Well done!</strong>{% else %}{{ done.percent }}% done{% endif %}</p></section>
+<section class="card"><h2>Lessons</h2><ul class="plain" style="margin:0">{% for l in m.lessons %}<li><a href="/academy/{{ plan.n }}/lesson/{{ l.n }}" style="font-weight:700">{{ l.n }}. {{ l.title }}</a> <span class="note">{{ l.minutes }} min</span>{% if l.n in done.read %} <span class="badge good">read</span>{% endif %}</li>{% endfor %}</ul></section>
+<div class="pair acts">{% for href, name, title, text, ok, tint in (
+ ("cases", "globe", "Case studies", "Two real enterprises, with sources", none, "sky"),
+ ("practice", "store", "Practice", "Frameworks, exercises and assignments", none, "peach"),
+ ("simulation", "coins", "Simulation", sc.title, s.simulation, "pink"),
+ ("test", "check", "Module test", "15 questions" ~ (", best " ~ done.best ~ "%" if done.best is not none else ""), s.test, "mint"),
+ ("written", "paper", "Written answers", "10 questions with model answers", s.written, "lavender"),
+ ("portfolio", "award", m.deliverable.title, "The first page of your portfolio", s.portfolio, "yellow"),
+ ("resources", "library", "Books and links", "To go further", none, "sky")) %}
+<a class="tile lift simlink {{ tint }}" href="/academy/{{ plan.n }}/{{ href }}"><span class="disc" style="background:#fff">{{ ui.icon(name) }}</span><span><strong>{{ title }}</strong>{% if ok %} <span class="badge good">done</span>{% endif %}<br>{{ text }}</span></a>{% endfor %}</div>
+<section class="card"><h2>About this module</h2>{% for x in m.introduction %}<p>{{ x }}</p>{% endfor %}<table class="sheet">{% for k, v in m.identity.items() %}<tr><th scope="row">{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table></section>
+<section class="card"><h2>What you will be able to do</h2><table class="sheet">{% for code, level, text in m.outcomes %}<tr><th scope="row" style="width:30%">{{ code }} <span class="note">{{ level }}</span></th><td>{{ text }}</td></tr>{% endfor %}</table></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "academy/_base.html" %}
+{% block title %}Books and links · Module {{ plan.n }}{% endblock %}
+{% block body %}<h1>Books and links</h1>
+{% for kind, name in (("book", "Books"), ("official", "Official resources"), ("framework", "Frameworks"), ("more", "Learn more")) %}<section class="card"><h2>{{ name }}</h2><ul class="plain" style="margin:0">{% for r in m.resources if r.type == kind %}<li><a href="{{ r.url }}" target="_blank" rel="noopener noreferrer" style="font-weight:700">{{ r.title }}</a><br><span class="note">{{ r.by }}</span></li>{% endfor %}</ul></section>{% endfor %}
+<a class="button" href="/academy/{{ plan.n }}">Back to the module</a>{% endblock %}

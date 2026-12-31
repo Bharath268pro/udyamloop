@@ -6,7 +6,7 @@
 <section class="card"><h2>{{ t.settings_language }}</h2><form method="post" action="/language" class="choice"><input type="hidden" name="next" value="/settings">
   <button name="language" value="hi" lang="hi" {% if lang == "hi" %}class="primary" aria-current="true"{% endif %}>हिन्दी</button><button name="language" value="en" lang="en" {% if lang == "en" %}class="primary" aria-current="true"{% endif %}>English</button></form></section>
 <section class="card"><h2>{{ t.settings_more }}</h2><div class="pair">
-  {% for href, name, label, tint in (("/business", "store", t.menu_business, "pink"), ("/today", "chart", t.menu_today, "mint"), ("/products", "tag", t.menu_products, "peach"), ("/skills", "star", t.menu_skills, "yellow"), ("/level", "award", t.see_level, "lavender"), ("/diagnostic", "check", t.retake, "sky")) %}
+  {% for href, name, label, tint in (("/business", "store", t.menu_business, "pink"), ("/today", "chart", t.menu_today, "mint"), ("/products", "tag", t.menu_products, "peach"), ("/skills", "star", t.menu_skills, "yellow"), ("/simulator", "coins", t.simulator, "mint"), ("/level", "award", t.see_level, "lavender"), ("/diagnostic", "check", t.retake, "sky")) %}
   <a class="tile lift {{ tint }}" href="{{ href }}" style="display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;font-weight:700"><span class="disc" style="background:#fff">{{ ui.icon(name) }}</span>{{ label }}</a>{% endfor %}</div></section>
 <section class="card"><h2>{{ t.settings_account }}</h2><p>{{ owner.name }}<br><span class="note">{{ owner.email }}</span></p><form method="post" action="/logout"><button>{{ ui.icon("out") }}{{ t.sign_out }}</button></form></section>
 {% endblock %}

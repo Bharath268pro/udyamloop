@@ -15,6 +15,7 @@ import calendar
 import json
 import secrets
 from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Callable, Iterator
 
@@ -26,7 +27,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 
-from app import auth, i18n, journey, learning, personalize, products, simulation
+from app import academy, auth, i18n, journey, learning, market, personalize, products, simulation
 from app.capture import DAY_TYPE_WORDS, confirm_day, correct_day, run_entry
 from app.calc import format_rupees
 from app.cards import Card, make_card, numbers_in
@@ -43,6 +44,7 @@ from app.writer import Writer, default_writer, personalized_example
 
 APP_DIR = Path(__file__).resolve().parent
 TEMPLATES = Jinja2Templates(directory=str(APP_DIR / "templates"))
+TEMPLATES.env.filters["money"] = lambda n: Decimal(str(n))
 TEMPLATES.env.globals["static_version"] = int(max(f.stat().st_mtime for f in (APP_DIR / "static").iterdir()))
 ERROR_WORDS = {
     "changed": "The advice changed since the page loaded. Please look at it again.",
@@ -50,6 +52,7 @@ ERROR_WORDS = {
     "decision": "That answer was not understood. Please press one of the buttons.",
     "already": "You already answered for tomorrow.",
 }
+RESOURCE_TYPES = ("video", "course", "book", "paper")
 DECISION_WORDS = {
     "accept": "you will buy {qty}",
     "change": "you will buy {qty}",
@@ -124,11 +127,13 @@ def create_app(
     today: Callable[[], date] = date.today,
     model: ExtractionModel | None = None,
     writer: Writer | None = None,
+    fetch_market: market.Fetch | None = None,
 ) -> FastAPI:
     settings = settings or load_settings()
     engine = engine or make_engine(settings.database_url)
     model = model or StandInModel()
     writer = writer or default_writer()
+    prices = market.Market(fetch_market or (market.fetch_json if settings.live_market else None))
 
     app = FastAPI(title="UdyamLoop prototype", docs_url=None, redoc_url=None, openapi_url=None)
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
@@ -216,16 +221,12 @@ def create_app(
         challenge = journey.challenge_view(session, owner.id, profile, now, language)
         next_id = plan.start_module
         next_module = personalize.lesson(learning.module(next_id)[1], profile, language) if next_id else None
-        chips = [{"id": v.id, "title": learning.text_in(v.title, language), "icon": journey.MODULE_ICONS.get(v.id, "book"),
-                  "current": v.id == next_id, "locked": v.status == "locked"}
-                 for v in plan.levels[(learning.module(next_id)[0]["level"] if next_id else placed.course_level) - 1][1]]
-        figures = personalize.figures(profile)
         return TEMPLATES.TemplateResponse(
             request, "dashboard.html",
-            {"biz": _business(session, request), "s": done, "goal": journey.DAILY_GOAL, "placed": placed,
-             "profile": profile, "next": next_module, "chips": chips, "challenge": challenge,
+            {"biz": _business(session, request), "s": done, "goal": journey.DAILY_GOAL, "next": next_module,
+             "challenge": challenge,
              "plan_items": journey.suggested_plan(plan, profile, now, language, t, challenge_done=challenge["answered"]),
-             "day_names": i18n.DAYS[language], "month_names": i18n.MONTHS[language], "today": now, "sim": figures,
+             "day_names": i18n.DAYS[language], "today": now,
              "current": done.levels[placed.course_level - 1], **w})
 
     @app.post("/challenge")
@@ -287,26 +288,36 @@ def create_app(
             request, "certificate.html", {"biz": None, "level": level, "owner": owner, **w})
 
     @app.get("/library", response_class=HTMLResponse)
-    def library_page(request: Request, session: SessionDep, owner: OwnerDep, q: str = "") -> HTMLResponse:
+    def library_page(request: Request, session: SessionDep, owner: OwnerDep, q: str = "", kind: str = "") -> HTMLResponse:
         _, profile, plan = course_plan(session, owner)
         w = words(request)
-        q = " ".join(q.split())[:60]
-        topics = []
-        for level, views in plan.levels:
-            for m, v in zip(level["modules"], views):
-                shown = personalize.lesson(m, profile, w["lang"])
-                parts = [x["heading"] for x in shown["sections"]]
-                if q.casefold() in " ".join([shown["title"], shown["goal"], *parts]).casefold():
-                    topics.append({"id": m["id"], "title": shown["title"], "goal": shown["goal"], "parts": parts,
-                                   "level": level["level"], "icon": journey.MODULE_ICONS.get(m["id"], "book"),
-                                   "locked": v.status == "locked"})
+        q, kind = " ".join(q.split())[:60], kind if kind in RESOURCE_TYPES else ""
+        titles = {m["id"]: learning.text_in(m["title"], w["lang"]) for lv in learning.course()["levels"] for m in lv["modules"]}
         sector = personalize.sectors()["kinds"][profile.kind]["sector"]
+        found = []
+        for r in journey.resources(sector, w["lang"]):
+            r["topics"] = [titles[m] for m in r["modules"]]
+            r["now"] = plan.start_module in r["modules"]
+            if kind in ("", r["type"]) and q.casefold() in " ".join([r["title"], r["by"], r["why"], *r["topics"]]).casefold():
+                found.append(r)
         links = [{"url": x["url"], "icon": x["icon"], "title": learning.text_in(x["title"], w["lang"]),
                   "about": learning.text_in(x["about"], w["lang"])} for x in journey.library_links(sector)]
-        links = [x for x in links if q.casefold() in f"{x['title']} {x['about']}".casefold()]
+        links = [x for x in links if not kind and q.casefold() in f"{x['title']} {x['about']}".casefold()]
+        browsing = not q and not kind
         return TEMPLATES.TemplateResponse(
             request, "library.html",
-            {"biz": _business(session, request), "q": q, "topics": topics, "links": links, **w})
+            {"biz": _business(session, request), "q": q, "kind": kind, "kinds": RESOURCE_TYPES, "found": found,
+             "now": [r for r in found if r["now"]] if browsing else [], "next_title": titles.get(plan.start_module),
+             "links": links, "profile": profile, "months": i18n.MONTHS[w["lang"]], "rupees": personalize.rupees,
+             "market": market.view(prices.latest(session, today()), profile.kind, sector, w["lang"]) if browsing else None,
+             **w})
+
+    @app.get("/simulator", response_class=HTMLResponse)
+    def simulator_page(request: Request, session: SessionDep, owner: OwnerDep) -> HTMLResponse:
+        _, profile, _ = course_plan(session, owner)
+        return TEMPLATES.TemplateResponse(
+            request, "simulator.html",
+            {"biz": _business(session, request), "profile": profile, "sim": personalize.figures(profile), **words(request)})
 
     @app.get("/settings", response_class=HTMLResponse)
     def settings_page(request: Request, session: SessionDep, owner: OwnerDep) -> HTMLResponse:
@@ -727,7 +738,9 @@ def create_app(
         return TEMPLATES.TemplateResponse(
             request, "lecture.html",
             {"biz": _business(session, request), "level_title": learning.text_in(level["title"], w["lang"]),
-             "module": shown, "by_model": by_model, "recorded": recorded, "status": status, "profile": profile,
+             "module": shown, "extra": journey.resources(
+                 personalize.sectors()["kinds"][profile.kind]["sector"], w["lang"], module_id=module_id),
+             "by_model": by_model, "recorded": recorded, "status": status, "profile": profile,
              "figures": personalize.figures(profile).source, "draft": learning.course()["draft"],
              "draft_note": learning.text_in(learning.course()["note"], w["lang"]), **w})
 
@@ -815,5 +828,7 @@ def create_app(
             session.commit()
         # only known pages: a form must not be able to send the owner to another site
         return RedirectResponse(next if next in ("/skills", "/diagnostic", "/business", "/learn", "/settings") else "/skills", status_code=303)
+
+    academy.add_routes(app, TEMPLATES, get_session=get_session, current_owner=current_owner, words=words, business=_business)
 
     return app
