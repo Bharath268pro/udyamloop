@@ -73,6 +73,7 @@ class ClaudeWriter:
         self.client = client
         self.model = model or os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5")
         self.name = self.model
+        self.last_usage = None
 
     def settings(self) -> dict:
         return {"model": self.model, "max_tokens": 6000, "effort": "low", "fallbacks": "default"}
@@ -91,6 +92,7 @@ class ClaudeWriter:
                 + "\n\nExamples to rewrite:\n" + fixed,
             }],
         )
+        self.last_usage = getattr(response, "usage", None)
         if response.stop_reason in ("refusal", "max_tokens"):
             raise RuntimeError(f"model stopped: {response.stop_reason}")
         return "".join(b.text for b in response.content if getattr(b, "type", None) == "text").strip()

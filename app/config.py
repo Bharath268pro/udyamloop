@@ -14,6 +14,7 @@ class Settings:
     database_url: str = "sqlite:///udyamloop.db"
     secure_cookies: bool = False  # set to 1 when served over HTTPS
     live_market: bool = False  # read public market prices; on by default when started from the environment
+    invite_code: str | None = None  # when set, sign-up needs this code (keeps a demo to the team)
 
 
 def load_settings(env: Mapping[str, str] = os.environ) -> Settings:
@@ -27,4 +28,5 @@ def load_settings(env: Mapping[str, str] = os.environ) -> Settings:
         live_market=market in _TRUE,
         database_url=env.get("DATABASE_URL", Settings.database_url),
         secure_cookies=secure in _TRUE,
+        invite_code=(env.get("UDYAMLOOP_INVITE_CODE") or "").strip() or None,
     )

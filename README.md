@@ -31,6 +31,11 @@ A GenAI companion that helps owners of tea and snack stalls make one better deci
 | Test at the end of each module: 6 questions about the owner's business; code computes every numeric answer; 5 of 6 to pass; wrong answers are explained; the next module opens after a pass | `app/personalize.py`, `app/simulation.py`, `/learn/{module}/test` | implemented, tested |
 | Optional AI wording of the examples: Claude may reword them around her vision when a key is set; any number not calculated by code is blocked and the fixed wording shown | `app/writer.py` | **written and tested against a stand-in client only; not yet run against the real API** |
 | Missing prices or costs are replaced by typical figures for that kind of business, and the page says so | `app/personalize.py` | implemented, tested; **typical figures are invented** |
+| Download all my data (JSON, no password or tokens); delete my account and every record, with password and a tick; a test fails if a new owner table is not covered | `app/account.py`, `/me/export`, `/me/delete`, Settings page | implemented, tested |
+| Invite code so only the team can sign up to a shared demo | `UDYAMLOOP_INVITE_CODE` | implemented, tested, in Hindi and English |
+| Accessibility checks on 19 pages: language, one main heading, labelled fields, named buttons, no zoom block | `tests/test_accessibility.py` | implemented, tested; **not yet tried on a real low-cost phone or with a screen reader** |
+| Deployment image and guide | `Dockerfile`, `DEPLOY.md` | written, **not yet built or deployed** |
+| Smoke test: 10 real Claude calls with measured tokens and estimated cost | `scripts/smoke_writer.py` | written; **not run** (needs `ANTHROPIC_API_KEY`) |
 
 ### Adding a sector
 

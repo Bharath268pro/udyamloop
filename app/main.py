@@ -12,6 +12,7 @@ Run:  uv run uvicorn app.main:create_app --factory --port 8000
 # dependencies defined inside create_app.
 
 import calendar
+import hmac
 import json
 import secrets
 from datetime import date, datetime, timedelta, timezone
@@ -20,14 +21,14 @@ from pathlib import Path
 from typing import Annotated, Callable, Iterator
 
 from fastapi import Depends, FastAPI, Form, Request, Response
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 
-from app import academy, auth, i18n, journey, learning, market, personalize, products, simulation
+from app import account, academy, auth, i18n, journey, learning, market, personalize, products, simulation
 from app.capture import DAY_TYPE_WORDS, confirm_day, correct_day, run_entry
 from app.calc import format_rupees
 from app.cards import Card, make_card, numbers_in
@@ -40,7 +41,7 @@ from app.records import (
     paise_to_rupees, record_choice, seed_sample,
 )
 from app.sample import load_diary
-from app.writer import Writer, default_writer, personalized_example
+from app.writer import TemplateWriter, Writer, default_writer, personalized_example
 
 APP_DIR = Path(__file__).resolve().parent
 TEMPLATES = Jinja2Templates(directory=str(APP_DIR / "templates"))
@@ -319,10 +320,32 @@ def create_app(
             request, "simulator.html",
             {"biz": _business(session, request), "profile": profile, "sim": personalize.figures(profile), **words(request)})
 
+    def settings_view(request: Request, session: Session, owner: Owner, *, delete_error: bool = False,
+                      status: int = 200) -> HTMLResponse:
+        return TEMPLATES.TemplateResponse(
+            request, "settings.html",
+            {"biz": _business(session, request), "owner": owner, "delete_error": delete_error,
+             "uses_model": not isinstance(writer, TemplateWriter), **words(request)}, status_code=status)
+
     @app.get("/settings", response_class=HTMLResponse)
     def settings_page(request: Request, session: SessionDep, owner: OwnerDep) -> HTMLResponse:
-        return TEMPLATES.TemplateResponse(
-            request, "settings.html", {"biz": _business(session, request), "owner": owner, **words(request)})
+        return settings_view(request, session, owner)
+
+    @app.get("/me/export")
+    def export_me(request: Request, session: SessionDep, owner: OwnerDep) -> JSONResponse:
+        return JSONResponse(account.export_data(session, owner),
+                            headers={"Content-Disposition": 'attachment; filename="udyamisaathi-my-data.json"',
+                                     "Cache-Control": "no-store"})
+
+    @app.post("/me/delete", response_model=None)
+    def delete_me(request: Request, session: SessionDep, owner: OwnerDep, password: Annotated[str, Form()] = "",
+                  confirm: Annotated[str, Form()] = "") -> HTMLResponse | RedirectResponse:
+        if confirm != "on" or not auth.verify_password(password, owner.password_hash):
+            return settings_view(request, session, owner, delete_error=True, status=422)
+        account.delete_account(session, owner)
+        resp = RedirectResponse("/signup?deleted=1", status_code=303)
+        resp.delete_cookie(auth.COOKIE)
+        return resp
 
     @app.get("/today", response_class=HTMLResponse)
     def home(request: Request, session: SessionDep, owner: OwnerDep, day_type: str = "normal",
@@ -556,9 +579,11 @@ def create_app(
                         samesite="lax", secure=settings.secure_cookies)
 
     @app.get("/signup", response_class=HTMLResponse)
-    def signup_page(request: Request, lang: str | None = None) -> HTMLResponse:
+    def signup_page(request: Request, lang: str | None = None, deleted: str = "") -> HTMLResponse:
         form = auth.SignUp(language=i18n.pick(lang, page_language(request)))
-        return public_page(request, "signup.html", {"form": form, "errors": []}, lang=lang)
+        return public_page(request, "signup.html",
+                           {"form": form, "errors": [], "need_invite": settings.invite_code is not None,
+                            "deleted": deleted == "1"}, lang=lang)
 
     @app.post("/signup", response_model=None)
     def signup(
@@ -571,14 +596,18 @@ def create_app(
         business_name: Annotated[str, Form()] = "",
         sample: Annotated[str, Form()] = "",
         consent: Annotated[str, Form()] = "",
+        invite: Annotated[str, Form()] = "",
     ) -> HTMLResponse | RedirectResponse:
         f = auth.SignUp(name=name, email=email.strip().lower(), password=password, language=language,
                         business_name=business_name, sample=sample == "on", consent=consent == "on")
-        errors = auth.check_sign_up(session, f)
+        errors = i18n.errors_in(page_language(request), auth.check_sign_up(session, f))
+        if settings.invite_code is not None and not hmac.compare_digest(invite.strip(), settings.invite_code):
+            errors.insert(0, i18n.TEXT[page_language(request)]["invite_wrong"])
         if errors:
             shown = auth.SignUp(**{**f.__dict__, "password": ""})  # never send the password back
             return public_page(request, "signup.html",
-                               {"form": shown, "errors": i18n.errors_in(page_language(request), errors)}, status=422)
+                               {"form": shown, "errors": errors,
+                                "need_invite": settings.invite_code is not None}, status=422)
         biz_id = seed_sample(session, load_diary()) if f.sample else None
         owner = auth.create_owner(session, f, business_id=biz_id)
         resp = RedirectResponse("/diagnostic", status_code=303)

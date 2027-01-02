@@ -2,11 +2,16 @@
 {% block title %}{{ t.create_heading }} · UdyamiSaathi{% endblock %}
 {% block page %}
 <h1>{{ t.create_heading }}</h1>
+{% if deleted %}<p class="ok" role="status">{{ t.deleted }}</p>{% endif %}
 {% if errors %}
 <div class="error" role="alert"><strong>{{ t.please_check }}</strong>
   <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
 {% endif %}
 <form class="panel" method="post" action="/signup">
+  {% if need_invite %}
+  <label for="invite">{{ t.invite_code }}</label>
+  <input id="invite" name="invite" type="text" autocomplete="off" required>
+  {% endif %}
   <label for="name">{{ t.name }}</label>
   <input id="name" name="name" type="text" value="{{ form.name }}" maxlength="60" autocomplete="name" required>
   <label for="email">{{ t.email }}</label>
@@ -19,7 +24,7 @@
   <fieldset style="border:0;padding:0;margin:0">
     <legend style="font-weight:600;margin:.75rem 0 .35rem">{{ t.lesson_language }}</legend>
     <div class="choice">
-      <input type="radio" id="lang-hi" name="language" value="hi" {% if form.language == "hi" %}checked{% endif %}><label class="pill" for="lang-hi">हिन्दी</label>
+      <input type="radio" id="lang-hi" name="language" value="hi" {% if form.language == "hi" %}checked{% endif %}><label class="pill" for="lang-hi" lang="hi">हिन्दी</label>
       <input type="radio" id="lang-en" name="language" value="en" {% if form.language != "hi" %}checked{% endif %}><label class="pill" for="lang-en">English</label>
     </div>
   </fieldset>
