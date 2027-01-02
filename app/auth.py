@@ -4,7 +4,7 @@ Passwords are hashed with scrypt from the standard library, with a random salt p
 password. The browser keeps a random token in an HttpOnly cookie; the database keeps
 only its SHA-256 hash, so a copy of the database cannot be used to sign in.
 
-Prototype limits: no password reset by email, no rate limiting of attempts.
+Prototype limits: no password reset by email. Guessing is limited in app/security.py.
 """
 
 from __future__ import annotations
@@ -102,6 +102,8 @@ def create_owner(session: Session, f: SignUp, business_id: int | None = None) ->
 
 
 def authenticate(session: Session, email: str, password: str) -> Owner | None:
+    if len(password) > MAX_PASSWORD:
+        return None  # no account has one this long; do not spend time hashing it
     owner = session.exec(select(Owner).where(Owner.email == email.strip().lower())).first()
     if owner is None:
         verify_password(password, hash_password("timing-equaliser"))  # similar time whether or not the email exists
@@ -112,6 +114,10 @@ def authenticate(session: Session, email: str, password: str) -> Owner | None:
 def start_session(session: Session, owner: Owner) -> str:
     """Create a sign-in and return the token for the cookie."""
     token = secrets.token_urlsafe(32)
+    for old in session.exec(select(LoginSession).where(LoginSession.owner_id == owner.id)).all():
+        expires = old.expires_at if old.expires_at.tzinfo else old.expires_at.replace(tzinfo=timezone.utc)
+        if expires < _now():
+            session.delete(old)  # tidy expired sign-ins
     session.add(LoginSession(owner_id=owner.id, token_hash=_token_hash(token),
                              expires_at=_now() + timedelta(days=SESSION_DAYS)))
     session.commit()

@@ -33,4 +33,23 @@
     sim.addEventListener('input', show);
     show();
   }
+  // Print buttons (certificate, portfolio).
+  document.querySelectorAll('[data-print]').forEach(function (b) {
+    b.addEventListener('click', function () { window.print(); });
+  });
+
+  // Read the lesson aloud with the browser's own speech, where it has one.
+  var speak = document.getElementById('speak');
+  if (speak && 'speechSynthesis' in window) {
+    var on = false;
+    var stop = function () { window.speechSynthesis.cancel(); on = false; speak.textContent = speak.dataset.start; };
+    speak.hidden = false;
+    speak.addEventListener('click', function () {
+      if (on) { stop(); return; }
+      var u = new SpeechSynthesisUtterance(document.getElementById('lecture').innerText);
+      u.lang = speak.dataset.lang; u.rate = 0.95; u.onend = stop;
+      window.speechSynthesis.speak(u); on = true; speak.textContent = speak.dataset.stop;
+    });
+    window.addEventListener('pagehide', stop);
+  }
 })();

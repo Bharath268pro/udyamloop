@@ -3,7 +3,8 @@
 Server-rendered HTML forms. Pages work without JavaScript; it only
 adds reading aloud, the price simulator and counting study minutes. Every page except
 the welcome page, sign-up and sign-in needs a signed-in owner, and shows only that owner's business.
-Prototype: no password reset by email and no rate limiting; do not put it on the internet as it is.
+Safety headers, the same-site check on forms and the limits on password guessing are in app/security.py.
+Prototype: no password reset by email.
 
 Run:  uv run uvicorn app.main:create_app --factory --port 8000
 """
@@ -28,7 +29,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 
-from app import account, academy, auth, i18n, journey, learning, market, personalize, products, simulation
+from app import account, academy, auth, i18n, journey, learning, market, personalize, products, security, simulation
 from app.capture import DAY_TYPE_WORDS, confirm_day, correct_day, run_entry
 from app.calc import format_rupees
 from app.cards import Card, make_card, numbers_in
@@ -138,6 +139,10 @@ def create_app(
 
     app = FastAPI(title="UdyamLoop prototype", docs_url=None, redoc_url=None, openapi_url=None)
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
+    app.middleware("http")(security.middleware(https=settings.secure_cookies, session_cookie=auth.COOKIE))
+    WINDOW = 15 * 60
+    login_by_email, login_by_address = security.Limiter(8, WINDOW), security.Limiter(30, WINDOW)
+    signup_by_address, delete_by_owner = security.Limiter(10, WINDOW), security.Limiter(5, WINDOW)
 
     @app.exception_handler(LoginRequired)
     async def _to_login(request: Request, exc: LoginRequired) -> RedirectResponse:
@@ -340,7 +345,11 @@ def create_app(
     @app.post("/me/delete", response_model=None)
     def delete_me(request: Request, session: SessionDep, owner: OwnerDep, password: Annotated[str, Form()] = "",
                   confirm: Annotated[str, Form()] = "") -> HTMLResponse | RedirectResponse:
+        key = f"owner:{owner.id}"
+        if delete_by_owner.blocked(key):
+            return settings_view(request, session, owner, delete_error=True, status=429)
         if confirm != "on" or not auth.verify_password(password, owner.password_hash):
+            delete_by_owner.fail(key)
             return settings_view(request, session, owner, delete_error=True, status=422)
         account.delete_account(session, owner)
         resp = RedirectResponse("/signup?deleted=1", status_code=303)
@@ -600,11 +609,19 @@ def create_app(
     ) -> HTMLResponse | RedirectResponse:
         f = auth.SignUp(name=name, email=email.strip().lower(), password=password, language=language,
                         business_name=business_name, sample=sample == "on", consent=consent == "on")
-        errors = i18n.errors_in(page_language(request), auth.check_sign_up(session, f))
-        if settings.invite_code is not None and not hmac.compare_digest(invite.strip(), settings.invite_code):
-            errors.insert(0, i18n.TEXT[page_language(request)]["invite_wrong"])
+        t = i18n.TEXT[page_language(request)]
+        address = security.client_address(request)
+        shown = auth.SignUp(**{**f.__dict__, "password": ""})  # never send the password back
+        if signup_by_address.blocked(address):
+            return public_page(request, "signup.html",
+                               {"form": shown, "errors": [t["too_many"]],
+                                "need_invite": settings.invite_code is not None}, status=429)
+        if settings.invite_code is not None and not hmac.compare_digest(invite.strip().encode(), settings.invite_code.encode()):
+            errors = [t["invite_wrong"]]  # nothing else is checked, so the form cannot be used to test which emails have accounts
+        else:
+            errors = i18n.errors_in(page_language(request), auth.check_sign_up(session, f))
         if errors:
-            shown = auth.SignUp(**{**f.__dict__, "password": ""})  # never send the password back
+            signup_by_address.fail(address)
             return public_page(request, "signup.html",
                                {"form": shown, "errors": errors,
                                 "need_invite": settings.invite_code is not None}, status=422)
@@ -625,11 +642,16 @@ def create_app(
         email: Annotated[str, Form()] = "",
         password: Annotated[str, Form()] = "",
     ) -> HTMLResponse | RedirectResponse:
+        t = i18n.TEXT[page_language(request)]
+        keys = (f"email:{email.strip().lower()}", f"address:{security.client_address(request)}")
+        if login_by_email.blocked(keys[0]) or login_by_address.blocked(keys[1]):
+            return public_page(request, "login.html", {"email": email, "error": t["too_many"]}, status=429)
         owner = auth.authenticate(session, email, password)
         if owner is None:
-            return public_page(
-                request, "login.html",
-                {"email": email, "error": i18n.TEXT[page_language(request)]["bad_login"]}, status=401)
+            login_by_email.fail(keys[0])
+            login_by_address.fail(keys[1])
+            return public_page(request, "login.html", {"email": email, "error": t["bad_login"]}, status=401)
+        login_by_email.clear(keys[0])
         resp = RedirectResponse("/", status_code=303)
         set_cookie(resp, auth.start_session(session, owner))
         return resp

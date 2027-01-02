@@ -10,3 +10,12 @@ audio/
 recordings/
 eval_runs/
 .claude/
+
+# submission build outputs
+submission/build/node_modules/
+submission/build/state.json
+submission/build/shots/
+submission/build/slides/
+submission/build/frames/
+submission/build/assets/
+submission/build/*.jpg

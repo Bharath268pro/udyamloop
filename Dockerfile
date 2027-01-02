@@ -1,4 +1,4 @@
-# UdyamLoop prototype image. Untested locally (no Docker on the build machine); build and run once before relying on it.
+# UdyamiSaathi prototype image. Built and run on the Lightsail demo server (2 January 2027).
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_NO_CACHE=1
@@ -13,4 +13,4 @@ RUN uv sync --frozen --no-dev && mkdir -p /data && chown app /data
 USER app
 ENV DATABASE_URL=sqlite:////data/udyamloop.db UDYAMLOOP_SECURE_COOKIES=1
 EXPOSE 8000
-CMD ["uv", "run", "--no-dev", "uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+CMD ["uv", "run", "--no-dev", "uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--no-server-header"]

@@ -1,0 +1,74 @@
+UdyamiSaathi demo video: narration script (4:43). One block per scene.
+To re-voice it with a team member's voice, record each block as audio/scene-NN.wav in build/ and run: python make_video.py video
+
+01. Slide 1 (12 s)
+This is UdyamiSaathi: a learning companion for women who want to turn a skill or a product into a business. Built for the GHCI 27 Hackathon, Problem Statement 1.
+
+02. Slide 2 (22 s)
+In India, women-owned small businesses face a credit gap of thirty-five percent, against twenty-four percent for all small businesses, according to SIDBI. Many women with a real skill were never taught the business side, and cannot afford a costly mistake. We give her a safe place to practise the money decisions, with her own numbers.
+
+03. Slide 3 (17 s)
+UdyamiSaathi follows one loop: assess, understand, recommend, teach, act, measure, and adapt. One rule holds it together. Generative AI explains and teaches, but ordinary code calculates every amount.
+
+04. App: Hindi or English (12 s)
+Let's see it working. We follow Sunita, an invented tea stall owner. The very first page works in Hindi or English, with large buttons, on any phone browser.
+
+05. App: Sign up with consent (8 s)
+She signs up and gives her consent. For this demo she starts with an invented sample history, and every page says so.
+
+06. App: Placement test (11 s)
+A short placement test asks where her business is today, what she sells, her price and cost, what she dreams of, and six quick questions on money and stock.
+
+07. App: Her level and course (9 s)
+She is placed at Level 2, Intermediate, and gets a recommended course, chosen from fourteen modules across three levels.
+
+08. App: Dashboard (6 s)
+Her dashboard shows her learning today, her streak, her course, and a short daily business challenge.
+
+09. App: Lessons with her product (10 s)
+Each lesson teaches the same ideas to everyone, but the examples use her own product, Masala chai. She can have any lesson read aloud by her phone.
+
+10. App: Tests that teach (12 s)
+The module test asks six questions about her own business, and code works out every right answer. When she gets an answer wrong, she sees why, and which parts to read again.
+
+11. App: Pass, then move on (4 s)
+On a later try she passes, and her next module opens.
+
+12. App: Enter the day (12 s)
+The app also helps her decide, every day. She types what she bought, sold, and had left. The app reads it back, and nothing is saved until she says yes.
+
+13. App: One costed plan (19 s)
+Then it gives one costed plan for tomorrow. On her last eleven normal days she bought twenty buns, and about six were thrown away each day. Buying fourteen would have earned about thirty-eight rupees a day, instead of about eleven. With fewer than seven days of records, it refuses to guess.
+
+14. App: She decides (10 s)
+She decides: yes, a different number, not tomorrow, or no. Later, the app compares the days after the plan with comparable days before.
+
+15. App: Business Library (8 s)
+The Business Library adds free videos and courses, and today's wholesale prices for her materials, always with the market date.
+
+16. App: Simulator (7 s)
+A simulator lets her move price, cost and sales, and see what happens to her weekly earnings.
+
+17. App: Entrepreneurship Academy (9 s)
+The Entrepreneurship Academy goes deeper, with real case studies and a business simulation. Module one of fifteen is complete.
+
+18. App: Hindi throughout the course (10 s)
+The course also works in Hindi. We switched from Tamil, promised in Round 1, to Hindi and English, so our team can review every word.
+
+19. App: Her data, her choice (6 s)
+And her data stays hers: she can download all of it, or delete her account and every record.
+
+20. Slide 9 (14 s)
+Under the hood: Python and FastAPI, server-rendered pages for any phone browser, SQLite records, and four hundred and forty-nine automated tests, running on AWS Lightsail over HTTPS.
+
+21. Slide 10 (23 s)
+For generative AI, lesson examples can be rewritten around her vision, in her own language, by Claude Opus 5.5, behind a swappable model interface. Every number in generated text must match a value the code calculated. To be clear, this path is tested with a stand-in model, and has not yet run against the live API.
+
+22. Slide 12 (11 s)
+Security and privacy are built in: consent, minimum data, no Aadhaar or bank details, hashed passwords, and she accepts or rejects every plan.
+
+23. Slide 13 (13 s)
+New sectors and languages are data files, so the course can widen without new code. Next, we will run a supervised trial with real owners, review the Hindi, and add speech entry.
+
+24. Slide 15 (8 s)
+UdyamiSaathi. Learn the business with your own numbers, in your own language. Thank you.
